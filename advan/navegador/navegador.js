@@ -7,6 +7,8 @@
   const vira = h('<div id="vira"><b>Vire o celular de lado</b><p>Se a tela não virar, desligue o bloqueio de rotação.</p></div>'); if (pede && !app) { const b = document.createElement('button'); b.textContent = 'Abrir em tela cheia'; b.onclick = entra; vira.append(b); }
   // tela cheia: um botão na tela inicial
   if (pede && !app) { const b = h('<button id="cheia">Tela cheia</button>'); b.onclick = () => (cheia() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : entra()); setInterval(() => { b.hidden = !window.ADVAN?.noTitulo || !!cheia(); }, 300); b.hidden = true; }
+  // a wiki, quando mora no mesmo site: só na tela inicial
+  const w = document.getElementById('wiki'); if (w) setInterval(() => { w.hidden = !window.ADVAN?.noTitulo; }, 300);
   // atalhos do navegador que caem em cima das teclas do jogo
   addEventListener('keydown', (e) => { if (window.ADVAN?.jogando && (e.ctrlKey || e.metaKey) && /^(Key[ASDEFGHJKMPQRI]|Digit\d)$/.test(e.code) && !/INPUT|TEXTAREA/.test(e.target.tagName)) e.preventDefault(); }, true);
   document.getElementById('tela').addEventListener('contextmenu', (e) => e.preventDefault());
