@@ -2,7 +2,7 @@
 
 RPG 3D num supercontinente de quatro reinos, para Android, Windows e navegador. Funciona sem internet; com ela, dá para jogar com amigos. Por lukixinin.
 
-- **Baixar:** a versão mais nova fica em [Releases](../../releases/latest)
+- **Baixar para Android:** [Advan 2.0 (APK)](https://github.com/lucassilvac77783-netizen/advan/raw/main/baixar/Advan_2.0.apk). Instale por cima da versão anterior, sem desinstalar, para manter o save
 - **Wiki e versão de navegador:** [advan-wiki.netlify.app](https://advan-wiki.netlify.app/)
 - **Código, testes e novidades de cada versão:** [`advan/README.md`](advan/README.md)
 - **Mapa do continente:** [`docs/advan/mapa-advan.jpg`](docs/advan/mapa-advan.jpg)
