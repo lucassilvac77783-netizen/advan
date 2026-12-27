@@ -10,7 +10,8 @@ const empacota = (troca) => zlib.brotliCompressSync(Buffer.from(JSON.stringify({
 const bom = empacota((b) => Buffer.from(b.toString('utf8').replaceAll(V.versionName, N.versionName))), quebrado = empacota(() => Buffer.from('throw new Error("quebrado")'));
 const exe = Buffer.concat([Buffer.from('MZ'), Buffer.alloc(300000)]);
 let site = {}, pedidos = [];
-const oferece = (pac, { motor = 1, estraga } = {}) => {
+const MOTOR = +/const MOTOR = (\d+);/.exec(fs.readFileSync(path.join(APP, 'resources/app/main.js'), 'utf8'))[1];
+const oferece = (pac, { motor = MOTOR, estraga } = {}) => {
   const p = { arquivo: 'p.bin', tamanho: pac.length, sha256: soma(pac) }, i = { arquivo: 'i.exe', tamanho: exe.length, sha256: soma(exe) };
   const m = { ...N, motor, pacote: p, instalador: i }; m.assinatura = crypto.sign('sha256', Buffer.from([m.versionCode, m.versionName, motor, p.arquivo, p.tamanho, p.sha256, i.arquivo, i.tamanho, i.sha256].join('|')), chave).toString('base64');
   if (estraga === 'manifesto') m.versionCode++;
@@ -22,7 +23,7 @@ const abre = async (dados, extra = {}) => {
   const p = await a.firstWindow(); return { a, p };
 };
 const pronto = (p) => p.waitForFunction(() => window.ADVAN && window.__advanAtualiza, null, { timeout: 60000 });
-const pagina = (p) => p.waitForFunction((v) => document.body.innerText.includes(v), N.versionName, { timeout: 8000 }).then(() => true, () => false); // a versão que está rodando, escrita no título
+const pagina = (p) => p.waitForSelector('.tit .rod', { state: 'attached', timeout: 60000 }).then((e) => e.textContent()).then((t) => t.includes(N.versionName)); // a versão que está rodando, no rodapé do título (o aviso de versão nova também tem o número)
 let ruins = 0; const ok = (c, t) => { console.log(c ? 'ok  ' : 'RUIM', t); if (!c) ruins++; };
 const novaPasta = () => fs.mkdtempSync(path.join(os.tmpdir(), 'advan-'));
 const ouve = (p) => p.evaluate(() => { window.__t = []; AdvanPC.aoAvisar((t, v) => window.__t.push(t + ':' + v)); AdvanPC.procurarAtualizacao(); });
@@ -46,7 +47,7 @@ const casos = {
     ({ a, p } = await abre(d, { ADVAN_SITE: 'http://127.0.0.1:1/' })); await p.waitForTimeout(3000); console.log('     ', fs.readFileSync(path.join(d, 'jogo/ativo.json'), 'utf8'), await p.evaluate(() => [!!window.ADVAN, !!window.AdvanPC])); await a.close(); ({ a, p } = await abre(d, { ADVAN_SITE: 'http://127.0.0.1:1/' })); p.on('console', (m) => console.log('     ', m.text().slice(0, 200))); ok(await pronto(p).then(() => true, (e) => (console.log(e.message.slice(0, 200), fs.readFileSync(path.join(d, 'jogo/ativo.json'), 'utf8')), false)), 'versão que não abre: volta sozinho para a do instalador'); await a.close();
   },
   async motor() {
-    const d = novaPasta(); oferece(bom, { motor: 2 }); const { a, p } = await abre(d, { ADVAN_TESTE_ATUALIZAR: '1', TMPDIR: d }); await pronto(p); await ouve(p); await espera(p, 'disponivel'); await p.evaluate(() => AdvanPC.atualizar()); await espera(p, 'confirme'); await p.waitForTimeout(1500);
+    const d = novaPasta(); oferece(bom, { motor: MOTOR + 1 }); const { a, p } = await abre(d, { ADVAN_TESTE_ATUALIZAR: '1', TMPDIR: d }); await pronto(p); await ouve(p); await espera(p, 'disponivel'); await p.evaluate(() => AdvanPC.atualizar()); await espera(p, 'confirme'); await p.waitForTimeout(1500);
     ok(fs.existsSync(path.join(d, `Advan_Instalador_${N.versionName}.exe.rodou`)), 'motor novo: baixa e roda o instalador'); await a.close();
   },
 };

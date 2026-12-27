@@ -14,8 +14,8 @@ const crypto = require('crypto');
 const zlib = require('zlib');
 
 const VERSAO = require('./versao.json'); // { versionCode, versionName }, posto pelo build
-const MOTOR = 1; // aumente ao mudar main.js, preload.js ou o Electron: aí a atualização traz o instalador inteiro
-const SITE = process.env.ADVAN_SITE || 'https://advan-wiki.netlify.app/jogo/';
+const MOTOR = 2; // aumente ao mudar main.js, preload.js ou o Electron: aí a atualização traz o instalador inteiro
+const SITE = process.env.ADVAN_SITE || 'https://advan-rpg.netlify.app/jogo/';
 const CHAVE = fs.readFileSync(path.join(__dirname, 'chave-publica.pem'));
 const JUNTO = path.join(__dirname, 'www'); // o jogo que veio no instalador
 

@@ -32,7 +32,7 @@ import java.nio.charset.StandardCharsets;
  * Também é o receptor das respostas do instalador e do aviso "já atualizou".
  */
 public class Atualizador extends BroadcastReceiver {
-    private static final String SITE = "https://advan-wiki.netlify.app/jogo/";
+    private static final String SITE = "https://advan-rpg.netlify.app/jogo/";
     private static final String ACAO = "com.lucas.advan.INSTALACAO";
     private static final String CANAL = "atualizacao";
     private static final int MAXIMO = 120 * 1024 * 1024;

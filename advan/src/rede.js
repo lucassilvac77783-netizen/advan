@@ -1,6 +1,6 @@
 // Ligação direta entre os aparelhos dos amigos (WebRTC). Quem abre o mundo é o centro: recebe de cada um e repassa aos outros.
 // O correio (servidor/sala.mjs) só serve para um achar o outro pelo código.
-const CORREIO = () => window.ADVAN_SALA || 'https://advan-wiki.netlify.app/api/sala';
+const CORREIO = () => window.ADVAN_SALA || 'https://advan-rpg.netlify.app/api/sala';
 const GELO = [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
 export const VAGAS = 3, PROTOCOLO = 4; const MAX = 16e3;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));

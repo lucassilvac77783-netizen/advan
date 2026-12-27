@@ -2,7 +2,7 @@
 import { h, esc } from './ui.js';
 import { ERROS, VAGAS, arrumaCodigo } from './rede.js';
 
-const SITE = 'https://advan-wiki.netlify.app/jogar/';
+const SITE = 'https://advan-rpg.netlify.app/';
 /** código que veio no link do convite (/jogar/?amigo=ABC234); vale até entrar no jogo */
 export const convite = (() => { try { const c = arrumaCodigo(new URLSearchParams(location.search).get('amigo') || ''); if (c) history.replaceState(null, '', location.pathname); return { codigo: c.length === 6 ? c : '' }; } catch { return { codigo: '' }; } })();
 /** codigo: já entra direto, sem digitar */

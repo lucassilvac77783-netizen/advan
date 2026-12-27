@@ -1,6 +1,12 @@
 # Advan
 
-RPG de mundo fixo com expedições, para Android e Windows. Funciona sem internet, e com ela dá para jogar com amigos. Também roda no navegador: https://advan-wiki.netlify.app/jogar/ Por lukixinin.
+RPG de mundo fixo com expedições, para Android e Windows. Funciona sem internet, e com ela dá para jogar com amigos. Também roda no navegador: https://advan-rpg.netlify.app/ Por lukixinin.
+
+## O que mudou na versão 2.0.1
+
+- **Site novo**: jogo, wiki, downloads, atualização e o correio do multiplayer (`/api/sala`) moram em advan-rpg.netlify.app. O site antigo só atende quem ainda tem a 1.9.
+- `MOTOR` 2 em `windows/app/main.js`: o endereço fica no programa, então o PC precisa do instalador inteiro desta vez.
+- `ferramentas/navegador.py PASTA site` monta o site inteiro a partir do que `ferramentas/wiki/site.py` gerou. Sem `site`, sai só o jogo.
 
 ## O que mudou na versão 2.0
 
@@ -66,7 +72,7 @@ RPG de mundo fixo com expedições, para Android e Windows. Funciona sem interne
 
 ## O que mudou na versão 1.3.2
 
-- O jogo procura atualizações em [advan-wiki.netlify.app](https://advan-wiki.netlify.app/#baixar), no PC e no Android. Quem está na 1.3.1 ou antes instala a 1.3.2 uma vez pelo site.
+- O jogo procura atualizações em [advan-rpg.netlify.app](https://advan-rpg.netlify.app/wiki/#baixar), no PC e no Android. Quem está na 2.0 ou antes instala a 2.0.1 uma vez pelo site novo.
 - No PC a atualização baixa só o pacote do jogo (poucos MB), conferido pela assinatura. O instalador inteiro só vem quando o programa em volta muda (`MOTOR` em `windows/app/main.js`).
 - Para lançar: `android/build_apk.py`, `windows/pacote.py` e `ferramentas/wiki/site.py`, nessa ordem. `windows/build_exe.py` vem antes do pacote só quando o `MOTOR` muda.
 
