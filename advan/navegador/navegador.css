@@ -5,3 +5,8 @@
 @media (pointer:coarse) and (orientation:portrait){#vira{display:flex}}
 /* com convite, o aviso entra no lugar da frase de abertura: em tela baixa não cabem os dois */
 .tit p:has(+ p){display:none}
+/* o selo que a Netlify põe no canto de baixo à direita (plano grátis): o jogo abre espaço para ele em vez de ficar por baixo */
+html:has(#nl-badge-frame) :is(.criar,.tit .rod){--sb:58px}
+@media (max-height:720px){html:has(#nl-badge-frame) .fundo{--sb:52px}}
+html:not(.toque):has(#nl-badge-frame) .acoes{--sd:192px}
+.toque:has(#nl-badge-frame) .acoes{--sb:54px;transform:scale(.78);transform-origin:100% 100%}
