@@ -1,0 +1,11 @@
+node_modules/
+www/jogo.js
+www/jogo.js.map
+www/fontes/
+android/build/
+android/__pycache__/
+windows/cache/
+windows/dist/
+windows/node_modules/
+windows/icone.ico
+*chave_assinatura*

@@ -1,0 +1,55 @@
+// Plantas, veios, baús e objetos de missão que dá para pegar.
+import { CAMPO } from './lugares.js';
+import { poeLugares } from './cena_historia.js';
+import { Montador, cx, cxb, cil, esf, ico, mecha, pedraG } from './mundo.js';
+import { matCena } from './toon.js';
+import { soSeVisto } from './geo.js';
+import { NOS } from './dados.js';
+import { eNoite } from './estado.js';
+import { sorte, dist, deUmaVez } from './util.js';
+const M = {}, B = {};
+export const F = {
+  erva: (m) => { for (let i = 0; i < 7; i++) { const a = i * .9; m.add(mecha([[0, 0, 0], [Math.sin(a) * .16, .3, Math.cos(a) * .16], [Math.sin(a) * .34, .36 + (i % 3) * .1, Math.cos(a) * .34]], .06, .025, { ponta: .3, barriga: .6 }), i % 2 ? '#7fae52' : '#94c264'); } for (const [x, y, z, s] of [[0, .52, 0, .07], [.12, .45, .05, .055], [-.1, .47, -.06, .05]]) { m.add(mecha([[0, 0, 0], [x * .4, y * .6, z * .4], [x, y, z]], .018, .018), '#7fae52'); m.add(esf(7, 5), '#fff6d8', { x, y, z, s }); } },
+  flor_lua: (m) => { m.add(mecha([[0, 0, 0], [.03, .3, 0], [0, .55, .04]], .025, .025), '#5f8a58'); for (let i = 0; i < 5; i++) { const a = i * 1.257; m.add(esf(8, 6), '#cfd8ff', { x: Math.sin(a) * .13, z: Math.cos(a) * .13 + .04, y: .58, ry: a, sx: .07, sy: .035, sz: .12 }); } m.add(esf(8, 6), '#8fa6ff', { y: .61, z: .04, s: .065 }); for (const s of [-1, 1]) m.add(mecha([[0, .05, 0], [s * .18, .2, 0], [s * .3, .15, .05]], .05, .02, { barriga: .5 }), '#6f9a62'); },
+  cogumelo: (m) => { for (const [x, z, s] of [[0, 0, 1], [.2, .08, .7], [-.16, .13, .55]]) { m.add(cil(.8, 1, 8), '#f0e4cc', { x, z, sx: .06 * s, sz: .06 * s, sy: .24 * s }); m.add(cil(.15, 1, 12), '#b8412f', { x, z, y: .2 * s, sx: .19 * s, sz: .19 * s, sy: .16 * s }); m.add(esf(6, 4), '#fff2dc', { x: x + .08 * s, z: z + .08 * s, y: .3 * s, s: .03 * s }, 0, false); } },
+  madeira: (m) => { for (const [x, y, z, r, l] of [[-.2, .17, 0, .17, 1.5], [.18, .17, .05, .16, 1.3], [0, .43, 0, .15, 1.4]]) { m.add(cil(1, 1, 9), '#8a6248', { x, y, z: z - l / 2, rx: Math.PI / 2, sx: r, sz: r, sy: l }); m.add(cil(1, 1, 9), '#dcb88a', { x, y, z: z + l / 2, rx: Math.PI / 2, sx: r * .86, sz: r * .86, sy: .02 }, 0, false); } },
+};
+F.seda = (m) => { for (let i = 0; i < 4; i++) { const a = i * 1.6, x = Math.sin(a) * .22, z = Math.cos(a) * .22, h = .75 + (i % 2) * .25; m.add(mecha([[x * .3, 0, z * .3], [x * .7, h * .6, z * .7], [x * 1.5, h, z * 1.5]], .035, .035, { ponta: .4 }), '#6f7a48', {}); m.add(esf(12, 9), i % 2 ? '#f4e8cc' : '#fff8ea', { x: x * 1.5, y: h - .16, z: z * 1.5, sx: .11, sy: .18, sz: .11 }); m.add(ico(1), '#8fb85a', { x: x * 1.1, y: h * .7, z: z * 1.1, sx: .2, sy: .06, sz: .14 }); } };
+F.ninho = (m) => { for (let i = 0; i < 13; i++) { const a = i * .4833, R = .27 + (i % 3) * .03; m.add(mecha([[Math.sin(a) * R, .05 + (i % 2) * .05, Math.cos(a) * R], [Math.sin(a + .5) * (R + .03), .1 + (i % 3) * .035, Math.cos(a + .5) * (R + .03)], [Math.sin(a + 1) * R, .04 + (i % 2) * .07, Math.cos(a + 1) * R]], .035, .035, { barriga: 0, ponta: .4 }), ['#a5794a', '#8a5f3c', '#c49a62'][i % 3], {}, 0, i % 2 === 0); } m.add(cil(1, 1, 12), '#b98a55', { y: .005, sx: .27, sz: .27, sy: .05 }); m.add(esf(14, 10), '#f6ead2', { y: .2, sx: .12, sy: .165, sz: .12, rz: .25 }); for (const [x, y, z] of [[.06, .26, .09], [-.05, .2, .108], [.02, .14, .108], [-.08, .28, .05]]) m.add(esf(6, 4), '#c98a52', { x, y, z, s: .017 }, 0, false); };
+const VEIO = { cobre: '#d9834a', ferro: '#cfd6e2', carvao: '#3a3442', prata: '#f4f7ff' };
+for (const [k, c] of Object.entries(VEIO)) F[k] = (m) => { const r = sorte(7), b = k === 'carvao' ? '#7a7380' : '#8f8791'; m.add(pedraG(1), b, { y: .1, sx: .75, sy: .7, sz: .62, ry: .4 }); m.add(pedraG(2), b, { x: .55, z: .2, sx: .38, sy: .36, sz: .36 }); for (let i = 0; i < 9; i++) { const a = r() * 6.28, h = r.entre(.15, .75), R = .7 * Math.sqrt(1 - (h / .95) ** 2) + .03; m.add(ico(0), c, { x: Math.sin(a) * R * .98, y: h, z: Math.cos(a) * R * .84, s: r.entre(.09, .16), ry: a }, 0, i < 5); } };
+F.esmeralda = (m) => { m.add(pedraG(3), '#dfeaf4', { sx: .6, sy: .26, sz: .52 }); for (const [x, z, h, a] of [[0, 0, .8, 0], [.24, .06, .56, .4], [-.22, .08, .62, -.36], [.05, -.22, .42, .15]]) { m.add(cil(.95, 1, 6), '#1f9a5a', { x, z, rz: -a, sx: .14, sz: .14, sy: h * .74 }); m.add(cil(.45, .95, 6), '#7ff0b0', { x: x + Math.sin(a) * h * .74, z, y: Math.cos(a) * h * .74, rz: -a, sx: .14, sz: .14, sy: h * .18 }); } };
+F.mithril = (m) => { m.add(pedraG(1), '#4c5468', { y: .1, sx: .8, sy: .62, sz: .66, ry: .4 }); for (const [a, d, h, w] of [[0, 0, 1.25, .15], [1.1, .3, .8, .11], [2.7, .3, .95, .12], [4.4, .28, .6, .1], [5.6, .34, .7, .09]]) m.add(cil(.03, 1, 5), a > 2 && a < 5 ? '#a8d4f0' : '#eaf6ff', { x: Math.sin(a) * d, y: .2, z: Math.cos(a) * d, sx: w, sz: w, sy: h, rx: Math.cos(a) * .34, rz: -Math.sin(a) * .34 }, 0, a < 2); };
+F.gema = (m) => { m.add(pedraG(3), '#6a6272', { sx: .55, sy: .22, sz: .5 }); for (const [x, z, h, a] of [[0, 0, .95, 0], [.2, .06, .62, .35], [-.19, .08, .55, -.35], [.03, -.2, .5, .1]]) { m.add(cil(.7, 1, 6), '#6fd6e8', { x, z, rz: -a, sx: .12, sz: .12, sy: h * .7 }); m.add(cil(0, .7, 6), '#c8f4fa', { x: x + Math.sin(a) * h * .7, z, y: Math.cos(a) * h * .7, rz: -a, sx: .12, sz: .12, sy: h * .3 }); } };
+F.caixa_esp = (m) => { m.add(cxb(), '#b98a58', { sx: .62, sz: .48, sy: .4 }); m.add(cx(), '#8a5f42', { y: .4, sx: .66, sz: .52, sy: .06 }); m.add(cil(1, 1, 12), '#c8602f', { y: .2, z: .25, rx: Math.PI / 2, sx: .1, sz: .1, sy: .02 }, 0, false); };
+F.chapeu_mae = (m) => { m.add(esf(10, 7), '#d9b86a', { y: .1, sx: .2, sy: .15, sz: .2 }); m.add(cil(1, 1, 18), '#d0ac5c', { y: .02, sx: .42, sz: .42, sy: .04 }); m.add(cil(1, 1, 14), '#8a3a2a', { y: .06, sx: .206, sz: .206, sy: .05 }); };
+F.medalha = (m) => { m.add(cx(), '#7a4a6a', { y: .02, z: -.12, sx: .1, sy: .03, sz: .2 }); m.add(cil(1, 1, 14), '#b0813a', { y: .005, z: .06, sx: .13, sz: .13, sy: .035 }); };
+for (const [k, a, b] of [['folha_lua', '#dff2ff', '#a8c8e8'], ['bandeira_lua', '#f4f2ea', '#c8b48a'], ['mapa_faelin', '#e8dcb8', '#4f7a5a'], ['queijo', '#f0c860', '#d9a840']]) F[k] = (m) => { m.add(cxb(), a, { sx: .3, sz: .22, sy: .1 }); m.add(cx(), b, { y: .11, ry: .4, sx: .22, sy: .02, sz: .14 }, 0, false); };
+F.carta_ithiel = (m) => { m.add(cxb(), '#7a5a3e', { sx: .34, sz: .24, sy: .1 }); m.add(cx(), '#f3ead2', { y: .12, ry: .3, sx: .26, sy: .015, sz: .17 }); m.add(cil(1, 1, 10), '#3f7a5a', { y: .125, ry: .3, sx: .035, sz: .035, sy: .02 }, 0, false); };
+F.caixa_contra = (m) => { m.add(cxb(), '#7a5a44', { sx: .7, sz: .5, sy: .46 }); for (const s of [-.26, .26]) m.add(cxb(), '#4a4650', { x: s, y: -.01, sx: .07, sz: .53, sy: .5 }, 0, false); m.add(cx(), '#3a3a46', { y: .3, z: .26, sx: .13, sy: .15, sz: .04 }, 0, false); m.add(cx(), '#5f4434', { y: .47, sx: .74, sz: .54, sy: .05 }); };
+F.bau = (m) => { m.add(cxb(), '#8a5f42', { sx: 1.0, sz: .62, sy: .45 }); m.add(cil(1, 1, 14), '#7a5238', { x: -.5, y: .45, rz: -Math.PI / 2, sx: .31, sz: .31, sy: 1.0 }); for (const s of [-.36, .36]) m.add(cx(), '#d9b25a', { x: s, y: .4, sx: .09, sy: .84, sz: .66 }, 0, false); m.add(cx(), '#d9b25a', { y: .45, z: .32, sx: .18, sy: .22, sz: .05 }); };
+F.bauAberto = (m) => { m.add(cxb(), '#8a5f42', { sx: 1.0, sz: .62, sy: .45 }); m.add(cxb(), '#241a22', { y: .43, sx: .86, sz: .48, sy: .03 }, 0, false); m.add(cil(1, 1, 14), '#7a5238', { x: -.5, y: .72, z: -.38, rz: -Math.PI / 2, sx: .31, sz: .31, sy: 1.0 }); };
+const modelo = (t) => { if (!M[t]) { const m = new Montador(); F[t](m); M[t] = m.malha(matCena); B[t] = { pos: m.pos, idx: m.idx }; M[t].traverse((o) => { if (o.geometry) o.geometry.userData.eterna = true; }); } return soSeVisto(M[t].clone()); };
+
+export class Coletas {
+  constructor(J) { this.J = J; this.l = []; this.q = 0; }
+  limpar() { this.l = []; }
+  chegar(reg) { this.montar(reg); this.l = reg.col; this.J.achados = this.l.filter((k) => k.item && !this.J.S.flags[`${k.item.id}${k.item.n}`]).map((k) => k.item); this.ver(); if (this.J.S.feitas?.h_edmund || this.J.S.missoes?.h_edmund?.p > 2) this.floresDoCampo(reg); }
+  /** depois que os nomes foram lidos, o campo da batalha floresce para sempre */
+  floresDoCampo(reg) { if (reg.id !== 'estrada' || reg.flores_) return; reg.flores_ = true; const r = sorte(26); for (let i = 0; i < 26; i++) { const a = i * 2.4, q = 1.2 + Math.sqrt(i) * 1.15, x = CAMPO[0] + Math.sin(a) * q, z = CAMPO[1] + Math.cos(a) * q; if (reg.enterrado(x, z, .3) > 0) continue; const o = modelo('flor_lua'); o.position.set(x, reg.alt(x, z) - .02, z); o.rotation.y = r() * 6.28; o.scale.setScalar(r.entre(.8, 1.15)); reg.grupo.add(o); } }
+  /** põe no mapa uma vez só; depois só mostra e esconde */
+  montar(reg) { deUmaVez(this.montando(reg)); }
+  *montando(reg) {
+    if (reg.col) return; poeLugares(this.J, reg); const l = (reg.col = []), S = this.J.S, r = sorte(9), por = (tipo, x, z, s, ry) => { const o = modelo(tipo); o.position.set(x, reg.alt(x, z) - .02, z); o.rotation.y = ry ?? r() * 6.28; o.scale.setScalar(s); reg.grupo.add(o); o.userData.sol = tipo === 'ninho' || tipo === 'seda' || tipo === 'erva' || tipo === 'flor_lua' || tipo === 'cogumelo' ? null : reg.solidaForma(B[tipo], x, z, o.rotation.y, s, .9); return o; };
+    for (const [i, n] of (reg.nos || []).entries()) { if (i % 6 === 5) yield; const d = NOS[n.tipo]; l.push({ i, n, d, x: n.x, z: n.z, o: por(n.tipo, n.x, n.z, n.tipo in VEIO ? r.entre(.95, 1.25) : r.entre(1, 1.3)) }); }
+    for (const [id, x, z, n] of reg.itensQuest || []) if (!S.flags[`${id}${n}`]) { const a = { id, x, z, n, o: por(id, x, z, 1.15) }; a.o.visible = false; l.push({ item: a, x, z, o: a.o }); }
+    (reg.baus || []).forEach((b, i) => { l.push({ bau: b, i, x: b.x, z: b.z, o: por('bau', b.x, b.z, 1.1, b.ry) }); });
+  }
+  pronto(k) { const J = this.J, S = J.S; if (k.item) return J.missoes.ativas().some((m) => J.missoes.passo(m)?.id === k.item.id); if (k.bau) return !k.bau.aberto; return J.noPronto(k.i) && (!k.d.noite || eNoite(S) || J.reg.expedicao); }
+  ver() { const j = this.J.jog; for (const v of this.J.reg?.vizs || []) for (const k of v.reg.col || []) this._longe(k, v.x, v.z, !k.item && (!!k.bau || !k.d.noite)); for (const k of this.l) { const ha = k.bau ? true : k.item ? !k.item.pego && this.pronto(k) : k.d.noite ? this.pronto(k) : this.J.noPronto(k.i); this._longe(k, 0, 0, ha); if (k.o.userData.sol) k.o.userData.sol.off = !ha; } }
+  /** coisa pequena: some longe, e o contorno some antes */
+  _longe(k, dx, dz, ha) { const j = this.J.jog, d = dist(k.x + dx, k.z + dz, j.x, j.z); k.o.visible = ha && d < 60; if (k.o.linha) k.o.linha.visible = d < 26; }
+  atualizar(dt) { this.q -= dt; if (this.q < 0) { this.q = .5; this.ver(); } }
+  perto(x, z) { let b = null, m = 1.9; for (const k of this.l) { if (!k.o.visible || !this.pronto(k)) continue; const d = dist(k.x, k.z, x, z) - (k.bau ? .3 : 0); if (d < m) { m = d; b = k; } } return b && { k: b, d: m }; }
+  abrir(k) { k.bau.aberto = true; const o = modelo('bauAberto'); o.position.copy(k.o.position); o.rotation.copy(k.o.rotation); o.scale.copy(k.o.scale); o.userData.sol = k.o.userData.sol; k.o.parent.add(o); k.o.removeFromParent(); k.o = o; }
+}

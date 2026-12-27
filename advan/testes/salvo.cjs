@@ -1,0 +1,13 @@
+// Jogo salvo: exportar no título e dentro do jogo leva o jogo de verdade, e trazer um arquivo pergunta antes de trocar. Uso: node testes/salvo.cjs
+const { abre } = require('./apoio/abre.cjs'), fs = require('fs'), src = fs.readFileSync(__dirname + '/fisica.cjs', 'utf8'), arma = 'espada', so = 'salvo', base = eval('(' + src.match(/const save = (\{.*?\});\n/)[1] + ')'); base.nome = 'Prova'; base.nivel = 17;
+(async () => {
+  const { p, fim, erros } = await abre({ w: 1000, h: 520, save: base }), ruim = [], ver = (n, ok) => { console.log(`${ok ? 'ok  ' : 'RUIM'} ${n}`); if (!ok) ruim.push(n); }, bot = (t) => p.locator('button', { hasText: t }).last().click(), nivel = () => p.evaluate(() => JSON.parse(localStorage.getItem('advan.save')).nivel);
+  await p.waitForSelector('[data-v=continuar]'); await p.evaluate(() => { const P = ADVAN.plataforma; P.guardar = async (n, t) => { window.SAIU = [n, JSON.parse(t).save]; return true; }; });
+  const sai = async (onde) => { await p.evaluate(() => { window.SAIU = null; }); await bot('Exportar'); await p.waitForFunction(() => window.SAIU); const [n, s] = await p.evaluate(() => window.SAIU); ver(`exportar ${onde}: ${n}, nível ${s.nivel}`, n === 'advan-Prova.json' && s.nome === 'Prova' && s.nivel === 17); };
+  await p.locator('[data-v=ajustes]').click(); await sai('no título'); ver('título não mostra "Trocar de personagem"', !(await p.locator('button', { hasText: 'Trocar de personagem' }).count())); await p.evaluate(() => ADVAN.ui.pilha.at(-1).fechar(null));
+  await p.evaluate((s) => { ADVAN.plataforma.abrir = async () => JSON.stringify({ jogo: 'advan', save: { ...s, nome: 'Outro', nivel: 1 } }); }, base);
+  await p.locator('[data-v=trazer]').click(); await p.locator('[data-n="1"] button', { hasText: 'Trocar' }).click(); await p.getByText('Trocar o jogo salvo?').waitFor(); await bot('Cancelar'); await p.waitForTimeout(200); ver('cancelar mantém o jogo salvo', await nivel() === 17);
+  await p.evaluate(() => ADVAN.ui.pilha.at(-1).fechar(null)); await p.locator('[data-v=continuar]').click(); await p.waitForFunction(() => ADVAN.jogando && !ADVAN.trocando, null, { timeout: 60000 }); await p.evaluate(() => ADVAN.telas.ajustes()); await sai('dentro do jogo');
+  await p.evaluate(() => { ADVAN.telas.trazer(); }); await p.locator('[data-n="1"] button', { hasText: 'Trocar' }).click(); await p.getByText('Trocar o jogo salvo?').waitFor(); await bot('Trocar'); await p.waitForTimeout(200); ver('aceitar troca o jogo salvo', await nivel() === 1);
+  if (erros.length) ver('erros: ' + erros[0], false); await fim(); console.log(`${ruim.length} problemas`); process.exit(ruim.length ? 1 : 0);
+})().catch((e) => { console.log('FALHA', e.message.slice(0, 900)); process.exit(1); });

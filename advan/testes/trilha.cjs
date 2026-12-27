@@ -1,0 +1,11 @@
+// Trilha dentro do jogo: cada lugar pede a sua lista, a noite muda, sair de casa volta para a música da rua, a briga entra e sai
+const { abre } = require('./apoio/abre.cjs'), fs = require('fs'), tx = fs.readFileSync(__dirname + '/fisica.cjs', 'utf8').match(/const save = (\{.*?\});\n/)[1], save = new Function('arma', 'so', 'return (' + tx + ')')('espada', 'x');
+(async () => {
+  const { p, fim, erros } = await abre({ w: 400, h: 260, save }); await p.addScriptTag({ path: __dirname + '/apoio/bot.js' }); await p.waitForSelector('[data-v=continuar]'); await p.locator('[data-v=continuar]').click(); await p.waitForFunction(() => ADVAN.jogando && !ADVAN.trocando, null, { timeout: 60000 });
+  const r = await p.evaluate(async () => {
+    const J = ADVAN, S = J.S, s = J.som, o = [], viu = []; J.laco = () => {}; BOT.semDesenho(true); J.pausaIA = true; const ouve = (q, quer) => { J.tm = 0; BOT.passo(3); viu.push(`${q}: ${s.tema} ${s.at?.nome || '(sem áudio)'}`); if (s.tema !== quer && s.quer !== quer) o.push(`${q}: ${s.quer} em vez de ${quer}`); return s.at?.nome; };
+    S.hora = 11; for (const [k, l] of [['valdoria', '@capital'], ['ilvaran', '@elfos'], ['karn', '@anoes'], ['estrada', '@estrada'], ['barrovelho', '@vila']]) { await J._regiao(k, 'renasce'); S.hora = 11; ouve(k, l); } const rua = s.at?.nome; await J.entrarLoja?.('cabana'); if (J.reg.interno) { ouve('casa', '@casa'); await J.sairLoja?.(); const v = ouve('de volta', '@vila'); if (v !== rua) o.push(`voltou para ${v} e não para ${rua}`); } else viu.push('(não entrou na loja)');
+    S.hora = 22; ouve('noite', '@noite'); S.hora = 11; ouve('dia', '@vila');
+    const a = s.at; if (a) { const n0 = a.nome; a.c = a.seq.length; a.t = s.ctx.currentTime; s._agenda(); if (s.at.nome === n0) o.push('não trocou de música'); viu.push(`acabou ${n0}, vem ${s.at.nome} em ${(s.at.t - s.ctx.currentTime).toFixed(1)} s`); } else o.push('sem áudio'); if (s.prep.length > 14) o.push('moldes não ficaram prontos'); return { o, viu };
+  }); console.log(r.viu.join('\n')); const m = [...r.o, ...erros.slice(0, 3)]; console.log(m.length ? 'RUIM\n' + m.join('\n') : 'tudo certo'); await fim(); process.exit(m.length ? 1 : 0);
+})().catch((e) => { console.log('FALHA', e.message.slice(0, 600)); process.exit(1); });

@@ -1,0 +1,9 @@
+// abre o jogo num Chromium sem janela, servido por um servidor local
+const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const W = process.env.WWW || path.join(__dirname, '../../www');
+exports.abre = async ({ w = 1100, h = 620, toque = false, save = null } = {}) => {
+  const srv = http.createServer((q, r) => { const f = path.join(W, decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' }[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] }); const cx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: toque, isMobile: toque, deviceScaleFactor: 1 }); const p = await cx.newPage(); const erros = []; const morre = (t) => { if (/is not defined|Cannot read|is not a function/.test(t)) { console.log('PAROU:', t.slice(0, 500)); process.exit(1); } }; p.on('pageerror', (e) => { erros.push(e.message); console.log('ERRO', e.message, (e.stack || '').split('\n').slice(1, 4).join(' | ')); }); p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log('[' + m.type() + ']', m.text().slice(0, 400)); if (m.type() === 'error') morre(m.text()); });
+  if (save) await cx.addInitScript((s) => { if (!localStorage.getItem('advan.save')) localStorage.setItem('advan.save', s); }, JSON.stringify(save));
+  await p.goto(`http://localhost:${srv.address().port}/`); return { b, p, erros, fim: async () => { await b.close(); srv.close(); } };
+};

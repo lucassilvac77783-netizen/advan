@@ -1,0 +1,13792 @@
+{
+ "barrovelho": {
+  "tam": [
+   190,
+   190
+  ],
+  "mapa": [
+   950,
+   950
+  ],
+  "casas": [
+   {
+    "id": "barro1",
+    "x": 31.6,
+    "z": 18.5
+   }
+  ],
+  "portas": [
+   {
+    "id": "cabana",
+    "x": -7,
+    "z": -22.7
+   },
+   {
+    "id": "ferraria",
+    "x": 25,
+    "z": -7.9
+   },
+   {
+    "id": "emporio",
+    "x": 10.9,
+    "z": 9
+   },
+   {
+    "id": "guilda1",
+    "x": -14.7,
+    "z": 10.6
+   },
+   {
+    "id": "atelie1",
+    "x": -20,
+    "z": -9.3
+   },
+   {
+    "id": "mapas1",
+    "x": -31.2,
+    "z": -5.7
+   },
+   {
+    "id": "clinica",
+    "x": 4.4,
+    "z": -15.1
+   },
+   {
+    "id": "minha1",
+    "x": 32.8,
+    "z": 4.1
+   }
+  ],
+  "gente": [
+   {
+    "id": "zulmira",
+    "x": -9.8,
+    "z": -20.4
+   },
+   {
+    "id": "anselmo",
+    "x": 24.2,
+    "z": -5.3
+   },
+   {
+    "id": "otavio",
+    "x": -18,
+    "z": 44.5
+   },
+   {
+    "id": "quirino",
+    "x": -39.4,
+    "z": 12
+   },
+   {
+    "id": "crianca1",
+    "x": 5,
+    "z": -3
+   },
+   {
+    "id": "velho1",
+    "x": -4.4,
+    "z": 6.9
+   },
+   {
+    "id": "zarra",
+    "x": -7.4,
+    "z": 10.4
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 21.7,
+    "z": -36.7
+   },
+   {
+    "tipo": "erva",
+    "x": -20.7,
+    "z": -67
+   },
+   {
+    "tipo": "erva",
+    "x": -8.1,
+    "z": -65.5
+   },
+   {
+    "tipo": "erva",
+    "x": 10.8,
+    "z": -66.9
+   },
+   {
+    "tipo": "erva",
+    "x": -22.6,
+    "z": -51
+   },
+   {
+    "tipo": "erva",
+    "x": 19,
+    "z": -68.2
+   },
+   {
+    "tipo": "erva",
+    "x": -1.6,
+    "z": -71.3
+   },
+   {
+    "tipo": "erva",
+    "x": 21.6,
+    "z": -55.2
+   },
+   {
+    "tipo": "erva",
+    "x": 12.1,
+    "z": -38.9
+   },
+   {
+    "tipo": "erva",
+    "x": 10.7,
+    "z": -56.2
+   },
+   {
+    "tipo": "erva",
+    "x": -33.9,
+    "z": -40.5
+   },
+   {
+    "tipo": "erva",
+    "x": -22.4,
+    "z": -55.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -69.8,
+    "z": -20
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -74.5,
+    "z": -74.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -73.6,
+    "z": -50.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -74.5,
+    "z": -21
+   },
+   {
+    "tipo": "madeira",
+    "x": 47.7,
+    "z": 62.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 54.1,
+    "z": 78.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 57.7,
+    "z": 73.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 72,
+    "z": 66.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 44.2,
+    "z": 67
+   },
+   {
+    "tipo": "madeira",
+    "x": 44.1,
+    "z": 45.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 46.4,
+    "z": 40.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -80.7,
+    "z": 59
+   },
+   {
+    "tipo": "madeira",
+    "x": -73.3,
+    "z": 72.3
+   },
+   {
+    "tipo": "madeira",
+    "x": -68,
+    "z": 41.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -79.7,
+    "z": 38.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 56.6,
+    "z": -54.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 37.6,
+    "z": -52.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 39.4,
+    "z": -63.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 53.2,
+    "z": -73.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 56.9,
+    "z": -80
+   },
+   {
+    "tipo": "cobre",
+    "x": 58,
+    "z": 61.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 79.7,
+    "z": 63.5
+   },
+   {
+    "tipo": "cobre",
+    "x": 72.2,
+    "z": 70.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 64.9,
+    "z": 65
+   },
+   {
+    "tipo": "ninho",
+    "x": 50.6,
+    "z": -26.6
+   },
+   {
+    "tipo": "ninho",
+    "x": -72.4,
+    "z": -32.4
+   },
+   {
+    "tipo": "ninho",
+    "x": -79.1,
+    "z": -7.8
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "javali"
+    ],
+    "x": 14,
+    "z": -56
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": -26,
+    "z": -74
+   },
+   {
+    "tipos": [
+     "lobo"
+    ],
+    "x": 66,
+    "z": -8
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": 70,
+    "z": -56
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": -76,
+    "z": 46
+   },
+   {
+    "tipos": [
+     "javali"
+    ],
+    "x": 40,
+    "z": 70
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": -72,
+    "z": -60
+   }
+  ],
+  "inter": [
+   {
+    "acao": "forja",
+    "texto": "Usar a forja",
+    "x": 22,
+    "z": -4
+   },
+   {
+    "acao": "caldeirao",
+    "texto": "Preparar poções",
+    "x": -12.4,
+    "z": -19.4
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -11.1,
+    "z": 8.4
+   },
+   {
+    "acao": "tunel",
+    "texto": "Ler a tábua pregada",
+    "x": 76.6,
+    "z": 58.8
+   },
+   {
+    "acao": "historia",
+    "alvo": "vista1",
+    "texto": "Olhar a vista",
+    "x": 83,
+    "z": -36
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "barro1",
+    "texto": "À venda: Casa do Barranco",
+    "x": 31.6,
+    "z": 18.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "cabana",
+    "texto": "Entrar: Cabana da Agatha",
+    "x": -7,
+    "z": -22.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "ferraria",
+    "texto": "Entrar: Casa do Ambrose",
+    "x": 25,
+    "z": -7.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "emporio",
+    "texto": "Entrar: Armazém",
+    "x": 10.9,
+    "z": 9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "guilda1",
+    "texto": "Entrar: Guilda",
+    "x": -14.7,
+    "z": 10.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "atelie1",
+    "texto": "Entrar: Costura",
+    "x": -20,
+    "z": -9.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "mapas1",
+    "texto": "Entrar: Mapas",
+    "x": -31.2,
+    "z": -5.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "clinica",
+    "texto": "Entrar: Consultório",
+    "x": 4.4,
+    "z": -15.1
+   },
+   {
+    "acao": "comprarLoja",
+    "alvo": "minha1",
+    "texto": "Loja à venda: 380 moedas",
+    "x": 32.8,
+    "z": 4.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -35,
+    "z": 16
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 12.8,
+    "z": 41.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 39.9,
+    "z": 2.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 0.8,
+    "z": 23.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -22.6,
+    "z": -26.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 18.2,
+    "z": -26.2
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "estrada",
+    "x": -95,
+    "z": 2
+   },
+   {
+    "para": "cinzal",
+    "x": 95,
+    "z": 2
+   },
+   {
+    "para": "campos",
+    "x": 84,
+    "z": 95
+   },
+   {
+    "para": "moinho",
+    "x": -10,
+    "z": -95
+   }
+  ],
+  "pontos": {
+   "casa_barro": [
+    35,
+    21
+   ],
+   "inicio": [
+    -1,
+    9
+   ],
+   "estrada": [
+    -86,
+    3
+   ],
+   "leste": [
+    86,
+    3
+   ],
+   "casa": [
+    31.6,
+    18.5
+   ],
+   "renasce": [
+    -4,
+    -19
+   ],
+   "carroca": [
+    -38,
+    8
+   ]
+  }
+ },
+ "estrada": {
+  "tam": [
+   480,
+   260
+  ],
+  "mapa": [
+   1400,
+   758
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [
+   {
+    "id": "viajante1",
+    "x": 11.5,
+    "z": 43.3
+   },
+   {
+    "id": "viajante2",
+    "x": 16.5,
+    "z": 43.3
+   },
+   {
+    "id": "guarda1",
+    "x": -227,
+    "z": -4.6
+   },
+   {
+    "id": "guarda2",
+    "x": -227,
+    "z": 4.6
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -6.6,
+    "z": 46.1
+   },
+   {
+    "tipo": "erva",
+    "x": -118.1,
+    "z": -81.1
+   },
+   {
+    "tipo": "erva",
+    "x": 19.1,
+    "z": 68.5
+   },
+   {
+    "tipo": "erva",
+    "x": -33.6,
+    "z": 52.1
+   },
+   {
+    "tipo": "erva",
+    "x": -101.1,
+    "z": -74.4
+   },
+   {
+    "tipo": "erva",
+    "x": -0.5,
+    "z": -46.5
+   },
+   {
+    "tipo": "erva",
+    "x": 144.7,
+    "z": 38.9
+   },
+   {
+    "tipo": "erva",
+    "x": 7.9,
+    "z": 69.1
+   },
+   {
+    "tipo": "erva",
+    "x": 74.4,
+    "z": 100.5
+   },
+   {
+    "tipo": "erva",
+    "x": -16.4,
+    "z": 79.9
+   },
+   {
+    "tipo": "erva",
+    "x": 33.7,
+    "z": -50.9
+   },
+   {
+    "tipo": "erva",
+    "x": 71.8,
+    "z": 44.9
+   },
+   {
+    "tipo": "erva",
+    "x": 204.7,
+    "z": -19.8
+   },
+   {
+    "tipo": "erva",
+    "x": 164.8,
+    "z": -78.5
+   },
+   {
+    "tipo": "erva",
+    "x": -58.5,
+    "z": -0.4
+   },
+   {
+    "tipo": "erva",
+    "x": -92.1,
+    "z": 16.3
+   },
+   {
+    "tipo": "erva",
+    "x": -54.2,
+    "z": 63.1
+   },
+   {
+    "tipo": "erva",
+    "x": -48.1,
+    "z": 54.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -85.9,
+    "z": -25.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -123.9,
+    "z": 9.3
+   },
+   {
+    "tipo": "madeira",
+    "x": -71.4,
+    "z": -24.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -109.4,
+    "z": -26.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 150.2,
+    "z": 43.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -132.1,
+    "z": 66.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -90.7,
+    "z": 46.7
+   },
+   {
+    "tipo": "madeira",
+    "x": -137.8,
+    "z": -52.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -143.2,
+    "z": -1.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -77.8,
+    "z": 43.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 82.7,
+    "z": -55.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -13.3,
+    "z": 36.9
+   },
+   {
+    "tipo": "madeira",
+    "x": -79.9,
+    "z": -69.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -206.4,
+    "z": 44.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 67.2,
+    "z": -49.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 78.4,
+    "z": 52.6
+   },
+   {
+    "tipo": "madeira",
+    "x": 123.8,
+    "z": -99.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 100.6,
+    "z": -17.9
+   },
+   {
+    "tipo": "cobre",
+    "x": -146.6,
+    "z": -25.7
+   },
+   {
+    "tipo": "cobre",
+    "x": -29.6,
+    "z": -12.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 92.9,
+    "z": 11.5
+   },
+   {
+    "tipo": "cobre",
+    "x": 1.5,
+    "z": 90.9
+   },
+   {
+    "tipo": "cobre",
+    "x": -92,
+    "z": -103.2
+   },
+   {
+    "tipo": "cobre",
+    "x": 13.4,
+    "z": -7.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 56.6,
+    "z": -1.6
+   },
+   {
+    "tipo": "cobre",
+    "x": -79.4,
+    "z": -78.4
+   },
+   {
+    "tipo": "cobre",
+    "x": 153.2,
+    "z": -109.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 191.2,
+    "z": 8.4
+   },
+   {
+    "tipo": "ferro",
+    "x": 91.3,
+    "z": 35.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 118.5,
+    "z": -69.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -108.1,
+    "z": 34
+   },
+   {
+    "tipo": "ferro",
+    "x": 160,
+    "z": 55.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 40.5,
+    "z": 12.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -187.1,
+    "z": 115
+   },
+   {
+    "tipo": "ferro",
+    "x": -144,
+    "z": -32.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 7,
+    "z": -13.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 108.7,
+    "z": 1.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -116,
+    "z": -12.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -62.4,
+    "z": -90.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -79,
+    "z": 52.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -146.6,
+    "z": 72
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -99.2,
+    "z": 32.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 46.1,
+    "z": 75.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 70.4,
+    "z": 33.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 62.2,
+    "z": 74.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 135.1,
+    "z": 34.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 109.6,
+    "z": -68
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -108.3,
+    "z": 3.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 41.5,
+    "z": -0.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -155.1,
+    "z": 86.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -138,
+    "z": 49.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -194.1,
+    "z": 92.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 127.3,
+    "z": -58.5
+   },
+   {
+    "tipo": "ninho",
+    "x": -26.8,
+    "z": 97.1
+   },
+   {
+    "tipo": "ninho",
+    "x": 172.9,
+    "z": -79.1
+   },
+   {
+    "tipo": "ninho",
+    "x": -162.6,
+    "z": 90.7
+   },
+   {
+    "tipo": "ninho",
+    "x": 23.1,
+    "z": 103.1
+   },
+   {
+    "tipo": "ninho",
+    "x": 88,
+    "z": 89.9
+   },
+   {
+    "tipo": "ninho",
+    "x": 16.2,
+    "z": 108.3
+   },
+   {
+    "tipo": "ninho",
+    "x": -186,
+    "z": -12.8
+   },
+   {
+    "tipo": "ninho",
+    "x": -58.2,
+    "z": 29.8
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "lobo"
+    ],
+    "x": 164,
+    "z": -34
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": 186,
+    "z": -72
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": 134,
+    "z": -58
+   },
+   {
+    "tipos": [
+     "bandido",
+     "bandido"
+    ],
+    "x": 98,
+    "z": -18
+   },
+   {
+    "tipos": [
+     "javali"
+    ],
+    "x": 50,
+    "z": 4
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": 82,
+    "z": 50
+   },
+   {
+    "tipos": [
+     "goblin",
+     "goblin"
+    ],
+    "x": -16,
+    "z": 10
+   },
+   {
+    "tipos": [
+     "goblin",
+     "goblin",
+     "goblin_arco"
+    ],
+    "x": -52,
+    "z": 54
+   },
+   {
+    "tipos": [
+     "goblin",
+     "goblin"
+    ],
+    "x": -62,
+    "z": -24
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": -22,
+    "z": -48
+   },
+   {
+    "tipos": [
+     "bandido",
+     "bandido",
+     "bandido_besta"
+    ],
+    "x": -118,
+    "z": -78
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": -112,
+    "z": -8
+   },
+   {
+    "tipos": [
+     "lobo"
+    ],
+    "x": -148,
+    "z": 30
+   },
+   {
+    "tipos": [
+     "bandido",
+     "bandido_besta"
+    ],
+    "x": -142,
+    "z": -44
+   },
+   {
+    "tipos": [
+     "ladrao",
+     "ladrao"
+    ],
+    "noite": true,
+    "x": -186,
+    "z": -38
+   },
+   {
+    "tipos": [
+     "ladrao",
+     "ladrao",
+     "ladrao"
+    ],
+    "noite": true,
+    "x": -184,
+    "z": 56
+   },
+   {
+    "tipos": [
+     "ladrao",
+     "ladrao"
+    ],
+    "noite": true,
+    "x": -150,
+    "z": 4
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "mata",
+    "texto": "Entrar na Mata das Ervas",
+    "x": 112,
+    "z": -108
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "caverna",
+    "texto": "Entrar na Caverna dos Goblins",
+    "x": -72,
+    "z": 64.6
+   },
+   {
+    "acao": "marco",
+    "alvo": "marco1",
+    "texto": "Examinar a Torre Partida",
+    "x": 152,
+    "z": 33.4
+   },
+   {
+    "acao": "marco",
+    "alvo": "marco2",
+    "texto": "Examinar o Carvalho Velho",
+    "x": 40,
+    "z": -37
+   },
+   {
+    "acao": "marco",
+    "alvo": "marco3",
+    "texto": "Examinar a Pedra dos Quatro Reinos",
+    "x": -95,
+    "z": 24.4
+   },
+   {
+    "acao": "historia",
+    "alvo": "vista2",
+    "texto": "Olhar a vista",
+    "x": 127,
+    "z": -8
+   },
+   {
+    "acao": "historia",
+    "alvo": "nomes",
+    "texto": "Ler os nomes",
+    "x": -85,
+    "z": -94
+   }
+  ],
+  "itens": [
+   {
+    "id": "caixa_esp",
+    "x": 56,
+    "z": 14
+   },
+   {
+    "id": "caixa_esp",
+    "x": -14,
+    "z": -24
+   },
+   {
+    "id": "caixa_esp",
+    "x": -84,
+    "z": -16
+   },
+   {
+    "id": "caixa_esp",
+    "x": 122,
+    "z": -30
+   },
+   {
+    "id": "medalha",
+    "x": -97,
+    "z": -102
+   },
+   {
+    "id": "chapeu_mae",
+    "x": 92,
+    "z": -14
+   }
+  ],
+  "saidas": [
+   {
+    "para": "barrovelho",
+    "x": 240,
+    "z": 0
+   },
+   {
+    "para": "valdoria",
+    "x": -240,
+    "z": 0
+   },
+   {
+    "para": "brejo",
+    "x": -213,
+    "z": 130
+   },
+   {
+    "para": "velha",
+    "x": 100,
+    "z": 130
+   },
+   {
+    "para": "norte",
+    "x": 138,
+    "z": -130
+   },
+   {
+    "para": "norte",
+    "x": -118,
+    "z": -130
+   }
+  ],
+  "pontos": {
+   "leste": [
+    228,
+    1
+   ],
+   "oeste": [
+    -221,
+    0
+   ],
+   "mata": [
+    112,
+    -103
+   ],
+   "caverna": [
+    -72,
+    59
+   ],
+   "renasce": [
+    15.4,
+    48.4
+   ]
+  }
+ },
+ "valdoria": {
+  "tam": [
+   244,
+   260
+  ],
+  "mapa": [
+   1220,
+   1300
+  ],
+  "casas": [
+   {
+    "id": "merc1",
+    "x": -17.3,
+    "z": -26.8
+   },
+   {
+    "id": "nobre1",
+    "x": -30.1,
+    "z": -45.9
+   },
+   {
+    "id": "oper1",
+    "x": 32,
+    "z": 72.1
+   }
+  ],
+  "portas": [
+   {
+    "id": "guilda2",
+    "x": 29.8,
+    "z": 11.5
+   },
+   {
+    "id": "padaria",
+    "x": 26.6,
+    "z": 17.6
+   },
+   {
+    "id": "mapas2",
+    "x": 17.3,
+    "z": 26.8
+   },
+   {
+    "id": "marcenaria",
+    "x": 10.5,
+    "z": 30.1
+   },
+   {
+    "id": "runas",
+    "x": -17.3,
+    "z": 26.8
+   },
+   {
+    "id": "minha2",
+    "x": -29.8,
+    "z": 11.5
+   },
+   {
+    "id": "estalagem",
+    "x": -26.6,
+    "z": -17.6
+   },
+   {
+    "id": "joias",
+    "x": 10.5,
+    "z": -30.1
+   },
+   {
+    "id": "maison",
+    "x": 17.3,
+    "z": -26.8
+   },
+   {
+    "id": "academia",
+    "x": 26.6,
+    "z": -17.6
+   },
+   {
+    "id": "forja2",
+    "x": 53.2,
+    "z": 13.5
+   }
+  ],
+  "gente": [
+   {
+    "id": "caelum",
+    "x": 0,
+    "z": -8.6
+   },
+   {
+    "id": "sskar",
+    "x": 11.5,
+    "z": -4.7
+   },
+   {
+    "id": "plinio",
+    "x": -14.2,
+    "z": -14.6
+   },
+   {
+    "id": "ratinho",
+    "x": 17.7,
+    "z": 39.6
+   },
+   {
+    "id": "thrain",
+    "x": 5.2,
+    "z": 5.2
+   },
+   {
+    "id": "bia",
+    "x": 5,
+    "z": 27
+   },
+   {
+    "id": "amelia",
+    "x": -77.6,
+    "z": 0
+   },
+   {
+    "id": "guarda1",
+    "x": -79,
+    "z": -3.4
+   },
+   {
+    "id": "guarda2",
+    "x": -79,
+    "z": 3.4
+   },
+   {
+    "id": "guarda1",
+    "x": 107,
+    "z": -5
+   },
+   {
+    "id": "guarda2",
+    "x": 107,
+    "z": 5
+   },
+   {
+    "id": "quirino2",
+    "x": 97.4,
+    "z": 3
+   },
+   {
+    "id": "peregrine",
+    "x": -11.7,
+    "z": 14.2
+   },
+   {
+    "id": "mortimer",
+    "x": 13.9,
+    "z": -11.2
+   }
+  ],
+  "nos": [],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "banca",
+    "texto": "Cuidar da sua banca",
+    "x": 5.6,
+    "z": -13.8
+   },
+   {
+    "acao": "forja",
+    "texto": "Usar a Grande Forja",
+    "x": 52,
+    "z": 26.7
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 29.6,
+    "z": 8.2
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "merc1",
+    "texto": "À venda: Casa da Praça",
+    "x": -17.3,
+    "z": -26.8
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "nobre1",
+    "texto": "À venda: Mansão das Tílias",
+    "x": -30.1,
+    "z": -45.9
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "oper1",
+    "texto": "À venda: Sobrado da Rua Funda",
+    "x": 32,
+    "z": 72.1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "guilda2",
+    "texto": "Entrar: Guilda dos Aventureiros",
+    "x": 29.8,
+    "z": 11.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "padaria",
+    "texto": "Entrar: Padaria",
+    "x": 26.6,
+    "z": 17.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "mapas2",
+    "texto": "Entrar: Cartografia Real",
+    "x": 17.3,
+    "z": 26.8
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "marcenaria",
+    "texto": "Entrar: Marcenaria",
+    "x": 10.5,
+    "z": 30.1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "runas",
+    "texto": "Entrar: Oficina de Runas",
+    "x": -17.3,
+    "z": 26.8
+   },
+   {
+    "acao": "comprarLoja",
+    "alvo": "minha2",
+    "texto": "Loja à venda: 2200 moedas",
+    "x": -29.8,
+    "z": 11.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "estalagem",
+    "texto": "Entrar: Estalagem do Relógio",
+    "x": -26.6,
+    "z": -17.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "joias",
+    "texto": "Entrar: Joalheria",
+    "x": 10.5,
+    "z": -30.1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "maison",
+    "texto": "Entrar: Maison Genevieve",
+    "x": 17.3,
+    "z": -26.8
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "academia",
+    "texto": "Entrar: Academia Quebra-Bigorna",
+    "x": 26.6,
+    "z": -17.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "forja2",
+    "texto": "Entrar: Grande Forja",
+    "x": 53.2,
+    "z": 13.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 44.2,
+    "z": 32.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 22.8,
+    "z": 49.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 12.3,
+    "z": 53.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -22.8,
+    "z": 49.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -32.4,
+    "z": 44.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 22.8,
+    "z": -49.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 32.4,
+    "z": -44.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 49.6,
+    "z": -23.5
+   },
+   {
+    "acao": "historia",
+    "alvo": "vista3",
+    "texto": "Olhar a vista",
+    "x": -66,
+    "z": 24
+   },
+   {
+    "acao": "historia",
+    "alvo": "musica",
+    "texto": "Ouvir a música",
+    "x": 3.4,
+    "z": 8.6
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "estrada",
+    "x": 122,
+    "z": 0
+   },
+   {
+    "para": "porto",
+    "x": -100,
+    "z": 130
+   },
+   {
+    "para": "altaneira",
+    "x": -3,
+    "z": -130
+   }
+  ],
+  "pontos": {
+   "minhaBanca": [
+    4.9,
+    -12.1
+   ],
+   "beco": [
+    17.7,
+    39.6
+   ],
+   "casa_merc1": [
+    -17.3,
+    -26.8
+   ],
+   "casa_nobre1": [
+    -30.1,
+    -45.9
+   ],
+   "casa_oper1": [
+    32,
+    72.1
+   ],
+   "portao": [
+    104,
+    0
+   ],
+   "renasce": [
+    9.4,
+    -22
+   ],
+   "carroca": [
+    95,
+    2
+   ]
+  }
+ },
+ "cinzal": {
+  "tam": [
+   200,
+   190
+  ],
+  "mapa": [
+   1000,
+   950
+  ],
+  "casas": [
+   {
+    "id": "cinza1",
+    "x": -22,
+    "z": -7.4
+   }
+  ],
+  "portas": [
+   {
+    "id": "cantina",
+    "x": -16,
+    "z": 6.2
+   },
+   {
+    "id": "companhia",
+    "x": -10,
+    "z": -8.6
+   }
+  ],
+  "gente": [
+   {
+    "id": "dorin",
+    "x": 34.8,
+    "z": -34.6
+   },
+   {
+    "id": "hettie",
+    "x": -19.6,
+    "z": 5.6
+   },
+   {
+    "id": "tibbs",
+    "x": 9,
+    "z": 5
+   },
+   {
+    "id": "ugarte",
+    "x": 41.6,
+    "z": -8
+   },
+   {
+    "id": "primo1",
+    "x": -55,
+    "z": 4.6
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "cobre",
+    "x": 69.6,
+    "z": -49.5
+   },
+   {
+    "tipo": "cobre",
+    "x": 40.7,
+    "z": -40.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 0,
+    "z": -42.5
+   },
+   {
+    "tipo": "cobre",
+    "x": 48,
+    "z": -46.7
+   },
+   {
+    "tipo": "cobre",
+    "x": 19.2,
+    "z": -35.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 76,
+    "z": -51.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 42.8,
+    "z": -66.3
+   },
+   {
+    "tipo": "ferro",
+    "x": -64.2,
+    "z": -69
+   },
+   {
+    "tipo": "ferro",
+    "x": 7.1,
+    "z": -41.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 8,
+    "z": -65.2
+   },
+   {
+    "tipo": "ferro",
+    "x": -20.2,
+    "z": -63.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -12.7,
+    "z": -65.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -38.7,
+    "z": -67.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 12.6,
+    "z": 77.2
+   },
+   {
+    "tipo": "madeira",
+    "x": 76.1,
+    "z": 47.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -85.6,
+    "z": 43.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 37.4,
+    "z": 74.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 64,
+    "z": 40.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -56,
+    "z": 78.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -22.4,
+    "z": 66.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 73.2,
+    "z": 61.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -54.6,
+    "z": 47.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 40.7,
+    "z": 59.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -41.3,
+    "z": 56.6
+   },
+   {
+    "tipo": "erva",
+    "x": 64.4,
+    "z": 70.6
+   },
+   {
+    "tipo": "erva",
+    "x": 63.5,
+    "z": 57.9
+   },
+   {
+    "tipo": "erva",
+    "x": 69.5,
+    "z": 80.9
+   },
+   {
+    "tipo": "erva",
+    "x": 82.4,
+    "z": 52.3
+   },
+   {
+    "tipo": "ninho",
+    "x": -49.6,
+    "z": 45.1
+   },
+   {
+    "tipo": "ninho",
+    "x": 32,
+    "z": 77.8
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": -66,
+    "z": 58
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": 84,
+    "z": 54
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": 4,
+    "z": 68
+   },
+   {
+    "tipos": [
+     "aranha",
+     "aranha"
+    ],
+    "x": 80,
+    "z": -46
+   },
+   {
+    "tipos": [
+     "aranha",
+     "morcego"
+    ],
+    "x": -66,
+    "z": -52
+   }
+  ],
+  "inter": [
+   {
+    "acao": "forja",
+    "texto": "Usar a fundição",
+    "x": 39.4,
+    "z": -8.8
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "mina",
+    "texto": "Entrar na Mina Velha",
+    "x": 30,
+    "z": -46
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -2.7,
+    "z": 7.4
+   },
+   {
+    "acao": "tabua",
+    "alvo": "karn",
+    "texto": "Ler a tábua",
+    "x": 76.6,
+    "z": 5.4
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "cinza1",
+    "texto": "À venda: Número Cinco da Fileira",
+    "x": -22,
+    "z": -7.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "cantina",
+    "texto": "Entrar: Cantina da Nell",
+    "x": -16,
+    "z": 6.2
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "companhia",
+    "texto": "Entrar: Armazém da Companhia",
+    "x": -10,
+    "z": -8.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -58,
+    "z": -7.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -49,
+    "z": -7.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -40,
+    "z": -7.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -31,
+    "z": -7.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -32.7,
+    "z": 28.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -22.9,
+    "z": 28.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -13.1,
+    "z": 28.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -3.3,
+    "z": 28.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": 15.3,
+    "z": 7.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 9,
+    "texto": "Bater na porta",
+    "x": 42.8,
+    "z": 7.9
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "barrovelho",
+    "x": -100,
+    "z": 0
+   },
+   {
+    "para": "marco",
+    "x": 40,
+    "z": 95
+   },
+   {
+    "para": "toldur",
+    "x": 100,
+    "z": 68
+   },
+   {
+    "para": "trovao",
+    "x": 100,
+    "z": -10
+   }
+  ],
+  "pontos": {
+   "casa_cinza1": [
+    -22,
+    -7.4
+   ],
+   "oeste": [
+    -91,
+    0
+   ],
+   "inicio": [
+    -76,
+    0
+   ],
+   "sul": [
+    40,
+    86
+   ],
+   "mina": [
+    30,
+    -41.4
+   ],
+   "casa": [
+    -22,
+    -7.4
+   ],
+   "renasce": [
+    2,
+    4
+   ],
+   "carroca": [
+    -58,
+    3.4
+   ]
+  }
+ },
+ "marco": {
+  "tam": [
+   190,
+   200
+  ],
+  "mapa": [
+   950,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "front1",
+    "x": -6.7,
+    "z": 36.2
+   }
+  ],
+  "portas": [
+   {
+    "id": "lareira",
+    "x": 5.9,
+    "z": -14.3
+   },
+   {
+    "id": "troca",
+    "x": -6.2,
+    "z": 13.6
+   }
+  ],
+  "gente": [
+   {
+    "id": "osric",
+    "x": 1.8,
+    "z": 40.4
+   },
+   {
+    "id": "alden",
+    "x": 42,
+    "z": -5.6
+   },
+   {
+    "id": "ithiel",
+    "x": -2.8,
+    "z": 72.4
+   },
+   {
+    "id": "joss",
+    "x": -3.4,
+    "z": 5
+   },
+   {
+    "id": "primo2",
+    "x": 2.2,
+    "z": -46.4
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "flor_lua",
+    "x": 60.2,
+    "z": 77
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -65,
+    "z": 84.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -70.2,
+    "z": 85.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -76.8,
+    "z": 89.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 31.1,
+    "z": 88.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -52.5,
+    "z": 83.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 49,
+    "z": 74.2
+   },
+   {
+    "tipo": "erva",
+    "x": -50.3,
+    "z": -15
+   },
+   {
+    "tipo": "erva",
+    "x": -64.5,
+    "z": -24.2
+   },
+   {
+    "tipo": "erva",
+    "x": 79.3,
+    "z": -13.9
+   },
+   {
+    "tipo": "erva",
+    "x": 48.1,
+    "z": -20.6
+   },
+   {
+    "tipo": "erva",
+    "x": -69.8,
+    "z": -88.5
+   },
+   {
+    "tipo": "erva",
+    "x": -21.7,
+    "z": -68.4
+   },
+   {
+    "tipo": "erva",
+    "x": 65.4,
+    "z": -72.4
+   },
+   {
+    "tipo": "erva",
+    "x": -79.2,
+    "z": -43.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 70.2,
+    "z": 27.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 44.3,
+    "z": 31.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -63.4,
+    "z": -81.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 50.7,
+    "z": -3.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -2.8,
+    "z": -81.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 42.2,
+    "z": -8.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -68.8,
+    "z": 21.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 78.1,
+    "z": 17.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 24.3,
+    "z": -39.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -87.3,
+    "z": -36.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -73.2,
+    "z": 23.1
+   },
+   {
+    "tipo": "ferro",
+    "x": -77.9,
+    "z": 28.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 0.8,
+    "z": 90.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -48.7,
+    "z": 75.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -70.4,
+    "z": 77.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -19.6,
+    "z": 75
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -30.4,
+    "z": 90.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -37.8,
+    "z": 88.2
+   },
+   {
+    "tipo": "ninho",
+    "x": -41.2,
+    "z": -87.1
+   },
+   {
+    "tipo": "ninho",
+    "x": -24.7,
+    "z": -59.6
+   },
+   {
+    "tipo": "ninho",
+    "x": 11.9,
+    "z": -59.7
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "bandido",
+     "bandido"
+    ],
+    "x": -52,
+    "z": -70
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": -66,
+    "z": 26
+   },
+   {
+    "tipos": [
+     "bandido",
+     "bandido",
+     "ladrao"
+    ],
+    "x": 74,
+    "z": -56
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": 72,
+    "z": 28
+   },
+   {
+    "tipos": [
+     "raiz",
+     "raiz"
+    ],
+    "x": 52,
+    "z": 88
+   },
+   {
+    "tipos": [
+     "raiz",
+     "raiz"
+    ],
+    "x": -50,
+    "z": 86
+   }
+  ],
+  "inter": [
+   {
+    "acao": "marcoguerra",
+    "texto": "Ler os nomes na pedra",
+    "x": -2.9,
+    "z": -0.6
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -6.2,
+    "z": 7.2
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "front1",
+    "texto": "À venda: Casa do Remendo",
+    "x": -6.7,
+    "z": 36.2
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "lareira",
+    "texto": "Entrar: A Última Lareira",
+    "x": 5.9,
+    "z": -14.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "troca",
+    "texto": "Entrar: Posto de Trocas",
+    "x": -6.2,
+    "z": 13.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 7.3,
+    "z": -34.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -7.3,
+    "z": -23.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 34.9,
+    "z": 10.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -26.3,
+    "z": 1.8
+   }
+  ],
+  "itens": [
+   {
+    "id": "carta_ithiel",
+    "x": 45,
+    "z": 42.4
+   }
+  ],
+  "saidas": [
+   {
+    "para": "cinzal",
+    "x": 40,
+    "z": -100
+   },
+   {
+    "para": "campos",
+    "x": -95,
+    "z": -7
+   },
+   {
+    "para": "naelis",
+    "x": -5,
+    "z": 100
+   }
+  ],
+  "pontos": {
+   "casa_front1": [
+    -6.7,
+    36.2
+   ],
+   "norte": [
+    39.4,
+    -91
+   ],
+   "inicio": [
+    33,
+    -78
+   ],
+   "casa": [
+    -6.7,
+    36.2
+   ],
+   "renasce": [
+    3,
+    -7
+   ],
+   "carroca": [
+    3,
+    -46
+   ]
+  }
+ },
+ "porto": {
+  "tam": [
+   220,
+   230
+  ],
+  "mapa": [
+   1100,
+   1150
+  ],
+  "casas": [
+   {
+    "id": "porto1",
+    "x": -15.3,
+    "z": 39
+   }
+  ],
+  "portas": [
+   {
+    "id": "porao",
+    "x": -58,
+    "z": -16.4
+   },
+   {
+    "id": "cabine",
+    "x": -42.6,
+    "z": 27.6
+   },
+   {
+    "id": "peixaria",
+    "x": -15.3,
+    "z": -19
+   },
+   {
+    "id": "alfandega",
+    "x": -15.3,
+    "z": -9.6
+   },
+   {
+    "id": "sereia",
+    "x": -15.3,
+    "z": 9.6
+   },
+   {
+    "id": "importados",
+    "x": -15.3,
+    "z": 19
+   }
+  ],
+  "gente": [
+   {
+    "id": "isolde",
+    "x": -27,
+    "z": -11.4
+   },
+   {
+    "id": "brokk",
+    "x": 6.4,
+    "z": 76
+   },
+   {
+    "id": "finn",
+    "x": 33,
+    "z": -23.5
+   },
+   {
+    "id": "sskel",
+    "x": -17.8,
+    "z": -14
+   },
+   {
+    "id": "primo3",
+    "x": 72,
+    "z": -3.4
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 94.2,
+    "z": 58.3
+   },
+   {
+    "tipo": "erva",
+    "x": 99.2,
+    "z": 72.5
+   },
+   {
+    "tipo": "erva",
+    "x": 83,
+    "z": 77
+   },
+   {
+    "tipo": "erva",
+    "x": 50.6,
+    "z": 69
+   },
+   {
+    "tipo": "erva",
+    "x": 60,
+    "z": 107.6
+   },
+   {
+    "tipo": "erva",
+    "x": 61.3,
+    "z": 88.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 28.8,
+    "z": -96.2
+   },
+   {
+    "tipo": "madeira",
+    "x": 26.5,
+    "z": -91.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 71.3,
+    "z": -62.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 23.9,
+    "z": -74.6
+   },
+   {
+    "tipo": "madeira",
+    "x": 90.7,
+    "z": -89.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 62.4,
+    "z": -95.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 70.9,
+    "z": -90
+   },
+   {
+    "tipo": "madeira",
+    "x": 63,
+    "z": -70
+   },
+   {
+    "tipo": "madeira",
+    "x": 98.2,
+    "z": 94.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 88.1,
+    "z": 63.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 80.4,
+    "z": 66.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 70.8,
+    "z": 69.8
+   },
+   {
+    "tipo": "ninho",
+    "x": 22.8,
+    "z": 96.8
+   },
+   {
+    "tipo": "ninho",
+    "x": 50.3,
+    "z": -87.7
+   },
+   {
+    "tipo": "ninho",
+    "x": 84.4,
+    "z": -71.9
+   },
+   {
+    "tipo": "cobre",
+    "x": -26,
+    "z": -82.6
+   },
+   {
+    "tipo": "cobre",
+    "x": -29.4,
+    "z": -71.3
+   },
+   {
+    "tipo": "cobre",
+    "x": 12.9,
+    "z": -96.3
+   },
+   {
+    "tipo": "cobre",
+    "x": -16.2,
+    "z": -84.7
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "ladrao",
+     "bandido"
+    ],
+    "x": 62,
+    "z": 84
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": 88,
+    "z": -84
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": 0,
+    "z": -90
+   }
+  ],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -21.8,
+    "z": -20
+   },
+   {
+    "acao": "farol",
+    "texto": "Bater na porta do farol",
+    "x": -65.4,
+    "z": -83.4
+   },
+   {
+    "acao": "barco",
+    "texto": "Subir no barco",
+    "x": -47.4,
+    "z": 42
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "porto1",
+    "texto": "À venda: Casa do Cais",
+    "x": -15.3,
+    "z": 39
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "porao",
+    "texto": "Entrar: Navio do Cacau",
+    "x": -58,
+    "z": -16.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "cabine",
+    "texto": "Entrar: Vapor Imperatriz",
+    "x": -42.6,
+    "z": 27.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "peixaria",
+    "texto": "Entrar: Peixaria da Marnie",
+    "x": -15.3,
+    "z": -19
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "alfandega",
+    "texto": "Entrar: Alfândega Real",
+    "x": -15.3,
+    "z": -9.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "sereia",
+    "texto": "Entrar: A Sereia Caolha",
+    "x": -15.3,
+    "z": 9.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "importados",
+    "texto": "Entrar: Importados do Zhar",
+    "x": -15.3,
+    "z": 19
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -15.3,
+    "z": 29
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 8.7,
+    "z": -19
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 8.7,
+    "z": 19
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 19,
+    "z": -19
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 19,
+    "z": 19
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 47,
+    "z": -19
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 47,
+    "z": 19
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 57,
+    "z": -19
+   }
+  ],
+  "itens": [
+   {
+    "id": "caixa_contra",
+    "x": -27,
+    "z": -57.6
+   },
+   {
+    "id": "caixa_contra",
+    "x": -19.4,
+    "z": 72
+   },
+   {
+    "id": "caixa_contra",
+    "x": 33,
+    "z": 42
+   }
+  ],
+  "saidas": [
+   {
+    "para": "valdoria",
+    "x": 40,
+    "z": -115
+   },
+   {
+    "para": "brejo",
+    "x": 110,
+    "z": -59
+   }
+  ],
+  "pontos": {
+   "casa_porto1": [
+    -15.3,
+    39
+   ],
+   "barco": [
+    -47.4,
+    42
+   ],
+   "norte": [
+    40,
+    -104
+   ],
+   "inicio": [
+    42.6,
+    -95
+   ],
+   "casa": [
+    -15.3,
+    39
+   ],
+   "renasce": [
+    -22.6,
+    9.6
+   ],
+   "carroca": [
+    74,
+    2.4
+   ],
+   "beco": [
+    33,
+    -23.5
+   ]
+  }
+ },
+ "norte": {
+  "tam": [
+   480,
+   220
+  ],
+  "mapa": [
+   1400,
+   642
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": -142.2,
+    "z": 27
+   },
+   {
+    "tipo": "ferro",
+    "x": 167.2,
+    "z": 43
+   },
+   {
+    "tipo": "ferro",
+    "x": -117.5,
+    "z": 50.1
+   },
+   {
+    "tipo": "ferro",
+    "x": 103.8,
+    "z": 22.1
+   },
+   {
+    "tipo": "ferro",
+    "x": -114.5,
+    "z": -11.1
+   },
+   {
+    "tipo": "ferro",
+    "x": -12.2,
+    "z": -77.7
+   },
+   {
+    "tipo": "ferro",
+    "x": -171.8,
+    "z": -65.1
+   },
+   {
+    "tipo": "ferro",
+    "x": 40.7,
+    "z": -56.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 160.8,
+    "z": 28.1
+   },
+   {
+    "tipo": "cobre",
+    "x": 24,
+    "z": -51.3
+   },
+   {
+    "tipo": "cobre",
+    "x": -173.9,
+    "z": -34.7
+   },
+   {
+    "tipo": "cobre",
+    "x": 178.4,
+    "z": 38.8
+   },
+   {
+    "tipo": "cobre",
+    "x": -149.3,
+    "z": -75
+   },
+   {
+    "tipo": "cobre",
+    "x": 84.7,
+    "z": 95.2
+   },
+   {
+    "tipo": "cobre",
+    "x": -47.2,
+    "z": -39.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 200.4,
+    "z": 7.2
+   },
+   {
+    "tipo": "erva",
+    "x": 46.9,
+    "z": -25
+   },
+   {
+    "tipo": "erva",
+    "x": -56.6,
+    "z": -5.1
+   },
+   {
+    "tipo": "erva",
+    "x": 223.6,
+    "z": -29
+   },
+   {
+    "tipo": "erva",
+    "x": 9.7,
+    "z": 40.2
+   },
+   {
+    "tipo": "erva",
+    "x": 70.5,
+    "z": -27
+   },
+   {
+    "tipo": "erva",
+    "x": -19.6,
+    "z": 63.5
+   },
+   {
+    "tipo": "erva",
+    "x": -173.2,
+    "z": -21.6
+   },
+   {
+    "tipo": "erva",
+    "x": -18.1,
+    "z": 19.1
+   },
+   {
+    "tipo": "erva",
+    "x": 61.3,
+    "z": 73.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -220.2,
+    "z": -46.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -36.4,
+    "z": 76.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 166.6,
+    "z": -22.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -21.8,
+    "z": 90.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -124.3,
+    "z": 41.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -215.1,
+    "z": 55.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -59.8,
+    "z": 27.9
+   },
+   {
+    "tipo": "madeira",
+    "x": -142.4,
+    "z": -70.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 186.8,
+    "z": 96.3
+   },
+   {
+    "tipo": "madeira",
+    "x": -6.6,
+    "z": 34.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -40.8,
+    "z": 11.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 188.8,
+    "z": 75.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -96.3,
+    "z": 72.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 37.4,
+    "z": 3
+   },
+   {
+    "tipo": "madeira",
+    "x": -164.4,
+    "z": 4.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -56.9,
+    "z": 4.7
+   },
+   {
+    "tipo": "ninho",
+    "x": 21.5,
+    "z": 65.5
+   },
+   {
+    "tipo": "ninho",
+    "x": -93.5,
+    "z": 16.1
+   },
+   {
+    "tipo": "ninho",
+    "x": -159.5,
+    "z": 95.5
+   },
+   {
+    "tipo": "ninho",
+    "x": -167.5,
+    "z": 13.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 144,
+    "z": -13.6
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": 216.9,
+    "z": -1.2
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": 101.7,
+    "z": 63.3
+   },
+   {
+    "tipos": [
+     "bandido",
+     "bandido_besta"
+    ],
+    "x": 47.5,
+    "z": -1.7
+   },
+   {
+    "tipos": [
+     "bandido",
+     "bandido",
+     "bandido_besta"
+    ],
+    "x": -51.5,
+    "z": 87.1
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": -101.5,
+    "z": -4.6
+   },
+   {
+    "tipos": [
+     "golem"
+    ],
+    "x": 29.5,
+    "z": 58.9
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "noite": true,
+    "x": 154.5,
+    "z": 36.2
+   },
+   {
+    "tipos": [
+     "ladrao",
+     "ladrao"
+    ],
+    "noite": true,
+    "x": 169.2,
+    "z": 84.5
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "tempestade",
+    "texto": "Entrar no Salão das Tempestades",
+    "x": -135,
+    "z": -25.8
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "cripta",
+    "texto": "Descer à Cripta dos Sem-Nome",
+    "x": 1,
+    "z": -27.4
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "forte",
+    "texto": "Invadir o Forte dos Desertores",
+    "x": 189,
+    "z": 3
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "estrada",
+    "x": 138,
+    "z": 110
+   },
+   {
+    "para": "estrada",
+    "x": -118,
+    "z": 110
+   },
+   {
+    "para": "altaneira",
+    "x": -240,
+    "z": -2
+   },
+   {
+    "para": "moinho",
+    "x": 240,
+    "z": 42
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    141,
+    88
+   ],
+   "renasce": [
+    141,
+    88
+   ]
+  }
+ },
+ "brejo": {
+  "tam": [
+   316,
+   220
+  ],
+  "mapa": [
+   1400,
+   975
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "cogumelo",
+    "x": -46.4,
+    "z": -74.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -18.4,
+    "z": 14.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -100,
+    "z": -28.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -118.1,
+    "z": 25.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -17.3,
+    "z": -92.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 87.8,
+    "z": -39
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 43,
+    "z": -73.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -4.3,
+    "z": -87.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -53.5,
+    "z": -75.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -128.5,
+    "z": 1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -108.8,
+    "z": 13.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 67.3,
+    "z": -39.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -31.4,
+    "z": -22.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -76.8,
+    "z": -29.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 98.1,
+    "z": -71.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 94.8,
+    "z": -25.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 7.6,
+    "z": 4.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -6.3,
+    "z": 41.4
+   },
+   {
+    "tipo": "erva",
+    "x": -79.7,
+    "z": 0.7
+   },
+   {
+    "tipo": "erva",
+    "x": -10.9,
+    "z": 5.4
+   },
+   {
+    "tipo": "erva",
+    "x": -86.9,
+    "z": -26.7
+   },
+   {
+    "tipo": "erva",
+    "x": -77.8,
+    "z": -65.9
+   },
+   {
+    "tipo": "erva",
+    "x": -138.8,
+    "z": -43.9
+   },
+   {
+    "tipo": "erva",
+    "x": -62.7,
+    "z": -30.7
+   },
+   {
+    "tipo": "erva",
+    "x": -36.9,
+    "z": -95.4
+   },
+   {
+    "tipo": "erva",
+    "x": 114.5,
+    "z": -2.3
+   },
+   {
+    "tipo": "erva",
+    "x": -21.5,
+    "z": -75.7
+   },
+   {
+    "tipo": "erva",
+    "x": 57.4,
+    "z": 35.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 116.8,
+    "z": -76.7
+   },
+   {
+    "tipo": "madeira",
+    "x": -39.2,
+    "z": -73.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -66.8,
+    "z": -23.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -100.4,
+    "z": -47.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 97.4,
+    "z": -38.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -30.2,
+    "z": 15.6
+   },
+   {
+    "tipo": "madeira",
+    "x": 29.1,
+    "z": -81.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 32.9,
+    "z": -90.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 34.5,
+    "z": -65.3
+   },
+   {
+    "tipo": "ninho",
+    "x": -139.1,
+    "z": -69.1
+   },
+   {
+    "tipo": "ninho",
+    "x": 44.4,
+    "z": -66.2
+   },
+   {
+    "tipo": "ninho",
+    "x": 107.9,
+    "z": 20.2
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": 8.2,
+    "z": -31.8
+   },
+   {
+    "tipos": [
+     "raiz",
+     "raiz"
+    ],
+    "x": -67.5,
+    "z": -22.2
+   },
+   {
+    "tipos": [
+     "aranha",
+     "aranha"
+    ],
+    "x": 17.9,
+    "z": 14.6
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": 93.4,
+    "z": -25
+   },
+   {
+    "tipos": [
+     "bandido",
+     "bandido"
+    ],
+    "x": -105.3,
+    "z": -10.7
+   },
+   {
+    "tipos": [
+     "raiz",
+     "raiz",
+     "raiz"
+    ],
+    "noite": true,
+    "x": -78.7,
+    "z": -71.2
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "breu",
+    "texto": "Descer ao Fundo do Breu",
+    "x": 107,
+    "z": -63.6
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "templo",
+    "texto": "Entrar no Templo Afogado",
+    "x": -71,
+    "z": 9.6
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "estrada",
+    "x": 21,
+    "z": -110
+   },
+   {
+    "para": "porto",
+    "x": -158,
+    "z": -54
+   },
+   {
+    "para": "velha",
+    "x": 158,
+    "z": -6
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    -6,
+    -84
+   ],
+   "renasce": [
+    -6,
+    -84
+   ]
+  }
+ },
+ "velha": {
+  "tam": [
+   316,
+   200
+  ],
+  "mapa": [
+   1400,
+   886
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "madeira",
+    "x": 3.8,
+    "z": -65.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -126,
+    "z": -34.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 131.5,
+    "z": -8.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -26,
+    "z": 27.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -123.3,
+    "z": 45.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -91.4,
+    "z": 62.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -143.2,
+    "z": -30
+   },
+   {
+    "tipo": "madeira",
+    "x": -51,
+    "z": 19.9
+   },
+   {
+    "tipo": "madeira",
+    "x": -57.8,
+    "z": 3.2
+   },
+   {
+    "tipo": "madeira",
+    "x": 75.5,
+    "z": 8.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 97.7,
+    "z": 1.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -72.1,
+    "z": -55.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -38,
+    "z": -80
+   },
+   {
+    "tipo": "madeira",
+    "x": -0.3,
+    "z": -74.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -128.4,
+    "z": 39.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -101,
+    "z": -25.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -38.5,
+    "z": -47.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -75.1,
+    "z": 25.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -35.1,
+    "z": 3.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -0.2,
+    "z": 25.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 5.6,
+    "z": 83.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -102.3,
+    "z": 24.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 69.3,
+    "z": 35.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 80.4,
+    "z": 17.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 63.2,
+    "z": -71.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -124.8,
+    "z": 18.4
+   },
+   {
+    "tipo": "erva",
+    "x": 81.4,
+    "z": 72.1
+   },
+   {
+    "tipo": "erva",
+    "x": -35.1,
+    "z": 29.8
+   },
+   {
+    "tipo": "erva",
+    "x": 66.6,
+    "z": -39.2
+   },
+   {
+    "tipo": "erva",
+    "x": -75.6,
+    "z": -45.1
+   },
+   {
+    "tipo": "erva",
+    "x": -65.7,
+    "z": -26.7
+   },
+   {
+    "tipo": "erva",
+    "x": 108.1,
+    "z": 25.1
+   },
+   {
+    "tipo": "erva",
+    "x": -9.1,
+    "z": -23.5
+   },
+   {
+    "tipo": "erva",
+    "x": 131.1,
+    "z": -41.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 53.6,
+    "z": -79.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 57.7,
+    "z": -52.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -92.1,
+    "z": -13.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 21.2,
+    "z": -40.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -82.6,
+    "z": 48.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -130.8,
+    "z": -19.3
+   },
+   {
+    "tipo": "ninho",
+    "x": 110,
+    "z": 6.4
+   },
+   {
+    "tipo": "ninho",
+    "x": -26.4,
+    "z": -66.8
+   },
+   {
+    "tipo": "ninho",
+    "x": -26.9,
+    "z": -25.5
+   },
+   {
+    "tipo": "ninho",
+    "x": -12.9,
+    "z": -86.1
+   },
+   {
+    "tipo": "ninho",
+    "x": -35.5,
+    "z": 40.3
+   },
+   {
+    "tipo": "ninho",
+    "x": 22.3,
+    "z": 28
+   },
+   {
+    "tipo": "ninho",
+    "x": 46.4,
+    "z": -10.1
+   },
+   {
+    "tipo": "gema",
+    "x": 131,
+    "z": 18.8
+   },
+   {
+    "tipo": "gema",
+    "x": -16.9,
+    "z": -71
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "aranha",
+     "aranha"
+    ],
+    "x": 114,
+    "z": -26.8
+   },
+   {
+    "tipos": [
+     "aranha",
+     "aranha",
+     "aranha"
+    ],
+    "x": 100.2,
+    "z": 11.9
+   },
+   {
+    "tipos": [
+     "raiz",
+     "raiz"
+    ],
+    "x": -70.4,
+    "z": -32.3
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": 46.8,
+    "z": -50.3
+   },
+   {
+    "tipos": [
+     "goblin",
+     "goblin",
+     "goblin_arco"
+    ],
+    "x": -7.1,
+    "z": -44.2
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": 18,
+    "z": 68.5
+   },
+   {
+    "tipos": [
+     "aranha",
+     "aranha",
+     "aranha"
+    ],
+    "noite": true,
+    "x": -52.2,
+    "z": 17.4
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "ninho",
+    "texto": "Entrar no Ninho da Seda",
+    "x": -75,
+    "z": -5.6
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "cristal",
+    "texto": "Entrar na Gruta que Canta",
+    "x": 57,
+    "z": 0.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "estrada",
+    "x": 18,
+    "z": -100
+   },
+   {
+    "para": "campos",
+    "x": 158,
+    "z": -91
+   },
+   {
+    "para": "brejo",
+    "x": -158,
+    "z": 4
+   },
+   {
+    "para": "cinzaflor",
+    "x": 53,
+    "z": 100
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    95,
+    -78
+   ],
+   "renasce": [
+    95,
+    -78
+   ]
+  }
+ },
+ "campos": {
+  "tam": [
+   195,
+   202
+  ],
+  "mapa": [
+   975,
+   1010
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 13.6,
+    "z": -0.3
+   },
+   {
+    "tipo": "erva",
+    "x": 77.2,
+    "z": -57.5
+   },
+   {
+    "tipo": "erva",
+    "x": -49.3,
+    "z": 24.6
+   },
+   {
+    "tipo": "erva",
+    "x": 50.2,
+    "z": 11.7
+   },
+   {
+    "tipo": "erva",
+    "x": -33.9,
+    "z": -29.4
+   },
+   {
+    "tipo": "erva",
+    "x": 55.8,
+    "z": -54.9
+   },
+   {
+    "tipo": "erva",
+    "x": 9,
+    "z": 40.7
+   },
+   {
+    "tipo": "erva",
+    "x": 83.3,
+    "z": -73
+   },
+   {
+    "tipo": "erva",
+    "x": -29.7,
+    "z": 7.6
+   },
+   {
+    "tipo": "cobre",
+    "x": -81.6,
+    "z": 11.2
+   },
+   {
+    "tipo": "cobre",
+    "x": 72.9,
+    "z": -33.8
+   },
+   {
+    "tipo": "cobre",
+    "x": 57.1,
+    "z": 4
+   },
+   {
+    "tipo": "cobre",
+    "x": 47.4,
+    "z": -88.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 64,
+    "z": 33.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 65.8,
+    "z": -49.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -69,
+    "z": 18.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -11.3,
+    "z": -56.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 17.6,
+    "z": -52.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -69.9,
+    "z": -30.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -72.4,
+    "z": -64.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 78.4,
+    "z": -11.9
+   },
+   {
+    "tipo": "ninho",
+    "x": 16.8,
+    "z": -70.6
+   },
+   {
+    "tipo": "ninho",
+    "x": -76.9,
+    "z": -78.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 21.1,
+    "z": 35.4
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "javali"
+    ],
+    "x": 57.2,
+    "z": -23.8
+   },
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": -37.8,
+    "z": 11.4
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": 43.5,
+    "z": -62.9
+   },
+   {
+    "tipos": [
+     "goblin",
+     "goblin"
+    ],
+    "x": -39.2,
+    "z": -76.1
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "noite": true,
+    "x": -74.1,
+    "z": -16.3
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "labirinto",
+    "texto": "Entrar no Labirinto de Espinhos",
+    "x": 47.5,
+    "z": 22.8
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "velha",
+    "x": -97.5,
+    "z": -55
+   },
+   {
+    "para": "marco",
+    "x": 97.5,
+    "z": -6
+   },
+   {
+    "para": "barrovelho",
+    "x": 81.5,
+    "z": -101
+   },
+   {
+    "para": "bosque",
+    "x": -2.5,
+    "z": 101
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    70,
+    -52
+   ],
+   "renasce": [
+    70,
+    -52
+   ]
+  }
+ },
+ "naelis": {
+  "tam": [
+   200,
+   200
+  ],
+  "mapa": [
+   1000,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "naelis1",
+    "x": -29.9,
+    "z": -11.9
+   }
+  ],
+  "portas": [
+   {
+    "id": "galho",
+    "x": -17.5,
+    "z": 6.8
+   },
+   {
+    "id": "arcos",
+    "x": 21.7,
+    "z": 6.9
+   }
+  ],
+  "gente": [
+   {
+    "id": "saelis",
+    "x": -4,
+    "z": -13
+   },
+   {
+    "id": "orlaith",
+    "x": 16.4,
+    "z": -44.6
+   },
+   {
+    "id": "nimuel",
+    "x": 5,
+    "z": 9
+   },
+   {
+    "id": "primo4",
+    "x": -27.4,
+    "z": -58
+   },
+   {
+    "id": "guardae1",
+    "x": -36.6,
+    "z": -78
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -39.5,
+    "z": -55.8
+   },
+   {
+    "tipo": "erva",
+    "x": -9.2,
+    "z": 33.9
+   },
+   {
+    "tipo": "erva",
+    "x": -0.6,
+    "z": -38.5
+   },
+   {
+    "tipo": "erva",
+    "x": 65.4,
+    "z": 29.2
+   },
+   {
+    "tipo": "erva",
+    "x": -73.8,
+    "z": 39.4
+   },
+   {
+    "tipo": "erva",
+    "x": -76.4,
+    "z": 3.5
+   },
+   {
+    "tipo": "erva",
+    "x": 34,
+    "z": 12.3
+   },
+   {
+    "tipo": "erva",
+    "x": 52.9,
+    "z": -50.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 27,
+    "z": -37.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -25,
+    "z": -35
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 40.7,
+    "z": -5.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -7.6,
+    "z": 56
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 19.2,
+    "z": 65.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -50.9,
+    "z": 29.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 71.1,
+    "z": -47.9
+   },
+   {
+    "tipo": "madeira",
+    "x": -51.6,
+    "z": 59.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -42.4,
+    "z": 46.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 74.4,
+    "z": -21.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 52.4,
+    "z": -53.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -38.3,
+    "z": -74.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 46.5,
+    "z": -46.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -59.3,
+    "z": 35.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -12.1,
+    "z": 67.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 38.2,
+    "z": 65
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 15.1,
+    "z": -66.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 41,
+    "z": 25.7
+   },
+   {
+    "tipo": "seda",
+    "x": 5.6,
+    "z": -76.6
+   },
+   {
+    "tipo": "seda",
+    "x": 18.7,
+    "z": 52.3
+   },
+   {
+    "tipo": "seda",
+    "x": -59.7,
+    "z": 44
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "lanternas",
+    "texto": "Ler os nomes nas lanternas",
+    "x": 18,
+    "z": -47
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 7.2,
+    "z": -6.8
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "naelis1",
+    "texto": "À venda: Casa do Ninho",
+    "x": -29.9,
+    "z": -11.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "galho",
+    "texto": "Entrar: O Galho Torto",
+    "x": -17.5,
+    "z": 6.8
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "arcos",
+    "texto": "Entrar: Arcos do Aerin",
+    "x": 21.7,
+    "z": 6.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -5.1,
+    "z": 24
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 16.5,
+    "z": 27.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 31.1,
+    "z": -11.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -38.2,
+    "z": 22.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -47.3,
+    "z": -22.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -32.2,
+    "z": 45.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -15,
+    "z": -43.3
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "marco",
+    "x": -40,
+    "z": -100
+   },
+   {
+    "para": "bosque",
+    "x": -100,
+    "z": 23
+   },
+   {
+    "para": "lethien",
+    "x": 55,
+    "z": 100
+   }
+  ],
+  "pontos": {
+   "casa_naelis1": [
+    -29.9,
+    -11.9
+   ],
+   "lanternas": [
+    18,
+    -47
+   ],
+   "inicio": [
+    -29,
+    -68
+   ],
+   "renasce": [
+    2,
+    5
+   ],
+   "carroca": [
+    -26,
+    -60
+   ],
+   "casa": [
+    -29.9,
+    -11.9
+   ]
+  }
+ },
+ "bosque": {
+  "tam": [
+   225,
+   200
+  ],
+  "mapa": [
+   1125,
+   1000
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 81.6,
+    "z": -16.5
+   },
+   {
+    "tipo": "erva",
+    "x": 40.9,
+    "z": -10.5
+   },
+   {
+    "tipo": "erva",
+    "x": -91.6,
+    "z": -34.1
+   },
+   {
+    "tipo": "erva",
+    "x": -55.7,
+    "z": -27.9
+   },
+   {
+    "tipo": "erva",
+    "x": -56.5,
+    "z": -10.4
+   },
+   {
+    "tipo": "erva",
+    "x": -29.1,
+    "z": -50.3
+   },
+   {
+    "tipo": "erva",
+    "x": 56.7,
+    "z": 73
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -71,
+    "z": -22.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -42.8,
+    "z": -63.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -27.4,
+    "z": -32.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -84,
+    "z": -56.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 54.7,
+    "z": -30.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 44.5,
+    "z": 7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -60.9,
+    "z": 70.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -81.2,
+    "z": -87.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -80.3,
+    "z": -34.3
+   },
+   {
+    "tipo": "seda",
+    "x": 35.6,
+    "z": 56.3
+   },
+   {
+    "tipo": "seda",
+    "x": 61.7,
+    "z": -26.9
+   },
+   {
+    "tipo": "seda",
+    "x": 79,
+    "z": -33.9
+   },
+   {
+    "tipo": "seda",
+    "x": 52.8,
+    "z": -16.9
+   },
+   {
+    "tipo": "seda",
+    "x": 89,
+    "z": 12
+   },
+   {
+    "tipo": "seda",
+    "x": -85.6,
+    "z": 79.3
+   },
+   {
+    "tipo": "seda",
+    "x": 93.8,
+    "z": -8.7
+   },
+   {
+    "tipo": "seda",
+    "x": 62.3,
+    "z": 8.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -29.1,
+    "z": 17.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 21.7,
+    "z": 22.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -6.1,
+    "z": 50.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -42.4,
+    "z": 51.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 40.8,
+    "z": -83.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 31.4,
+    "z": 26.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 35.8,
+    "z": -34.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 85.2,
+    "z": 67.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 44.5,
+    "z": -60.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -97.7,
+    "z": 37.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -46.4,
+    "z": 60.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 8.5,
+    "z": -66.7
+   },
+   {
+    "tipo": "madeira",
+    "x": -72.2,
+    "z": 26.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -28.5,
+    "z": -41.1
+   },
+   {
+    "tipo": "ninho",
+    "x": -41,
+    "z": -29.6
+   },
+   {
+    "tipo": "ninho",
+    "x": -67.5,
+    "z": 38.4
+   },
+   {
+    "tipo": "ninho",
+    "x": 79.7,
+    "z": 7
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "espinheiro",
+     "espinheiro"
+    ],
+    "x": 46.6,
+    "z": 77.9
+   },
+   {
+    "tipos": [
+     "vagalume",
+     "vagalume",
+     "vagalume"
+    ],
+    "x": 1.7,
+    "z": 73
+   },
+   {
+    "tipos": [
+     "espinheiro",
+     "raiz"
+    ],
+    "x": -88.3,
+    "z": -56.5
+   },
+   {
+    "tipos": [
+     "cervo_sombra"
+    ],
+    "x": -89.8,
+    "z": 33.2
+   },
+   {
+    "tipos": [
+     "vagalume",
+     "vagalume",
+     "vagalume"
+    ],
+    "noite": true,
+    "x": 57.8,
+    "z": -2.3
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": 25.5,
+    "z": -60.6
+   }
+  ],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "uniao",
+    "texto": "Ler a pedra fundamental",
+    "x": -36.1,
+    "z": 25
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "raizes",
+    "texto": "Entrar nas Raízes Fundas",
+    "x": 66,
+    "z": 60.8
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "luar",
+    "texto": "Entrar no Santuário da Lua",
+    "x": -62,
+    "z": -60.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "campos",
+    "x": -17.5,
+    "z": -100
+   },
+   {
+    "para": "naelis",
+    "x": 112.5,
+    "z": 23
+   },
+   {
+    "para": "ilvaran",
+    "x": -27.5,
+    "z": 100
+   },
+   {
+    "para": "cinzaflor",
+    "x": -112.5,
+    "z": 13
+   }
+  ],
+  "pontos": {
+   "uniao": [
+    -38,
+    27
+   ],
+   "inicio": [
+    -14,
+    -88
+   ],
+   "renasce": [
+    -14,
+    -30
+   ]
+  }
+ },
+ "ilvaran": {
+  "tam": [
+   260,
+   260
+  ],
+  "mapa": [
+   1300,
+   1300
+  ],
+  "casas": [
+   {
+    "id": "ilvaran1",
+    "x": 62.6,
+    "z": 5.7
+   }
+  ],
+  "portas": [
+   {
+    "id": "salao",
+    "x": -20.7,
+    "z": 12.1
+   },
+   {
+    "id": "forjalua",
+    "x": 20.7,
+    "z": 12.1
+   },
+   {
+    "id": "herbario",
+    "x": -29.8,
+    "z": -11.7
+   },
+   {
+    "id": "palacio",
+    "x": 0,
+    "z": 50.9
+   }
+  ],
+  "gente": [
+   {
+    "id": "corvenal",
+    "x": 2.6,
+    "z": 27.8
+   },
+   {
+    "id": "ysmere",
+    "x": -5,
+    "z": 17
+   },
+   {
+    "id": "guardae2",
+    "x": -3,
+    "z": -11.4
+   },
+   {
+    "id": "guardae3",
+    "x": 3,
+    "z": -11.4
+   },
+   {
+    "id": "tiarnan",
+    "x": -6,
+    "z": -31
+   },
+   {
+    "id": "lisbe",
+    "x": 6,
+    "z": -27
+   },
+   {
+    "id": "primo5",
+    "x": -1.4,
+    "z": -66
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -98.4,
+    "z": -21.5
+   },
+   {
+    "tipo": "erva",
+    "x": -106.7,
+    "z": 1.4
+   },
+   {
+    "tipo": "erva",
+    "x": 37.9,
+    "z": 54.7
+   },
+   {
+    "tipo": "erva",
+    "x": 13.3,
+    "z": 108.3
+   },
+   {
+    "tipo": "erva",
+    "x": -42.4,
+    "z": 87.5
+   },
+   {
+    "tipo": "erva",
+    "x": 61.7,
+    "z": 82.1
+   },
+   {
+    "tipo": "erva",
+    "x": 45.1,
+    "z": 112.3
+   },
+   {
+    "tipo": "erva",
+    "x": -27.9,
+    "z": 72.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -88.2,
+    "z": 85.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -54.7,
+    "z": -110.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 108,
+    "z": 0.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -56.9,
+    "z": -42
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -93.3,
+    "z": -36.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -76.3,
+    "z": 58.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -101.8,
+    "z": -10.6
+   },
+   {
+    "tipo": "prata",
+    "x": -76.6,
+    "z": -62.7
+   },
+   {
+    "tipo": "prata",
+    "x": 108.2,
+    "z": 37.2
+   },
+   {
+    "tipo": "prata",
+    "x": -73.5,
+    "z": -72.6
+   },
+   {
+    "tipo": "prata",
+    "x": -4.4,
+    "z": -114.8
+   },
+   {
+    "tipo": "seda",
+    "x": -24.6,
+    "z": -58.7
+   },
+   {
+    "tipo": "seda",
+    "x": -68.7,
+    "z": -74.6
+   },
+   {
+    "tipo": "seda",
+    "x": 74.5,
+    "z": -83.4
+   },
+   {
+    "tipo": "seda",
+    "x": 108.9,
+    "z": 21.2
+   },
+   {
+    "tipo": "seda",
+    "x": -22.3,
+    "z": -106
+   },
+   {
+    "tipo": "madeira",
+    "x": 17.4,
+    "z": 62.6
+   },
+   {
+    "tipo": "madeira",
+    "x": 82.8,
+    "z": -83.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -85.4,
+    "z": 70.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 112.5,
+    "z": 51.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -12.3,
+    "z": -88.8
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "principe",
+    "texto": "Ler a pedra do príncipe",
+    "x": 5.6,
+    "z": -12.6
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -4.6,
+    "z": -29.4
+   },
+   {
+    "acao": "anel",
+    "alvo": 0,
+    "texto": "Consertar a ponte",
+    "x": -30,
+    "z": 20
+   },
+   {
+    "acao": "anel",
+    "alvo": 1,
+    "texto": "Consertar a ponte",
+    "x": 30,
+    "z": 20
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "ilvaran1",
+    "texto": "À venda: Casa das Raízes Altas",
+    "x": 62.6,
+    "z": 5.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "salao",
+    "texto": "Entrar: Salão das Raízes",
+    "x": -20.7,
+    "z": 12.1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "forjalua",
+    "texto": "Entrar: Forja da Lua",
+    "x": 20.7,
+    "z": 12.1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "herbario",
+    "texto": "Entrar: Herbário da Corte",
+    "x": -29.8,
+    "z": -11.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "palacio",
+    "texto": "Entrar: Palácio de Ilvaran",
+    "x": 0,
+    "z": 50.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 29.8,
+    "z": -11.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -42,
+    "z": 29.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 42,
+    "z": 29.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -42.9,
+    "z": 55.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 43.9,
+    "z": 55.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -51.1,
+    "z": -32.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 53,
+    "z": -32.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -40.1,
+    "z": -59.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": 44,
+    "z": -59.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 9,
+    "texto": "Bater na porta",
+    "x": -68.6,
+    "z": 13.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 10,
+    "texto": "Bater na porta",
+    "x": -63.2,
+    "z": 42.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 11,
+    "texto": "Bater na porta",
+    "x": 15.3,
+    "z": -66.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 12,
+    "texto": "Bater na porta",
+    "x": -15.3,
+    "z": -70.9
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "bosque",
+    "x": 10,
+    "z": -130
+   },
+   {
+    "para": "sirelen",
+    "x": -130,
+    "z": -17
+   },
+   {
+    "para": "ruvanel",
+    "x": 130,
+    "z": 97
+   }
+  ],
+  "pontos": {
+   "casa_ilvaran1": [
+    62.6,
+    5.7
+   ],
+   "inicio": [
+    9,
+    -100
+   ],
+   "renasce": [
+    0,
+    -30
+   ],
+   "carroca": [
+    -1,
+    -62
+   ],
+   "casa": [
+    62.6,
+    5.7
+   ]
+  }
+ },
+ "sirelen": {
+  "tam": [
+   210,
+   200
+  ],
+  "mapa": [
+   1050,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "sirelen1",
+    "x": 28.3,
+    "z": 43.4
+   }
+  ],
+  "portas": [
+   {
+    "id": "sedaria",
+    "x": -17.6,
+    "z": -7.5
+   },
+   {
+    "id": "lancadeira",
+    "x": 17.4,
+    "z": 15.7
+   }
+  ],
+  "gente": [
+   {
+    "id": "lio",
+    "x": -4,
+    "z": -3.6
+   },
+   {
+    "id": "orsina",
+    "x": 40,
+    "z": 19.4
+   },
+   {
+    "id": "pim",
+    "x": 7.4,
+    "z": 2
+   },
+   {
+    "id": "primo6",
+    "x": 4.6,
+    "z": -60
+   },
+   {
+    "id": "guardae4",
+    "x": 16,
+    "z": -84
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "seda",
+    "x": -70.2,
+    "z": -56.5
+   },
+   {
+    "tipo": "seda",
+    "x": -10.8,
+    "z": 59.9
+   },
+   {
+    "tipo": "seda",
+    "x": -22.2,
+    "z": -27.4
+   },
+   {
+    "tipo": "seda",
+    "x": -31.2,
+    "z": 40.8
+   },
+   {
+    "tipo": "seda",
+    "x": -17.1,
+    "z": 30.8
+   },
+   {
+    "tipo": "seda",
+    "x": 20.3,
+    "z": 53.4
+   },
+   {
+    "tipo": "seda",
+    "x": 13.2,
+    "z": -76.2
+   },
+   {
+    "tipo": "seda",
+    "x": 65.6,
+    "z": 53.5
+   },
+   {
+    "tipo": "seda",
+    "x": 52.7,
+    "z": 16.5
+   },
+   {
+    "tipo": "seda",
+    "x": 13.2,
+    "z": -42.7
+   },
+   {
+    "tipo": "erva",
+    "x": 4.6,
+    "z": 49.6
+   },
+   {
+    "tipo": "erva",
+    "x": 28.1,
+    "z": 60.6
+   },
+   {
+    "tipo": "erva",
+    "x": 59.5,
+    "z": -34
+   },
+   {
+    "tipo": "erva",
+    "x": -52.1,
+    "z": 70.8
+   },
+   {
+    "tipo": "erva",
+    "x": 38,
+    "z": 29.7
+   },
+   {
+    "tipo": "erva",
+    "x": -7.4,
+    "z": 84.4
+   },
+   {
+    "tipo": "erva",
+    "x": -44.7,
+    "z": 84.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 77.3,
+    "z": -18.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -6.3,
+    "z": -54.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -72.9,
+    "z": 61.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -78.3,
+    "z": -26.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 31,
+    "z": -51.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 70.2,
+    "z": -62.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 59.6,
+    "z": 74.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 46.5,
+    "z": 83.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 41.8,
+    "z": 44.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 52.9,
+    "z": 49.4
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -4.6,
+    "z": -9.2
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "sirelen1",
+    "texto": "À venda: Casa das Cortinas",
+    "x": 28.3,
+    "z": 43.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "sedaria",
+    "texto": "Entrar: Casa da Seda",
+    "x": -17.6,
+    "z": -7.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "lancadeira",
+    "texto": "Entrar: A Lançadeira",
+    "x": 17.4,
+    "z": 15.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -6,
+    "z": 19.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -32,
+    "z": 13.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 19.4,
+    "z": -14.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 5.6,
+    "z": 41
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -30.3,
+    "z": 45.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -45.5,
+    "z": -32.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 45.6,
+    "z": -38
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -18.8,
+    "z": -41.3
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "cinzaflor",
+    "x": 15,
+    "z": -100
+   },
+   {
+    "para": "ilvaran",
+    "x": 105,
+    "z": 13
+   },
+   {
+    "para": "ismirel",
+    "x": -105,
+    "z": -15
+   },
+   {
+    "para": "thalorien",
+    "x": 5,
+    "z": 100
+   }
+  ],
+  "pontos": {
+   "casa_sirelen1": [
+    28.3,
+    43.4
+   ],
+   "amoras": [
+    -36,
+    -20
+   ],
+   "inicio": [
+    13,
+    -74
+   ],
+   "renasce": [
+    3,
+    5
+   ],
+   "carroca": [
+    4,
+    -58
+   ],
+   "casa": [
+    28.3,
+    43.4
+   ]
+  }
+ },
+ "lethien": {
+  "tam": [
+   210,
+   190
+  ],
+  "mapa": [
+   1050,
+   950
+  ],
+  "casas": [
+   {
+    "id": "lethien1",
+    "x": 37.1,
+    "z": 22.5
+   }
+  ],
+  "portas": [
+   {
+    "id": "remanso",
+    "x": -16.9,
+    "z": 10.7
+   },
+   {
+    "id": "luzes",
+    "x": 16.8,
+    "z": 9
+   }
+  ],
+  "gente": [
+   {
+    "id": "corin",
+    "x": 5,
+    "z": 1
+   },
+   {
+    "id": "maelis",
+    "x": 10.2,
+    "z": 32.9
+   },
+   {
+    "id": "eldrin",
+    "x": 16.3,
+    "z": 29.9
+   },
+   {
+    "id": "nenu",
+    "x": -9,
+    "z": -33
+   },
+   {
+    "id": "primo7",
+    "x": -17,
+    "z": -48
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -74.8,
+    "z": 40.7
+   },
+   {
+    "tipo": "erva",
+    "x": 78.4,
+    "z": 34.6
+   },
+   {
+    "tipo": "erva",
+    "x": -47.7,
+    "z": -64.7
+   },
+   {
+    "tipo": "erva",
+    "x": 39.7,
+    "z": 76.4
+   },
+   {
+    "tipo": "erva",
+    "x": 1.2,
+    "z": -79.7
+   },
+   {
+    "tipo": "erva",
+    "x": 69,
+    "z": -54.5
+   },
+   {
+    "tipo": "erva",
+    "x": 66.8,
+    "z": -55.8
+   },
+   {
+    "tipo": "erva",
+    "x": 54.9,
+    "z": -72.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 51.6,
+    "z": 68.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -63.5,
+    "z": 41.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -65,
+    "z": -47.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -78.3,
+    "z": 36.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -85.8,
+    "z": -34.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 55.4,
+    "z": 67.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -49,
+    "z": -11.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -79,
+    "z": -5.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -31.5,
+    "z": 73.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 77.9,
+    "z": 49.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -87.1,
+    "z": 22.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 60.5,
+    "z": -9.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 86.6,
+    "z": 38.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 82.8,
+    "z": -19.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 70.8,
+    "z": 46.8
+   },
+   {
+    "tipo": "ninho",
+    "x": -63.5,
+    "z": -7.1
+   },
+   {
+    "tipo": "ninho",
+    "x": -75.2,
+    "z": -63.7
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -12.8,
+    "z": -39.2
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "lethien1",
+    "texto": "À venda: Casa da Água Mansa",
+    "x": 37.1,
+    "z": 22.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "remanso",
+    "texto": "Entrar: O Remanso",
+    "x": -16.9,
+    "z": 10.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "luzes",
+    "texto": "Entrar: Luzes do Ivelin",
+    "x": 16.8,
+    "z": 9
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -10.7,
+    "z": 29
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 12.5,
+    "z": 30
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -37.1,
+    "z": 22.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 0,
+    "z": 46.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -41,
+    "z": -39.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 33.1,
+    "z": -43.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -63,
+    "z": -28.3
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "naelis",
+    "x": -60,
+    "z": -95
+   },
+   {
+    "para": "ruvanel",
+    "x": -55,
+    "z": 95
+   },
+   {
+    "para": "uniao",
+    "x": 105,
+    "z": -47
+   }
+  ],
+  "pontos": {
+   "casa_lethien1": [
+    37.1,
+    22.5
+   ],
+   "inicio": [
+    -46,
+    -74
+   ],
+   "renasce": [
+    -6,
+    -32
+   ],
+   "carroca": [
+    -18,
+    -43
+   ],
+   "casa": [
+    37.1,
+    22.5
+   ]
+  }
+ },
+ "cinzaflor": {
+  "tam": [
+   200,
+   165
+  ],
+  "mapa": [
+   1000,
+   825
+  ],
+  "casas": [
+   {
+    "id": "cinzaflor1",
+    "x": -41.1,
+    "z": -9.4
+   }
+  ],
+  "portas": [
+   {
+    "id": "broto",
+    "x": -13.3,
+    "z": -11
+   }
+  ],
+  "gente": [
+   {
+    "id": "faeron",
+    "x": -1.4,
+    "z": 21.6
+   },
+   {
+    "id": "dorne",
+    "x": 8,
+    "z": -9
+   },
+   {
+    "id": "wick",
+    "x": 5.4,
+    "z": 6.6
+   },
+   {
+    "id": "primo8",
+    "x": 32,
+    "z": 6.6
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 22.8,
+    "z": 44.9
+   },
+   {
+    "tipo": "erva",
+    "x": -49.2,
+    "z": -58.6
+   },
+   {
+    "tipo": "erva",
+    "x": -54.8,
+    "z": 24.2
+   },
+   {
+    "tipo": "erva",
+    "x": 30.9,
+    "z": 67.7
+   },
+   {
+    "tipo": "erva",
+    "x": 68.1,
+    "z": 17.5
+   },
+   {
+    "tipo": "erva",
+    "x": -10.3,
+    "z": 41.8
+   },
+   {
+    "tipo": "erva",
+    "x": 32.7,
+    "z": -2.4
+   },
+   {
+    "tipo": "carvao",
+    "x": 56.8,
+    "z": -35.2
+   },
+   {
+    "tipo": "carvao",
+    "x": 69,
+    "z": 46.3
+   },
+   {
+    "tipo": "carvao",
+    "x": -58.1,
+    "z": -40.6
+   },
+   {
+    "tipo": "carvao",
+    "x": -5.6,
+    "z": 46
+   },
+   {
+    "tipo": "carvao",
+    "x": -38.5,
+    "z": -17
+   },
+   {
+    "tipo": "carvao",
+    "x": 43.8,
+    "z": -17.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 40,
+    "z": 7.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -83.9,
+    "z": -8.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -65.3,
+    "z": -29
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -37.9,
+    "z": -67
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 83.7,
+    "z": 32.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 40.7,
+    "z": 35
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -4.2,
+    "z": -55.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -61.1,
+    "z": 9.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 61.8,
+    "z": 47.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -58.8,
+    "z": -59.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -40.5,
+    "z": 59.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 40.5,
+    "z": -21.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 62.8,
+    "z": 30.8
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "toco",
+    "texto": "Olhar a árvore que brotou",
+    "x": 2,
+    "z": -3.4
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -4.2,
+    "z": -6
+   },
+   {
+    "acao": "plantar",
+    "alvo": 0,
+    "texto": "Plantar as mudas aqui",
+    "x": -34,
+    "z": -4
+   },
+   {
+    "acao": "plantar",
+    "alvo": 1,
+    "texto": "Plantar as mudas aqui",
+    "x": 30,
+    "z": -4
+   },
+   {
+    "acao": "plantar",
+    "alvo": 2,
+    "texto": "Plantar as mudas aqui",
+    "x": 0,
+    "z": 30
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "cinzaflor1",
+    "texto": "À venda: Casa Nova",
+    "x": -41.1,
+    "z": -9.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "broto",
+    "texto": "Entrar: O Broto",
+    "x": -13.3,
+    "z": -11
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 17.4,
+    "z": -10.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 17.6,
+    "z": 13
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -14.7,
+    "z": 15
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "bosque",
+    "x": 100,
+    "z": -4.5
+   },
+   {
+    "para": "velha",
+    "x": -5,
+    "z": -82.5
+   },
+   {
+    "para": "sirelen",
+    "x": -45,
+    "z": 82.5
+   }
+  ],
+  "pontos": {
+   "casa_cinzaflor1": [
+    -41.1,
+    -9.4
+   ],
+   "inicio": [
+    80,
+    -4
+   ],
+   "renasce": [
+    2,
+    6
+   ],
+   "carroca": [
+    32,
+    1
+   ],
+   "casa": [
+    -41.1,
+    -9.4
+   ]
+  }
+ },
+ "toldur": {
+  "tam": [
+   200,
+   190
+  ],
+  "mapa": [
+   1000,
+   950
+  ],
+  "casas": [
+   {
+    "id": "toldur1",
+    "x": -27.7,
+    "z": 22.1
+   }
+  ],
+  "portas": [
+   {
+    "id": "brasao",
+    "x": -16.7,
+    "z": 5.1
+   },
+   {
+    "id": "armazem",
+    "x": 13.6,
+    "z": -16.5
+   }
+  ],
+  "gente": [
+   {
+    "id": "gudrun",
+    "x": -8.6,
+    "z": -10.4
+   },
+   {
+    "id": "skapti",
+    "x": 6.6,
+    "z": -18.6
+   },
+   {
+    "id": "primo9",
+    "x": -42.4,
+    "z": -19.6
+   },
+   {
+    "id": "guardan1",
+    "x": -50.6,
+    "z": -23.2
+   },
+   {
+    "id": "bjarki",
+    "x": 8.4,
+    "z": 6.8
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": -8,
+    "z": -73.5
+   },
+   {
+    "tipo": "ferro",
+    "x": -82.2,
+    "z": 40.3
+   },
+   {
+    "tipo": "ferro",
+    "x": -26.8,
+    "z": 52.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -14.8,
+    "z": 79.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 75.9,
+    "z": 18.4
+   },
+   {
+    "tipo": "ferro",
+    "x": 17.9,
+    "z": 36.9
+   },
+   {
+    "tipo": "ferro",
+    "x": -43.4,
+    "z": -50.5
+   },
+   {
+    "tipo": "cobre",
+    "x": -27,
+    "z": 60
+   },
+   {
+    "tipo": "cobre",
+    "x": 75,
+    "z": 36.4
+   },
+   {
+    "tipo": "cobre",
+    "x": 50.6,
+    "z": -33.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 15.3,
+    "z": -47.5
+   },
+   {
+    "tipo": "cobre",
+    "x": -69.2,
+    "z": -26.7
+   },
+   {
+    "tipo": "cobre",
+    "x": -69.8,
+    "z": 49.9
+   },
+   {
+    "tipo": "erva",
+    "x": 56.5,
+    "z": 19.2
+   },
+   {
+    "tipo": "erva",
+    "x": 50.7,
+    "z": 61.6
+   },
+   {
+    "tipo": "erva",
+    "x": -11.3,
+    "z": -62.9
+   },
+   {
+    "tipo": "erva",
+    "x": -21.2,
+    "z": 30.2
+   },
+   {
+    "tipo": "erva",
+    "x": -3.9,
+    "z": 39.4
+   },
+   {
+    "tipo": "erva",
+    "x": 55.2,
+    "z": 20.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 60.3,
+    "z": -50.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 48,
+    "z": -70.3
+   },
+   {
+    "tipo": "madeira",
+    "x": -19,
+    "z": 46.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 38.4,
+    "z": 52.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -45.5,
+    "z": 8.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 67.7,
+    "z": 37
+   },
+   {
+    "tipo": "ninho",
+    "x": 69.8,
+    "z": 5.7
+   },
+   {
+    "tipo": "ninho",
+    "x": -66.5,
+    "z": 15.8
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 9,
+    "z": -9.4
+   },
+   {
+    "acao": "ler",
+    "alvo": "porteiro",
+    "texto": "Ler a placa da estátua",
+    "x": -3,
+    "z": -3.4
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "toldur1",
+    "texto": "À venda: Casa da Muralha",
+    "x": -27.7,
+    "z": 22.1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "brasao",
+    "texto": "Entrar: O Brasão Torto",
+    "x": -16.7,
+    "z": 5.1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "armazem",
+    "texto": "Entrar: Armazém do Portão",
+    "x": 13.6,
+    "z": -16.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 16.4,
+    "z": 1.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -12.7,
+    "z": -26.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 13.9,
+    "z": 15
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -9.8,
+    "z": 22
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 18.6,
+    "z": -35.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -32.2,
+    "z": 4.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 32.9,
+    "z": -6.1
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "cinzal",
+    "x": -100,
+    "z": -65
+   },
+   {
+    "para": "trovao",
+    "x": 5,
+    "z": -95
+   },
+   {
+    "para": "ermo",
+    "x": 25,
+    "z": 95
+   }
+  ],
+  "pontos": {
+   "casa_toldur1": [
+    -27.7,
+    22.1
+   ],
+   "inicio": [
+    -52,
+    -26.6
+   ],
+   "renasce": [
+    -3,
+    2
+   ],
+   "carroca": [
+    -42,
+    -16
+   ],
+   "casa": [
+    -27.7,
+    22.1
+   ]
+  }
+ },
+ "trovao": {
+  "tam": [
+   225,
+   130
+  ],
+  "mapa": [
+   1125,
+   650
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": 66.3,
+    "z": -44.7
+   },
+   {
+    "tipo": "ferro",
+    "x": -93,
+    "z": 41
+   },
+   {
+    "tipo": "ferro",
+    "x": 97.3,
+    "z": -16.1
+   },
+   {
+    "tipo": "ferro",
+    "x": 26.2,
+    "z": -17.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 32.3,
+    "z": -2.4
+   },
+   {
+    "tipo": "ferro",
+    "x": -77.4,
+    "z": -19.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 61.6,
+    "z": 40.5
+   },
+   {
+    "tipo": "ferro",
+    "x": -34.9,
+    "z": -32.4
+   },
+   {
+    "tipo": "cobre",
+    "x": 63.2,
+    "z": -3.6
+   },
+   {
+    "tipo": "cobre",
+    "x": -42.9,
+    "z": 52.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 74.7,
+    "z": -39.3
+   },
+   {
+    "tipo": "cobre",
+    "x": -19.1,
+    "z": 52
+   },
+   {
+    "tipo": "cobre",
+    "x": -68.5,
+    "z": -23.7
+   },
+   {
+    "tipo": "cobre",
+    "x": -84.8,
+    "z": 23.1
+   },
+   {
+    "tipo": "cobre",
+    "x": 86.5,
+    "z": -37.7
+   },
+   {
+    "tipo": "erva",
+    "x": 20.3,
+    "z": -24.2
+   },
+   {
+    "tipo": "erva",
+    "x": 42.6,
+    "z": 37.6
+   },
+   {
+    "tipo": "erva",
+    "x": -20.4,
+    "z": -2.2
+   },
+   {
+    "tipo": "erva",
+    "x": 8,
+    "z": -8.9
+   },
+   {
+    "tipo": "erva",
+    "x": -39.8,
+    "z": -19.3
+   },
+   {
+    "tipo": "erva",
+    "x": 41.1,
+    "z": -44.3
+   },
+   {
+    "tipo": "prata",
+    "x": -63.4,
+    "z": 13.8
+   },
+   {
+    "tipo": "prata",
+    "x": 70.7,
+    "z": -18.4
+   },
+   {
+    "tipo": "prata",
+    "x": -76.1,
+    "z": 45.4
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "golem",
+     "golem"
+    ],
+    "x": -27,
+    "z": -39.8
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": -10.9,
+    "z": 36.4
+   },
+   {
+    "tipos": [
+     "aranha",
+     "aranha"
+    ],
+    "x": -92.4,
+    "z": -29.9
+   },
+   {
+    "tipos": [
+     "golem",
+     "golem",
+     "golem"
+    ],
+    "noite": true,
+    "x": 21.7,
+    "z": -12.6
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "relogio",
+    "texto": "Entrar na Oficina das Horas",
+    "x": 78.5,
+    "z": -26.8
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "forja",
+    "texto": "Entrar na Forja Abandonada",
+    "x": -61.5,
+    "z": -32.8
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "cinzal",
+    "x": -112.5,
+    "z": 17
+   },
+   {
+    "para": "toldur",
+    "x": -7.5,
+    "z": 65
+   },
+   {
+    "para": "brasmund",
+    "x": 32.5,
+    "z": -65
+   },
+   {
+    "para": "pico",
+    "x": 112.5,
+    "z": 50
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    11,
+    44
+   ],
+   "renasce": [
+    11,
+    40
+   ]
+  }
+ },
+ "pico": {
+  "tam": [
+   240,
+   240
+  ],
+  "mapa": [
+   1200,
+   1200
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": -51.3,
+    "z": 96.5
+   },
+   {
+    "tipo": "ferro",
+    "x": -79.4,
+    "z": -46.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 96.9,
+    "z": 29.4
+   },
+   {
+    "tipo": "ferro",
+    "x": 49.3,
+    "z": 85.1
+   },
+   {
+    "tipo": "ferro",
+    "x": 90.5,
+    "z": 5.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 59.8,
+    "z": -5.2
+   },
+   {
+    "tipo": "ferro",
+    "x": 104.1,
+    "z": -49.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 74.8,
+    "z": 66.4
+   },
+   {
+    "tipo": "ferro",
+    "x": -53.8,
+    "z": 44.3
+   },
+   {
+    "tipo": "cobre",
+    "x": -102.8,
+    "z": -39.8
+   },
+   {
+    "tipo": "cobre",
+    "x": -38.2,
+    "z": 44.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 56.8,
+    "z": 51.4
+   },
+   {
+    "tipo": "cobre",
+    "x": 81.2,
+    "z": 72.7
+   },
+   {
+    "tipo": "cobre",
+    "x": -20.4,
+    "z": 98.7
+   },
+   {
+    "tipo": "cobre",
+    "x": -91.6,
+    "z": -13.9
+   },
+   {
+    "tipo": "cobre",
+    "x": -57.1,
+    "z": -21.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 52.2,
+    "z": 29.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -22.3,
+    "z": 54.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 63.5,
+    "z": 93
+   },
+   {
+    "tipo": "madeira",
+    "x": -41.4,
+    "z": 7.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 98.4,
+    "z": -70.2
+   },
+   {
+    "tipo": "madeira",
+    "x": 95.6,
+    "z": 71.5
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": -99.8,
+    "z": -32.5
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo"
+    ],
+    "x": -95,
+    "z": 77.6
+   },
+   {
+    "tipos": [
+     "golem",
+     "golem"
+    ],
+    "noite": true,
+    "x": 74.7,
+    "z": 9
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "geleira",
+    "texto": "Entrar na Geleira Rachada",
+    "x": -64,
+    "z": 32.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "nevrak",
+    "x": 110,
+    "z": -120
+   },
+   {
+    "para": "trovao",
+    "x": -120,
+    "z": -35
+   },
+   {
+    "para": "dhurgan",
+    "x": 0,
+    "z": 120
+   },
+   {
+    "para": "karn",
+    "x": -10,
+    "z": 30
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    -10,
+    76
+   ],
+   "renasce": [
+    -10,
+    76
+   ]
+  }
+ },
+ "karn": {
+  "tam": [
+   152,
+   228
+  ],
+  "mapa": [
+   760,
+   1140
+  ],
+  "casas": [
+   {
+    "id": "karn1",
+    "x": -28.7,
+    "z": -18
+   }
+  ],
+  "portas": [
+   {
+    "id": "clas",
+    "x": 32,
+    "z": -28.6
+   },
+   {
+    "id": "picareta",
+    "x": 10.4,
+    "z": -27.7
+   },
+   {
+    "id": "tuneis",
+    "x": 8.6,
+    "z": -8.7
+   },
+   {
+    "id": "oficinas",
+    "x": 36.7,
+    "z": -1
+   },
+   {
+    "id": "fundo",
+    "x": 35.7,
+    "z": 28
+   },
+   {
+    "id": "lapidacao",
+    "x": 16.6,
+    "z": 47.3
+   },
+   {
+    "id": "horta",
+    "x": 27,
+    "z": 47.3
+   }
+  ],
+  "gente": [
+   {
+    "id": "varr",
+    "x": 15.6,
+    "z": -2.8
+   },
+   {
+    "id": "helmar",
+    "x": 31,
+    "z": -4.4
+   },
+   {
+    "id": "mirka",
+    "x": 24.6,
+    "z": 5.8
+   },
+   {
+    "id": "guardan4",
+    "x": -32.8,
+    "z": 46
+   },
+   {
+    "id": "primo13",
+    "x": 30.4,
+    "z": 7
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "prata",
+    "x": 32,
+    "z": 47.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 8,
+    "z": 62
+   },
+   {
+    "tipo": "gema",
+    "x": 50,
+    "z": 45
+   },
+   {
+    "tipo": "carvao",
+    "x": 34,
+    "z": 62
+   },
+   {
+    "tipo": "ferro",
+    "x": -52,
+    "z": 34
+   },
+   {
+    "tipo": "prata",
+    "x": -54,
+    "z": -52
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 6.8,
+    "z": -19.8
+   },
+   {
+    "acao": "ler",
+    "alvo": "boca",
+    "texto": "Olhar a Grande Forja",
+    "x": 12,
+    "z": 6
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "karn1",
+    "texto": "À venda: Casa da Beira",
+    "x": -28.7,
+    "z": -18
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "clas",
+    "texto": "Entrar: Salão dos Nove Clãs",
+    "x": 32,
+    "z": -28.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "picareta",
+    "texto": "Entrar: Guilda da Picareta",
+    "x": 10.4,
+    "z": -27.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "tuneis",
+    "texto": "Entrar: Casa dos Túneis",
+    "x": 8.6,
+    "z": -8.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "oficinas",
+    "texto": "Entrar: Oficinas do Fogo Velho",
+    "x": 36.7,
+    "z": -1
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "fundo",
+    "texto": "Entrar: Fundo do Barril",
+    "x": 35.7,
+    "z": 28
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "lapidacao",
+    "texto": "Entrar: Lapidação da Fundura",
+    "x": 16.6,
+    "z": 47.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "horta",
+    "texto": "Entrar: Horta do Escuro",
+    "x": 27,
+    "z": 47.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -32.7,
+    "z": 8
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -25.2,
+    "z": -37.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "pico",
+    "x": -30,
+    "z": 76
+   }
+  ],
+  "pontos": {
+   "casa_karn1": [
+    -28.7,
+    -18
+   ],
+   "inicio": [
+    -30,
+    42
+   ],
+   "renasce": [
+    20,
+    9
+   ],
+   "carroca": [
+    29.4,
+    11.4
+   ],
+   "casa": [
+    -28.7,
+    -18
+   ]
+  }
+ },
+ "brasmund": {
+  "tam": [
+   200,
+   200
+  ],
+  "mapa": [
+   1000,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "brasmund1",
+    "x": -36.9,
+    "z": 49.9
+   }
+  ],
+  "portas": [
+   {
+    "id": "fornalha",
+    "x": 13.5,
+    "z": -13.9
+   },
+   {
+    "id": "carvoaria",
+    "x": -19.2,
+    "z": -15.6
+   },
+   {
+    "id": "fuligem",
+    "x": -18.9,
+    "z": 13.2
+   }
+  ],
+  "gente": [
+   {
+    "id": "signe",
+    "x": 24.6,
+    "z": -5
+   },
+   {
+    "id": "otto",
+    "x": -11.4,
+    "z": -9.6
+   },
+   {
+    "id": "dagna",
+    "x": -30.4,
+    "z": -14.6
+   },
+   {
+    "id": "primo10",
+    "x": -14.6,
+    "z": 47.6
+   },
+   {
+    "id": "guardan2",
+    "x": -4.4,
+    "z": 57
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": -80,
+    "z": 51
+   },
+   {
+    "tipo": "ferro",
+    "x": 46.2,
+    "z": -52.7
+   },
+   {
+    "tipo": "ferro",
+    "x": -51.7,
+    "z": 47.3
+   },
+   {
+    "tipo": "ferro",
+    "x": -6.3,
+    "z": -65.5
+   },
+   {
+    "tipo": "ferro",
+    "x": 4,
+    "z": -74.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 60.8,
+    "z": 45.2
+   },
+   {
+    "tipo": "ferro",
+    "x": 31.4,
+    "z": -77.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 76.6,
+    "z": -13.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 61.7,
+    "z": 14.9
+   },
+   {
+    "tipo": "ferro",
+    "x": -78.5,
+    "z": -12.7
+   },
+   {
+    "tipo": "carvao",
+    "x": 67.4,
+    "z": -23.5
+   },
+   {
+    "tipo": "carvao",
+    "x": -19.1,
+    "z": 54.2
+   },
+   {
+    "tipo": "carvao",
+    "x": -44.7,
+    "z": 48.6
+   },
+   {
+    "tipo": "carvao",
+    "x": 82.6,
+    "z": 4.8
+   },
+   {
+    "tipo": "carvao",
+    "x": 73.5,
+    "z": 19.5
+   },
+   {
+    "tipo": "carvao",
+    "x": 11.6,
+    "z": -68.8
+   },
+   {
+    "tipo": "carvao",
+    "x": 56.5,
+    "z": -75.4
+   },
+   {
+    "tipo": "carvao",
+    "x": -47.7,
+    "z": 36.7
+   },
+   {
+    "tipo": "carvao",
+    "x": 23.4,
+    "z": -56.7
+   },
+   {
+    "tipo": "cobre",
+    "x": 63.6,
+    "z": -24.5
+   },
+   {
+    "tipo": "cobre",
+    "x": 47,
+    "z": 83.2
+   },
+   {
+    "tipo": "cobre",
+    "x": -51.6,
+    "z": -80.2
+   },
+   {
+    "tipo": "cobre",
+    "x": 41.5,
+    "z": 80.4
+   },
+   {
+    "tipo": "cobre",
+    "x": -56.6,
+    "z": 58.3
+   },
+   {
+    "tipo": "cobre",
+    "x": -33.3,
+    "z": -51.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 30.6,
+    "z": -53.6
+   },
+   {
+    "tipo": "prata",
+    "x": 56.9,
+    "z": -20.4
+   },
+   {
+    "tipo": "prata",
+    "x": 43.5,
+    "z": -71.7
+   },
+   {
+    "tipo": "prata",
+    "x": 56.3,
+    "z": -54.4
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -15,
+    "z": 1.4
+   },
+   {
+    "acao": "ler",
+    "alvo": "boca",
+    "texto": "Olhar a Boca",
+    "x": 3.6,
+    "z": 10.4
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "brasmund1",
+    "texto": "À venda: Casa do Trilho",
+    "x": -36.9,
+    "z": 49.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "fornalha",
+    "texto": "Entrar: Fornalha da Runa",
+    "x": 13.5,
+    "z": -13.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "carvoaria",
+    "texto": "Entrar: Carvoaria Kettil",
+    "x": -19.2,
+    "z": -15.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "fuligem",
+    "texto": "Entrar: Taverna da Fuligem",
+    "x": -18.9,
+    "z": 13.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 16.1,
+    "z": 18.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -30.4,
+    "z": 32.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 4.6,
+    "z": 27.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 29.2,
+    "z": 5.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -33,
+    "z": -1.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 21.1,
+    "z": 37.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -20,
+    "z": -37.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 19.8,
+    "z": -41.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "trovao",
+    "x": -30,
+    "z": 100
+   },
+   {
+    "para": "nevrak",
+    "x": 100,
+    "z": 20
+   }
+  ],
+  "pontos": {
+   "casa_brasmund1": [
+    -36.9,
+    49.9
+   ],
+   "inicio": [
+    -12,
+    58
+   ],
+   "renasce": [
+    -10,
+    22
+   ],
+   "carroca": [
+    -14,
+    44
+   ],
+   "casa": [
+    -36.9,
+    49.9
+   ]
+  }
+ },
+ "nevrak": {
+  "tam": [
+   200,
+   200
+  ],
+  "mapa": [
+   1000,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "nevrak1",
+    "x": -28.8,
+    "z": -30
+   }
+  ],
+  "portas": [
+   {
+    "id": "degelo",
+    "x": 11.4,
+    "z": -14.9
+   },
+   {
+    "id": "peles",
+    "x": -18.1,
+    "z": -9.7
+   }
+  ],
+  "gente": [
+   {
+    "id": "torvald",
+    "x": 35,
+    "z": 47
+   },
+   {
+    "id": "inga",
+    "x": 5.4,
+    "z": 8.6
+   },
+   {
+    "id": "freyda",
+    "x": -25,
+    "z": 36
+   },
+   {
+    "id": "primo11",
+    "x": -43,
+    "z": 14.6
+   },
+   {
+    "id": "guardan3",
+    "x": -56,
+    "z": 12
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "prata",
+    "x": -40.8,
+    "z": -39.9
+   },
+   {
+    "tipo": "prata",
+    "x": 40.2,
+    "z": 70.4
+   },
+   {
+    "tipo": "prata",
+    "x": -86,
+    "z": -11.5
+   },
+   {
+    "tipo": "prata",
+    "x": 11,
+    "z": -53.4
+   },
+   {
+    "tipo": "prata",
+    "x": -34.6,
+    "z": 83.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 43.6,
+    "z": -75.2
+   },
+   {
+    "tipo": "ferro",
+    "x": 39.4,
+    "z": -76.3
+   },
+   {
+    "tipo": "ferro",
+    "x": -2.5,
+    "z": 84.4
+   },
+   {
+    "tipo": "ferro",
+    "x": -79.5,
+    "z": -23
+   },
+   {
+    "tipo": "ferro",
+    "x": 73.4,
+    "z": 41.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 69.6,
+    "z": -58.6
+   },
+   {
+    "tipo": "gema",
+    "x": 30.4,
+    "z": -49.6
+   },
+   {
+    "tipo": "gema",
+    "x": 67.3,
+    "z": -44.5
+   },
+   {
+    "tipo": "gema",
+    "x": 41.3,
+    "z": -45.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -82.7,
+    "z": 44.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -34.9,
+    "z": -61.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -59.5,
+    "z": 32.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 59.1,
+    "z": -30.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -81,
+    "z": -33.3
+   },
+   {
+    "tipo": "madeira",
+    "x": -18.3,
+    "z": 58.6
+   },
+   {
+    "tipo": "madeira",
+    "x": 69.1,
+    "z": 35.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 27.5,
+    "z": -43.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -27.7,
+    "z": 56.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -42.8,
+    "z": -57.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -6.4,
+    "z": 49.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 57.3,
+    "z": -37
+   },
+   {
+    "tipo": "ninho",
+    "x": -49.4,
+    "z": -29.3
+   },
+   {
+    "tipo": "ninho",
+    "x": 76.6,
+    "z": -25.9
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "gelo",
+    "texto": "Olhar por baixo do gelo",
+    "x": -23,
+    "z": 35
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -7.2,
+    "z": -7
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "nevrak1",
+    "texto": "À venda: Casa do Beiral",
+    "x": -28.8,
+    "z": -30
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "degelo",
+    "texto": "Entrar: Cervejaria do Degelo",
+    "x": 11.4,
+    "z": -14.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "peles",
+    "texto": "Entrar: Lã e Pele",
+    "x": -18.1,
+    "z": -9.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -15.5,
+    "z": 18.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 14.9,
+    "z": 2.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 2.6,
+    "z": 20.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -37.2,
+    "z": -8.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 26.5,
+    "z": 34.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -5.5,
+    "z": -30.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 37.3,
+    "z": -12.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -53.2,
+    "z": 22.3
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "brasmund",
+    "x": -100,
+    "z": -10
+   },
+   {
+    "para": "pico",
+    "x": 80,
+    "z": 100
+   }
+  ],
+  "pontos": {
+   "casa_nevrak1": [
+    -28.8,
+    -30
+   ],
+   "inicio": [
+    -58,
+    6
+   ],
+   "renasce": [
+    -2,
+    11
+   ],
+   "carroca": [
+    -44,
+    9.6
+   ],
+   "casa": [
+    -28.8,
+    -30
+   ]
+  }
+ },
+ "dhurgan": {
+  "tam": [
+   200,
+   200
+  ],
+  "mapa": [
+   1000,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "dhurgan1",
+    "x": -3.6,
+    "z": 34.9
+   }
+  ],
+  "portas": [
+   {
+    "id": "candeeiro",
+    "x": -14.9,
+    "z": -4
+   }
+  ],
+  "gente": [
+   {
+    "id": "asgrim",
+    "x": 34,
+    "z": 27.4
+   },
+   {
+    "id": "ylva",
+    "x": 4.6,
+    "z": -2.4
+   },
+   {
+    "id": "nolli",
+    "x": 11,
+    "z": 11.4
+   },
+   {
+    "id": "primo12",
+    "x": -29.6,
+    "z": 8.4
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": -64.7,
+    "z": -21.4
+   },
+   {
+    "tipo": "ferro",
+    "x": 66.4,
+    "z": -50.8
+   },
+   {
+    "tipo": "ferro",
+    "x": 80.8,
+    "z": 14.1
+   },
+   {
+    "tipo": "ferro",
+    "x": -31.4,
+    "z": -41.4
+   },
+   {
+    "tipo": "ferro",
+    "x": -25.7,
+    "z": 44.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 29.5,
+    "z": 79.2
+   },
+   {
+    "tipo": "cobre",
+    "x": -58.4,
+    "z": 31.3
+   },
+   {
+    "tipo": "cobre",
+    "x": -27,
+    "z": -65.1
+   },
+   {
+    "tipo": "cobre",
+    "x": -62.3,
+    "z": -24.4
+   },
+   {
+    "tipo": "cobre",
+    "x": -19.5,
+    "z": -83.7
+   },
+   {
+    "tipo": "cobre",
+    "x": -72.2,
+    "z": -59.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 40.8,
+    "z": 61
+   },
+   {
+    "tipo": "erva",
+    "x": -13.2,
+    "z": 82.2
+   },
+   {
+    "tipo": "erva",
+    "x": -3.3,
+    "z": 83.9
+   },
+   {
+    "tipo": "erva",
+    "x": -6.7,
+    "z": -73.3
+   },
+   {
+    "tipo": "erva",
+    "x": -44.8,
+    "z": -51.1
+   },
+   {
+    "tipo": "erva",
+    "x": -57.2,
+    "z": 70.2
+   },
+   {
+    "tipo": "erva",
+    "x": -48.6,
+    "z": 57.8
+   },
+   {
+    "tipo": "gema",
+    "x": 70.8,
+    "z": -58.3
+   },
+   {
+    "tipo": "gema",
+    "x": -44.3,
+    "z": -59.6
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "escavar",
+    "alvo": 0,
+    "texto": "Cavar o entulho",
+    "x": 29.9,
+    "z": -17.2
+   },
+   {
+    "acao": "escavar",
+    "alvo": 1,
+    "texto": "Cavar o entulho",
+    "x": -27.4,
+    "z": -28.6
+   },
+   {
+    "acao": "escavar",
+    "alvo": 2,
+    "texto": "Cavar o entulho",
+    "x": -40.9,
+    "z": 39.2
+   },
+   {
+    "acao": "ler",
+    "alvo": "escavacao",
+    "texto": "Olhar a escavação",
+    "x": 35.6,
+    "z": 28.6
+   },
+   {
+    "acao": "ler",
+    "alvo": "nomes",
+    "texto": "Ler a parede dos nomes",
+    "x": 1,
+    "z": -4
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -9,
+    "z": 1
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "dhurgan1",
+    "texto": "À venda: Casa de Cima",
+    "x": -3.6,
+    "z": 34.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "candeeiro",
+    "texto": "Entrar: O Candeeiro",
+    "x": -14.9,
+    "z": -4
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -15.2,
+    "z": 18.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 11.6,
+    "z": 20.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -35,
+    "z": 0.8
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "pico",
+    "x": 0,
+    "z": -100
+   },
+   {
+    "para": "ermo",
+    "x": -100,
+    "z": 40
+   },
+   {
+    "para": "ishkar",
+    "x": 100,
+    "z": 38
+   }
+  ],
+  "pontos": {
+   "casa_dhurgan1": [
+    -3.6,
+    34.9
+   ],
+   "escavacao": [
+    35.4,
+    28.4
+   ],
+   "memorial": [
+    -1,
+    -3.6
+   ],
+   "inicio": [
+    1,
+    -54
+   ],
+   "renasce": [
+    -1,
+    12
+   ],
+   "carroca": [
+    -28,
+    9
+   ],
+   "casa": [
+    -3.6,
+    34.9
+   ]
+  }
+ },
+ "ermo": {
+  "tam": [
+   205,
+   170
+  ],
+  "mapa": [
+   1025,
+   850
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "carvao",
+    "x": 73.2,
+    "z": -44.7
+   },
+   {
+    "tipo": "carvao",
+    "x": 42.2,
+    "z": 66.1
+   },
+   {
+    "tipo": "carvao",
+    "x": 2.4,
+    "z": 14
+   },
+   {
+    "tipo": "carvao",
+    "x": 13,
+    "z": 45.3
+   },
+   {
+    "tipo": "carvao",
+    "x": 51.7,
+    "z": -23.6
+   },
+   {
+    "tipo": "carvao",
+    "x": 87.2,
+    "z": 28.7
+   },
+   {
+    "tipo": "carvao",
+    "x": 87.7,
+    "z": 35.8
+   },
+   {
+    "tipo": "carvao",
+    "x": -33.8,
+    "z": -17.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 6.9,
+    "z": 65
+   },
+   {
+    "tipo": "ferro",
+    "x": -27.9,
+    "z": -13
+   },
+   {
+    "tipo": "ferro",
+    "x": -29.5,
+    "z": 31.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 63.6,
+    "z": 14.5
+   },
+   {
+    "tipo": "ferro",
+    "x": -6.3,
+    "z": 8.6
+   },
+   {
+    "tipo": "ferro",
+    "x": -25.6,
+    "z": -32.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -0.4,
+    "z": 35.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 58.6,
+    "z": -10.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -8.1,
+    "z": 17
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 24.4,
+    "z": -47.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 8.5,
+    "z": 36
+   },
+   {
+    "tipo": "gema",
+    "x": -74.3,
+    "z": -41.9
+   },
+   {
+    "tipo": "gema",
+    "x": 41.8,
+    "z": 43.6
+   },
+   {
+    "tipo": "gema",
+    "x": -8.7,
+    "z": 65.3
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "esqueleto",
+     "esqueleto"
+    ],
+    "x": 72.1,
+    "z": 24.7
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": -63.4,
+    "z": -25.7
+   },
+   {
+    "tipos": [
+     "golem"
+    ],
+    "x": -29.7,
+    "z": 12.8
+   },
+   {
+    "tipos": [
+     "esqueleto",
+     "esqueleto",
+     "esqueleto"
+    ],
+    "noite": true,
+    "x": 49.8,
+    "z": -18.3
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "poco",
+    "texto": "Descer ao Poço Sem Fundo",
+    "x": 21.9,
+    "z": 45.2
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "toldur",
+    "x": -17.5,
+    "z": -85
+   },
+   {
+    "para": "dhurgan",
+    "x": 102.5,
+    "z": 5
+   },
+   {
+    "para": "uniao",
+    "x": 58.5,
+    "z": 85
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    -17.5,
+    -70
+   ],
+   "renasce": [
+    -4,
+    -14
+   ]
+  }
+ },
+ "altaneira": {
+  "tam": [
+   230,
+   220
+  ],
+  "mapa": [
+   1150,
+   1100
+  ],
+  "casas": [
+   {
+    "id": "altaneira1",
+    "x": 16.2,
+    "z": 46.3
+   }
+  ],
+  "portas": [
+   {
+    "id": "biblioteca",
+    "x": 2,
+    "z": -52.9
+   },
+   {
+    "id": "observatorio",
+    "x": 53.4,
+    "z": -41.4
+   },
+   {
+    "id": "tinteiro",
+    "x": 21.6,
+    "z": 15.7
+   }
+  ],
+  "gente": [
+   {
+    "id": "aldous",
+    "x": 2,
+    "z": -44
+   },
+   {
+    "id": "primo21",
+    "x": 68.4,
+    "z": 10.4
+   },
+   {
+    "id": "guardah9",
+    "x": 92,
+    "z": -12
+   },
+   {
+    "id": "winnie",
+    "x": -4.6,
+    "z": 9
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -33,
+    "z": 77.9
+   },
+   {
+    "tipo": "erva",
+    "x": -20.8,
+    "z": 79.4
+   },
+   {
+    "tipo": "erva",
+    "x": -73.3,
+    "z": -60.3
+   },
+   {
+    "tipo": "erva",
+    "x": 35.2,
+    "z": 80.1
+   },
+   {
+    "tipo": "erva",
+    "x": -92.6,
+    "z": 30
+   },
+   {
+    "tipo": "erva",
+    "x": 67,
+    "z": 35.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 49.3,
+    "z": -58.1
+   },
+   {
+    "tipo": "ferro",
+    "x": -26.3,
+    "z": 93.1
+   },
+   {
+    "tipo": "ferro",
+    "x": 89.5,
+    "z": -28.2
+   },
+   {
+    "tipo": "ferro",
+    "x": -39,
+    "z": 63.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 13.2,
+    "z": 80.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 61.5,
+    "z": 68.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -61.3,
+    "z": -21.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 89.1,
+    "z": 37.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -61.4,
+    "z": -16.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 74.6,
+    "z": 57.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -75.5,
+    "z": 63.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 68.8,
+    "z": -57.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -16.2,
+    "z": -69.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 59.6,
+    "z": 40.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 73.6,
+    "z": 65.6
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "suspiros",
+    "texto": "Ler a placa da ponte",
+    "x": -34,
+    "z": 7.4
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 10.9,
+    "z": 7
+   },
+   {
+    "acao": "ler",
+    "alvo": "estatua",
+    "texto": "Ler a estátua",
+    "x": 0,
+    "z": 14.6
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "altaneira1",
+    "texto": "À venda: Sobrado do Bedel",
+    "x": 16.2,
+    "z": 46.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "biblioteca",
+    "texto": "Entrar: Biblioteca de Altaneira",
+    "x": 2,
+    "z": -52.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "observatorio",
+    "texto": "Entrar: Observatório",
+    "x": 53.4,
+    "z": -41.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "tinteiro",
+    "texto": "Entrar: O Tinteiro",
+    "x": 21.6,
+    "z": 15.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -17.4,
+    "z": -35
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 21.4,
+    "z": -35
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 37.2,
+    "z": 10
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -18.4,
+    "z": 20.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -26.8,
+    "z": -2.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -23.9,
+    "z": 47.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -4.1,
+    "z": 61.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 40,
+    "z": 39.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": 52.8,
+    "z": -16
+   },
+   {
+    "acao": "bater",
+    "alvo": 9,
+    "texto": "Bater na porta",
+    "x": -70.8,
+    "z": -4.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 10,
+    "texto": "Bater na porta",
+    "x": -71.2,
+    "z": 13
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "norte",
+    "x": 115,
+    "z": -2
+   },
+   {
+    "para": "valdoria",
+    "x": -10,
+    "z": 110
+   }
+  ],
+  "pontos": {
+   "suspiros": [
+    -34,
+    7.4
+   ],
+   "casa_altaneira1": [
+    16.2,
+    46.3
+   ],
+   "estatua": [
+    0,
+    14.6
+   ],
+   "inicio": [
+    98,
+    -6
+   ],
+   "renasce": [
+    0,
+    18
+   ],
+   "carroca": [
+    69,
+    5
+   ],
+   "casa": [
+    16.2,
+    46.3
+   ]
+  }
+ },
+ "moinho": {
+  "tam": [
+   230,
+   220
+  ],
+  "mapa": [
+   1150,
+   1100
+  ],
+  "casas": [
+   {
+    "id": "moinho1",
+    "x": 19.6,
+    "z": 30.8
+   }
+  ],
+  "portas": [
+   {
+    "id": "estufa",
+    "x": 48,
+    "z": -35.7
+   },
+   {
+    "id": "moenda",
+    "x": -11.4,
+    "z": 10.6
+   }
+  ],
+  "gente": [
+   {
+    "id": "celestino",
+    "x": 11,
+    "z": 60
+   },
+   {
+    "id": "primo22",
+    "x": -15.4,
+    "z": 53
+   },
+   {
+    "id": "guardah10",
+    "x": -34,
+    "z": 84
+   },
+   {
+    "id": "marga",
+    "x": -80,
+    "z": 4
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -61.9,
+    "z": -13.4
+   },
+   {
+    "tipo": "erva",
+    "x": -18.2,
+    "z": 80.9
+   },
+   {
+    "tipo": "erva",
+    "x": -28.1,
+    "z": 38.8
+   },
+   {
+    "tipo": "erva",
+    "x": 75.9,
+    "z": 45.1
+   },
+   {
+    "tipo": "erva",
+    "x": -28.3,
+    "z": -66.5
+   },
+   {
+    "tipo": "erva",
+    "x": 87.2,
+    "z": 15.9
+   },
+   {
+    "tipo": "erva",
+    "x": 32.2,
+    "z": 28.3
+   },
+   {
+    "tipo": "erva",
+    "x": 19,
+    "z": 93
+   },
+   {
+    "tipo": "madeira",
+    "x": -51.9,
+    "z": -29.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 62.6,
+    "z": 2.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -56,
+    "z": -4.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 20.1,
+    "z": 95.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 35.2,
+    "z": -37.3
+   },
+   {
+    "tipo": "madeira",
+    "x": -60.5,
+    "z": -38.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 66.2,
+    "z": 21.5
+   },
+   {
+    "tipo": "cobre",
+    "x": -60.6,
+    "z": 81.9
+   },
+   {
+    "tipo": "cobre",
+    "x": -97.4,
+    "z": -10.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 57.9,
+    "z": 44.5
+   },
+   {
+    "tipo": "cobre",
+    "x": -48,
+    "z": 74
+   },
+   {
+    "tipo": "ninho",
+    "x": -24.3,
+    "z": -57.8
+   },
+   {
+    "tipo": "ninho",
+    "x": 73.1,
+    "z": 29.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 75.6,
+    "z": 47.6
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "alfazema",
+    "texto": "Respirar fundo no campo de alfazema",
+    "x": -80,
+    "z": -2
+   },
+   {
+    "acao": "ler",
+    "alvo": "balao",
+    "texto": "Olhar o balão amarrado",
+    "x": 14,
+    "z": 60.4
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -4.2,
+    "z": 2.1
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "moinho1",
+    "texto": "À venda: Casa da Alfazema",
+    "x": 19.6,
+    "z": 30.8
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "estufa",
+    "texto": "Entrar: Palácio de Vidro",
+    "x": 48,
+    "z": -35.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "moenda",
+    "texto": "Entrar: A Moenda",
+    "x": -11.4,
+    "z": 10.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 15.6,
+    "z": 6.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -14.9,
+    "z": -11.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 15.4,
+    "z": -29.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -2,
+    "z": -22
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 24,
+    "z": -0.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -46.8,
+    "z": 11.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -42.4,
+    "z": -4.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -18,
+    "z": 36.5
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "barrovelho",
+    "x": -30,
+    "z": 110
+   },
+   {
+    "para": "norte",
+    "x": -115,
+    "z": 9
+   }
+  ],
+  "pontos": {
+   "casa_moinho1": [
+    19.6,
+    30.8
+   ],
+   "alfazema": [
+    -80,
+    -2
+   ],
+   "balao": [
+    14,
+    60.4
+   ],
+   "inicio": [
+    -28,
+    94
+   ],
+   "renasce": [
+    2,
+    1
+   ],
+   "carroca": [
+    -21,
+    47
+   ],
+   "casa": [
+    19.6,
+    30.8
+   ]
+  }
+ },
+ "ruvanel": {
+  "tam": [
+   230,
+   200
+  ],
+  "mapa": [
+   1150,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "ruvanel1",
+    "x": 53.1,
+    "z": 22.9
+   }
+  ],
+  "portas": [
+   {
+    "id": "folha",
+    "x": -6,
+    "z": -63.7
+   },
+   {
+    "id": "lanternas",
+    "x": 12.1,
+    "z": 21.5
+   }
+  ],
+  "gente": [
+   {
+    "id": "haruen",
+    "x": -1,
+    "z": -10
+   },
+   {
+    "id": "primo23",
+    "x": 48.6,
+    "z": -49
+   },
+   {
+    "id": "guardae8",
+    "x": 58,
+    "z": -80
+   },
+   {
+    "id": "sorva",
+    "x": -36.8,
+    "z": 25.4
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 57.8,
+    "z": -6.6
+   },
+   {
+    "tipo": "erva",
+    "x": -17.4,
+    "z": -60.7
+   },
+   {
+    "tipo": "erva",
+    "x": 8.7,
+    "z": 39.7
+   },
+   {
+    "tipo": "erva",
+    "x": -71.7,
+    "z": -14.6
+   },
+   {
+    "tipo": "erva",
+    "x": 35.7,
+    "z": 83.9
+   },
+   {
+    "tipo": "erva",
+    "x": 62.8,
+    "z": -60.1
+   },
+   {
+    "tipo": "erva",
+    "x": 40.9,
+    "z": 84.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -78.5,
+    "z": 6.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 59.2,
+    "z": -55.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 52.8,
+    "z": -68.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 44.4,
+    "z": -45.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -32.8,
+    "z": -24.3
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -61.8,
+    "z": -17.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 12.5,
+    "z": 57.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 8.1,
+    "z": 79.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 48.4,
+    "z": -57
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 90.9,
+    "z": 5.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -84.8,
+    "z": -32.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 37.8,
+    "z": -85.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -52.6,
+    "z": -68.7
+   },
+   {
+    "tipo": "madeira",
+    "x": -84.6,
+    "z": 12.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 43,
+    "z": -15.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -76.2,
+    "z": -23.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 66.7,
+    "z": -61.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -23.4,
+    "z": 44.3
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 4,
+    "z": -3.9
+   },
+   {
+    "acao": "ler",
+    "alvo": "escadaria",
+    "texto": "Ler o pilar da escada",
+    "x": -2.4,
+    "z": -11.4
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "ruvanel1",
+    "texto": "À venda: Casa das Folhas",
+    "x": 53.1,
+    "z": 22.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "folha",
+    "texto": "Entrar: A Terceira Xícara",
+    "x": -6,
+    "z": -63.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "lanternas",
+    "texto": "Entrar: Lanternas do Toshen",
+    "x": 12.1,
+    "z": 21.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 15.3,
+    "z": -12
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 30.6,
+    "z": 0.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -22.8,
+    "z": -6.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -29.1,
+    "z": 12.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 28,
+    "z": 37.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -13.2,
+    "z": 41
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 24.6,
+    "z": -53.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -34.5,
+    "z": -55.3
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "ilvaran",
+    "x": -115,
+    "z": -63
+   },
+   {
+    "para": "lethien",
+    "x": 65,
+    "z": -100
+   }
+  ],
+  "pontos": {
+   "casa_ruvanel1": [
+    53.1,
+    22.9
+   ],
+   "escadaria": [
+    -2.4,
+    -11.4
+   ],
+   "inicio": [
+    62,
+    -86
+   ],
+   "renasce": [
+    -3,
+    8
+   ],
+   "carroca": [
+    43,
+    -50
+   ],
+   "casa": [
+    53.1,
+    22.9
+   ]
+  }
+ },
+ "ismirel": {
+  "tam": [
+   200,
+   200
+  ],
+  "mapa": [
+   1000,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "ismirel1",
+    "x": -11.2,
+    "z": 51
+   }
+  ],
+  "portas": [
+   {
+    "id": "jardim",
+    "x": 18.7,
+    "z": -8
+   }
+  ],
+  "gente": [
+   {
+    "id": "amarel",
+    "x": -1,
+    "z": -27
+   },
+   {
+    "id": "primo24",
+    "x": 60,
+    "z": 49
+   },
+   {
+    "id": "guardae9",
+    "x": 78,
+    "z": 54
+   },
+   {
+    "id": "linu",
+    "x": 3,
+    "z": 13
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "seda",
+    "x": 45.7,
+    "z": 65.8
+   },
+   {
+    "tipo": "seda",
+    "x": 61.7,
+    "z": -70.8
+   },
+   {
+    "tipo": "seda",
+    "x": 65.4,
+    "z": 29.4
+   },
+   {
+    "tipo": "seda",
+    "x": -57.8,
+    "z": -56.9
+   },
+   {
+    "tipo": "seda",
+    "x": 21.7,
+    "z": 30.4
+   },
+   {
+    "tipo": "seda",
+    "x": -77.2,
+    "z": -31.8
+   },
+   {
+    "tipo": "seda",
+    "x": 41.4,
+    "z": -46.1
+   },
+   {
+    "tipo": "seda",
+    "x": -27.2,
+    "z": 42.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 42.6,
+    "z": -68.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 28.3,
+    "z": -82.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -53.5,
+    "z": 9.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -56.2,
+    "z": -15.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 39.7,
+    "z": 83.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -36.7,
+    "z": -20.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 50.5,
+    "z": -58.5
+   },
+   {
+    "tipo": "erva",
+    "x": 60.3,
+    "z": -15.7
+   },
+   {
+    "tipo": "erva",
+    "x": 23.1,
+    "z": -67.6
+   },
+   {
+    "tipo": "erva",
+    "x": 36.6,
+    "z": 27
+   },
+   {
+    "tipo": "erva",
+    "x": -43.4,
+    "z": -83.4
+   },
+   {
+    "tipo": "erva",
+    "x": -52.1,
+    "z": -63.3
+   },
+   {
+    "tipo": "erva",
+    "x": -5,
+    "z": 66.7
+   },
+   {
+    "tipo": "erva",
+    "x": 75.8,
+    "z": -28.2
+   },
+   {
+    "tipo": "erva",
+    "x": 45.4,
+    "z": 8.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 33.7,
+    "z": -38.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -13,
+    "z": 48.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 72.3,
+    "z": 30
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -45,
+    "z": -0.2
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "luas",
+    "texto": "Ler a beira do espelho",
+    "x": -4,
+    "z": -28.8
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -6.1,
+    "z": 1.9
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "ismirel1",
+    "texto": "À venda: Casa da Cerejeira",
+    "x": -11.2,
+    "z": 51
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "jardim",
+    "texto": "Entrar: Jardins Suspensos",
+    "x": 18.7,
+    "z": -8
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 24.9,
+    "z": 12.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 9,
+    "z": 26.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -13.8,
+    "z": 19.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -11.5,
+    "z": -9.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 40.9,
+    "z": -3.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -55,
+    "z": -7.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 37.8,
+    "z": 37.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 24.5,
+    "z": -37.3
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "sirelen",
+    "x": 100,
+    "z": 52
+   }
+  ],
+  "pontos": {
+   "casa_ismirel1": [
+    -11.2,
+    51
+   ],
+   "luas": [
+    -4,
+    -28.8
+   ],
+   "inicio": [
+    84,
+    46
+   ],
+   "renasce": [
+    2,
+    8
+   ],
+   "carroca": [
+    55,
+    42
+   ],
+   "casa": [
+    -11.2,
+    51
+   ]
+  }
+ },
+ "thalorien": {
+  "tam": [
+   200,
+   206
+  ],
+  "mapa": [
+   1000,
+   1030
+  ],
+  "casas": [
+   {
+    "id": "thalorien1",
+    "x": -47,
+    "z": -25.5
+   }
+  ],
+  "portas": [
+   {
+    "id": "queda",
+    "x": 22,
+    "z": 30.4
+   },
+   {
+    "id": "harpa",
+    "x": 19.4,
+    "z": -32.1
+   }
+  ],
+  "gente": [
+   {
+    "id": "caedor",
+    "x": 10,
+    "z": 51
+   },
+   {
+    "id": "primo25",
+    "x": 16.6,
+    "z": -57.6
+   },
+   {
+    "id": "guardae10",
+    "x": 14,
+    "z": -86
+   },
+   {
+    "id": "nairin",
+    "x": -7.2,
+    "z": -1
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": 63.1,
+    "z": -8.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 39.1,
+    "z": -27.2
+   },
+   {
+    "tipo": "ferro",
+    "x": -61,
+    "z": -30.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 54.1,
+    "z": -49.1
+   },
+   {
+    "tipo": "ferro",
+    "x": -49.6,
+    "z": -74.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 54.9,
+    "z": -78.3
+   },
+   {
+    "tipo": "prata",
+    "x": -4.3,
+    "z": 85
+   },
+   {
+    "tipo": "prata",
+    "x": -32.9,
+    "z": 84.6
+   },
+   {
+    "tipo": "prata",
+    "x": -30.5,
+    "z": -32.7
+   },
+   {
+    "tipo": "prata",
+    "x": 80.6,
+    "z": 36.3
+   },
+   {
+    "tipo": "prata",
+    "x": -82.7,
+    "z": -48.7
+   },
+   {
+    "tipo": "erva",
+    "x": -4.6,
+    "z": 72.6
+   },
+   {
+    "tipo": "erva",
+    "x": -14.7,
+    "z": -79.6
+   },
+   {
+    "tipo": "erva",
+    "x": 59.3,
+    "z": 25.6
+   },
+   {
+    "tipo": "erva",
+    "x": -31.5,
+    "z": -66
+   },
+   {
+    "tipo": "erva",
+    "x": -25.9,
+    "z": -48.6
+   },
+   {
+    "tipo": "erva",
+    "x": -63.5,
+    "z": -17.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -83.8,
+    "z": -40.5
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -70,
+    "z": 64.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -49,
+    "z": -65.6
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -39.9,
+    "z": -76.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -65.5,
+    "z": -48.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 13.5,
+    "z": 84.2
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "harpavento",
+    "texto": "Ouvir a harpa do vento",
+    "x": 14,
+    "z": 49.4
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 5.4,
+    "z": -23.6
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "thalorien1",
+    "texto": "À venda: Casa da Margem",
+    "x": -47,
+    "z": -25.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "queda",
+    "texto": "Entrar: Lâminas da Queda",
+    "x": 22,
+    "z": 30.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "harpa",
+    "texto": "Entrar: Luteria da Vessa",
+    "x": 19.4,
+    "z": -32.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 2,
+    "z": 62.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 39.1,
+    "z": 33.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 2,
+    "z": 34.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 30,
+    "z": 60.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -21.1,
+    "z": 61
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -21.6,
+    "z": -36
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 38.7,
+    "z": -8.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 31.5,
+    "z": 6.1
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "sirelen",
+    "x": 0,
+    "z": -103
+   }
+  ],
+  "pontos": {
+   "casa_thalorien1": [
+    -47,
+    -25.5
+   ],
+   "harpavento": [
+    14,
+    49.4
+   ],
+   "inicio": [
+    6,
+    -88
+   ],
+   "renasce": [
+    0,
+    -12
+   ],
+   "carroca": [
+    11,
+    -58
+   ],
+   "casa": [
+    -47,
+    -25.5
+   ]
+  }
+ },
+ "ssathra": {
+  "tam": [
+   250,
+   230
+  ],
+  "mapa": [
+   1250,
+   1150
+  ],
+  "casas": [
+   {
+    "id": "ssathra1",
+    "x": -44,
+    "z": 29.5
+   }
+  ],
+  "portas": [
+   {
+    "id": "trono",
+    "x": -13,
+    "z": -25.4
+   },
+   {
+    "id": "bazar",
+    "x": -30.9,
+    "z": -17.4
+   },
+   {
+    "id": "armeiros",
+    "x": -35.4,
+    "z": -2.3
+   },
+   {
+    "id": "mapasl",
+    "x": 4.9,
+    "z": -21.7
+   },
+   {
+    "id": "cisterna",
+    "x": 53.9,
+    "z": 7.5
+   }
+  ],
+  "gente": [
+   {
+    "id": "zefir",
+    "x": -13,
+    "z": 29.6
+   },
+   {
+    "id": "nahla",
+    "x": -5.6,
+    "z": 4
+   },
+   {
+    "id": "primo14",
+    "x": 61.8,
+    "z": 27.4
+   },
+   {
+    "id": "guardal1",
+    "x": -9.9,
+    "z": -28.3
+   },
+   {
+    "id": "guardal2",
+    "x": -3,
+    "z": -62
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -54.6,
+    "z": -25.6
+   },
+   {
+    "tipo": "erva",
+    "x": -8.8,
+    "z": -44.9
+   },
+   {
+    "tipo": "erva",
+    "x": 40.6,
+    "z": 35.3
+   },
+   {
+    "tipo": "erva",
+    "x": -32,
+    "z": -27.9
+   },
+   {
+    "tipo": "erva",
+    "x": 3.9,
+    "z": -52.6
+   },
+   {
+    "tipo": "gema",
+    "x": -74.1,
+    "z": 76.5
+   },
+   {
+    "tipo": "gema",
+    "x": 89.2,
+    "z": 45.2
+   },
+   {
+    "tipo": "gema",
+    "x": -52.3,
+    "z": 84.5
+   },
+   {
+    "tipo": "gema",
+    "x": -98.1,
+    "z": -55.8
+   },
+   {
+    "tipo": "cobre",
+    "x": -102.9,
+    "z": 3.4
+   },
+   {
+    "tipo": "cobre",
+    "x": -61.7,
+    "z": -81
+   },
+   {
+    "tipo": "cobre",
+    "x": 94.3,
+    "z": 43.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 89.5,
+    "z": 52
+   },
+   {
+    "tipo": "cobre",
+    "x": 84.6,
+    "z": -75.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -55.3,
+    "z": -90.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 104.4,
+    "z": -13
+   },
+   {
+    "tipo": "madeira",
+    "x": 103.3,
+    "z": 40.7
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -9.8,
+    "z": -7.7
+   },
+   {
+    "acao": "ler",
+    "alvo": "marcadagua",
+    "texto": "Olhar a marca da água na pedra",
+    "x": -42,
+    "z": 25
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "ssathra1",
+    "texto": "À venda: Casa do Oásis",
+    "x": -44,
+    "z": 29.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "trono",
+    "texto": "Entrar: Trono de Barro",
+    "x": -13,
+    "z": -25.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "bazar",
+    "texto": "Entrar: Bazar das Sete Tendas",
+    "x": -30.9,
+    "z": -17.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "armeiros",
+    "texto": "Entrar: Lâminas do Vezzo",
+    "x": -35.4,
+    "z": -2.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "mapasl",
+    "texto": "Entrar: Mapas de Areia",
+    "x": 4.9,
+    "z": -21.7
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "cisterna",
+    "texto": "Entrar: Guilda da Cisterna",
+    "x": 53.9,
+    "z": 7.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -34.3,
+    "z": 14.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -29.4,
+    "z": 31.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -17.9,
+    "z": 43.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -0.1,
+    "z": 48.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 20.6,
+    "z": 48.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 39.1,
+    "z": 48.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 24.6,
+    "z": -25.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -49.6,
+    "z": -18.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": 58.2,
+    "z": -13.8
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "savana",
+    "x": -5,
+    "z": -115
+   },
+   {
+    "para": "tizzal",
+    "x": -125,
+    "z": -29
+   },
+   {
+    "para": "dunas",
+    "x": 125,
+    "z": 35
+   }
+  ],
+  "pontos": {
+   "casa_ssathra1": [
+    -44,
+    29.5
+   ],
+   "marcadagua": [
+    -42,
+    25
+   ],
+   "inicio": [
+    -6,
+    -56
+   ],
+   "renasce": [
+    -13,
+    -3
+   ],
+   "carroca": [
+    57,
+    28
+   ],
+   "casa": [
+    -44,
+    29.5
+   ]
+  }
+ },
+ "zharuma": {
+  "tam": [
+   210,
+   200
+  ],
+  "mapa": [
+   1050,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "zharuma1",
+    "x": -45.4,
+    "z": -30.3
+   }
+  ],
+  "portas": [
+   {
+    "id": "teares",
+    "x": -27.7,
+    "z": -26.2
+   },
+   {
+    "id": "celeiro",
+    "x": 40.5,
+    "z": 23.1
+   }
+  ],
+  "gente": [
+   {
+    "id": "kofi",
+    "x": -58,
+    "z": 36
+   },
+   {
+    "id": "primo15",
+    "x": -90.4,
+    "z": -10
+   },
+   {
+    "id": "guardal3",
+    "x": -75,
+    "z": 7.9
+   },
+   {
+    "id": "ruma",
+    "x": -14.2,
+    "z": -13.6
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 71.2,
+    "z": -66.9
+   },
+   {
+    "tipo": "erva",
+    "x": 64.6,
+    "z": -84.7
+   },
+   {
+    "tipo": "erva",
+    "x": -33.4,
+    "z": 82
+   },
+   {
+    "tipo": "erva",
+    "x": -87.9,
+    "z": -56.7
+   },
+   {
+    "tipo": "erva",
+    "x": 50.2,
+    "z": -84.1
+   },
+   {
+    "tipo": "erva",
+    "x": 78.2,
+    "z": 47.7
+   },
+   {
+    "tipo": "ferro",
+    "x": -90.4,
+    "z": -62.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 58.7,
+    "z": -70.8
+   },
+   {
+    "tipo": "ferro",
+    "x": 52.2,
+    "z": -84
+   },
+   {
+    "tipo": "ferro",
+    "x": 88.8,
+    "z": 59.2
+   },
+   {
+    "tipo": "ferro",
+    "x": 51.4,
+    "z": -73.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -66.8,
+    "z": -68.7
+   },
+   {
+    "tipo": "madeira",
+    "x": -88.4,
+    "z": -43.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -47.8,
+    "z": 84.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -87.6,
+    "z": -54.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 78.3,
+    "z": -73.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 77.7,
+    "z": 61.1
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 22.6,
+    "z": 16.1
+   },
+   {
+    "acao": "ler",
+    "alvo": "sino",
+    "texto": "Ler o sino da colina",
+    "x": 1,
+    "z": -8.8
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "zharuma1",
+    "texto": "À venda: Torre do Terceiro Degrau",
+    "x": -45.4,
+    "z": -30.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "teares",
+    "texto": "Entrar: Teares da Colina",
+    "x": -27.7,
+    "z": -26.2
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "celeiro",
+    "texto": "Entrar: O Celeiro do Alto",
+    "x": 40.5,
+    "z": 23.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -20.4,
+    "z": 24.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 47.8,
+    "z": -16.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -6.5,
+    "z": -40.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -23.4,
+    "z": -53.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -44.6,
+    "z": 24.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -32.2,
+    "z": 39.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 49.2,
+    "z": 37.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 67.4,
+    "z": 8.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": 65,
+    "z": -22.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 9,
+    "texto": "Bater na porta",
+    "x": -1.6,
+    "z": -60.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 10,
+    "texto": "Bater na porta",
+    "x": -46.2,
+    "z": -60
+   },
+   {
+    "acao": "bater",
+    "alvo": 11,
+    "texto": "Bater na porta",
+    "x": -54.4,
+    "z": 42.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 12,
+    "texto": "Bater na porta",
+    "x": 79.3,
+    "z": 30.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 13,
+    "texto": "Bater na porta",
+    "x": 86.1,
+    "z": -17.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "savana",
+    "x": -105,
+    "z": -25
+   },
+   {
+    "para": "dunas",
+    "x": -5,
+    "z": 100
+   }
+  ],
+  "pontos": {
+   "casa_zharuma1": [
+    -45.4,
+    -30.3
+   ],
+   "sino": [
+    1,
+    -8.8
+   ],
+   "inicio": [
+    -92,
+    -22
+   ],
+   "renasce": [
+    8,
+    5
+   ],
+   "carroca": [
+    -88,
+    -13
+   ],
+   "casa": [
+    -45.4,
+    -30.3
+   ]
+  }
+ },
+ "nasskara": {
+  "tam": [
+   152,
+   200
+  ],
+  "mapa": [
+   760,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "nasskara1",
+    "x": 40.2,
+    "z": -9
+   }
+  ],
+  "portas": [
+   {
+    "id": "vela",
+    "x": 23.8,
+    "z": 5.9
+   },
+   {
+    "id": "esporos",
+    "x": -35.8,
+    "z": -19.6
+   }
+  ],
+  "gente": [
+   {
+    "id": "tiktik",
+    "x": 15,
+    "z": -12.6
+   },
+   {
+    "id": "primo16",
+    "x": 24.2,
+    "z": 32
+   },
+   {
+    "id": "guardal8",
+    "x": 32.6,
+    "z": 54
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "gema",
+    "x": 52,
+    "z": 24
+   },
+   {
+    "tipo": "prata",
+    "x": -54,
+    "z": -30
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 24,
+    "z": 20
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -26,
+    "z": -24
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 24,
+    "z": -48
+   },
+   {
+    "tipo": "prata",
+    "x": 50,
+    "z": -26
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 7.2,
+    "z": -0.9
+   },
+   {
+    "acao": "ler",
+    "alvo": "riodebaixo",
+    "texto": "Ouvir o rio lá embaixo",
+    "x": -1.6,
+    "z": -9.4
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "nasskara1",
+    "texto": "À venda: Coluna Oca",
+    "x": 40.2,
+    "z": -9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "vela",
+    "texto": "Entrar: Taverna das Velas",
+    "x": 23.8,
+    "z": 5.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "esporos",
+    "texto": "Entrar: Cogumelaria",
+    "x": -35.8,
+    "z": -19.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 22.5,
+    "z": -25.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 5.9,
+    "z": -22.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -28.2,
+    "z": 6
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -25.6,
+    "z": -51.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 15.4,
+    "z": -55.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -34.5,
+    "z": 33.8
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "dunas",
+    "x": 30,
+    "z": 76
+   }
+  ],
+  "pontos": {
+   "casa_nasskara1": [
+    40.2,
+    -9
+   ],
+   "riodebaixo": [
+    -1.6,
+    -9.4
+   ],
+   "inicio": [
+    30,
+    60
+   ],
+   "renasce": [
+    14,
+    2
+   ],
+   "carroca": [
+    29,
+    40
+   ],
+   "casa": [
+    40.2,
+    -9
+   ]
+  }
+ },
+ "ishkar": {
+  "tam": [
+   200,
+   190
+  ],
+  "mapa": [
+   1000,
+   950
+  ],
+  "casas": [
+   {
+    "id": "ishkar1",
+    "x": 21.9,
+    "z": 30.2
+   }
+  ],
+  "portas": [
+   {
+    "id": "termas",
+    "x": -30.3,
+    "z": -53
+   }
+  ],
+  "gente": [
+   {
+    "id": "ozra",
+    "x": 4,
+    "z": 18.6
+   },
+   {
+    "id": "primo17",
+    "x": -72,
+    "z": 0.4
+   },
+   {
+    "id": "guardal4",
+    "x": -78,
+    "z": -15
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "ferro",
+    "x": 50.2,
+    "z": 60.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 43.8,
+    "z": 61.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 55.9,
+    "z": 32.3
+   },
+   {
+    "tipo": "ferro",
+    "x": -25.6,
+    "z": -80.8
+   },
+   {
+    "tipo": "ferro",
+    "x": 51.9,
+    "z": 68.8
+   },
+   {
+    "tipo": "ferro",
+    "x": 4.5,
+    "z": -66.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 77.6,
+    "z": 30.4
+   },
+   {
+    "tipo": "gema",
+    "x": -55.1,
+    "z": 28.5
+   },
+   {
+    "tipo": "gema",
+    "x": 58.6,
+    "z": -16.2
+   },
+   {
+    "tipo": "gema",
+    "x": 49.7,
+    "z": -8.8
+   },
+   {
+    "tipo": "gema",
+    "x": 19.9,
+    "z": -74
+   },
+   {
+    "tipo": "carvao",
+    "x": -43.9,
+    "z": -70.3
+   },
+   {
+    "tipo": "carvao",
+    "x": -48.8,
+    "z": -58.3
+   },
+   {
+    "tipo": "carvao",
+    "x": -43.2,
+    "z": -67.2
+   },
+   {
+    "tipo": "carvao",
+    "x": -80.5,
+    "z": -18.9
+   },
+   {
+    "tipo": "erva",
+    "x": -53.2,
+    "z": 70.1
+   },
+   {
+    "tipo": "erva",
+    "x": -70.1,
+    "z": 28
+   },
+   {
+    "tipo": "erva",
+    "x": 20.1,
+    "z": -44.9
+   },
+   {
+    "tipo": "erva",
+    "x": 77.5,
+    "z": 31.5
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "broca",
+    "texto": "Ler o que riscaram na broca",
+    "x": -58.4,
+    "z": 27.6
+   },
+   {
+    "acao": "ler",
+    "alvo": "nomesl",
+    "texto": "Ler os nomes no muro",
+    "x": 8,
+    "z": 20
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -8.9,
+    "z": -15.9
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "ishkar1",
+    "texto": "À venda: Casa do Vapor",
+    "x": 21.9,
+    "z": 30.2
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "termas",
+    "texto": "Entrar: Termas de Ishkar",
+    "x": -30.3,
+    "z": -53
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 4.8,
+    "z": -56.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 25.9,
+    "z": -50.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -42.7,
+    "z": -27.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 42.3,
+    "z": -33
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 40,
+    "z": -6.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -42.4,
+    "z": -3
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -17.9,
+    "z": 30.6
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "dhurgan",
+    "x": -100,
+    "z": 13
+   },
+   {
+    "para": "uniao",
+    "x": -40,
+    "z": 95
+   }
+  ],
+  "pontos": {
+   "casa_ishkar1": [
+    21.9,
+    30.2
+   ],
+   "broca": [
+    -58.4,
+    27.6
+   ],
+   "nomesl": [
+    8,
+    20
+   ],
+   "inicio": [
+    -84,
+    -20
+   ],
+   "renasce": [
+    -6,
+    16
+   ],
+   "carroca": [
+    -70,
+    -2
+   ],
+   "casa": [
+    21.9,
+    30.2
+   ]
+  }
+ },
+ "tizzal": {
+  "tam": [
+   200,
+   200
+  ],
+  "mapa": [
+   1000,
+   1000
+  ],
+  "casas": [
+   {
+    "id": "tizzal1",
+    "x": -48,
+    "z": 12.9
+   }
+  ],
+  "portas": [
+   {
+    "id": "cacau",
+    "x": -13.9,
+    "z": -9.7
+   }
+  ],
+  "gente": [
+   {
+    "id": "iki",
+    "x": 0,
+    "z": 9
+   },
+   {
+    "id": "primo18",
+    "x": 1.4,
+    "z": -72
+   },
+   {
+    "id": "guardal5",
+    "x": -4.6,
+    "z": -80
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 51.1,
+    "z": -76.5
+   },
+   {
+    "tipo": "erva",
+    "x": -30.9,
+    "z": 29.8
+   },
+   {
+    "tipo": "erva",
+    "x": 8.9,
+    "z": 79
+   },
+   {
+    "tipo": "erva",
+    "x": 79.8,
+    "z": -44.3
+   },
+   {
+    "tipo": "erva",
+    "x": 30.9,
+    "z": 70.8
+   },
+   {
+    "tipo": "erva",
+    "x": 7,
+    "z": -82.8
+   },
+   {
+    "tipo": "erva",
+    "x": 79.6,
+    "z": -39.9
+   },
+   {
+    "tipo": "erva",
+    "x": -60.2,
+    "z": -23.8
+   },
+   {
+    "tipo": "erva",
+    "x": 18.7,
+    "z": -81.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -4,
+    "z": -75.7
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 81.9,
+    "z": -18.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -34.6,
+    "z": -76.1
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 12.8,
+    "z": -56.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -46.7,
+    "z": 68.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 6,
+    "z": -34.4
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -58.3,
+    "z": 19.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -73.1,
+    "z": -28.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -74.8,
+    "z": 45.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -43.9,
+    "z": -62.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -84.4,
+    "z": -5
+   },
+   {
+    "tipo": "madeira",
+    "x": 69.5,
+    "z": 50.2
+   },
+   {
+    "tipo": "madeira",
+    "x": 68.8,
+    "z": -0.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 50.7,
+    "z": 45.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -52.8,
+    "z": 3.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 59,
+    "z": 3.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 55.8,
+    "z": -66.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 47.7,
+    "z": 61.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -76.4,
+    "z": -4.5
+   },
+   {
+    "tipo": "ninho",
+    "x": -69.3,
+    "z": -0.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 64.9,
+    "z": 52.9
+   },
+   {
+    "tipo": "ninho",
+    "x": 11.3,
+    "z": 83.5
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "cacau",
+    "texto": "Cheirar o cacau secando",
+    "x": -11,
+    "z": -18.4
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -6.2,
+    "z": -3.7
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "tizzal1",
+    "texto": "À venda: Oca da Clareira",
+    "x": -48,
+    "z": 12.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "cacau",
+    "texto": "Entrar: Casa do Cacau",
+    "x": -13.9,
+    "z": -9.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -17.3,
+    "z": -27.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 13.1,
+    "z": -25.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 24.4,
+    "z": -6.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 12.3,
+    "z": 12.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -19.6,
+    "z": 9.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": -30.5,
+    "z": -10.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -35.5,
+    "z": -43.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": 36.9,
+    "z": -32.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": 22.5,
+    "z": 56.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 9,
+    "texto": "Bater na porta",
+    "x": -22.4,
+    "z": 56
+   },
+   {
+    "acao": "bater",
+    "alvo": 10,
+    "texto": "Bater na porta",
+    "x": 40,
+    "z": 12.7
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "muzzga",
+    "x": 10,
+    "z": -100
+   },
+   {
+    "para": "ssathra",
+    "x": 100,
+    "z": 36
+   }
+  ],
+  "pontos": {
+   "casa_tizzal1": [
+    -48,
+    12.9
+   ],
+   "cacau": [
+    -11,
+    -18.4
+   ],
+   "inicio": [
+    2,
+    -84
+   ],
+   "renasce": [
+    -2,
+    -7
+   ],
+   "carroca": [
+    4,
+    -74
+   ],
+   "casa": [
+    -48,
+    12.9
+   ]
+  }
+ },
+ "muzzga": {
+  "tam": [
+   200,
+   190
+  ],
+  "mapa": [
+   1000,
+   950
+  ],
+  "casas": [
+   {
+    "id": "muzzga1",
+    "x": 42.2,
+    "z": 32.3
+   }
+  ],
+  "portas": [
+   {
+    "id": "palafita",
+    "x": -6,
+    "z": -9.5
+   }
+  ],
+  "gente": [
+   {
+    "id": "bamba",
+    "x": 6,
+    "z": 1.6
+   },
+   {
+    "id": "primo19",
+    "x": -60.6,
+    "z": 40.6
+   },
+   {
+    "id": "guardal6",
+    "x": -72,
+    "z": 36
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 47.3,
+    "z": 26.6
+   },
+   {
+    "tipo": "erva",
+    "x": 57.1,
+    "z": 68.5
+   },
+   {
+    "tipo": "erva",
+    "x": 73.6,
+    "z": -13.3
+   },
+   {
+    "tipo": "erva",
+    "x": 42.7,
+    "z": -5.6
+   },
+   {
+    "tipo": "erva",
+    "x": 59.7,
+    "z": 12.5
+   },
+   {
+    "tipo": "erva",
+    "x": -38.6,
+    "z": 3
+   },
+   {
+    "tipo": "erva",
+    "x": 51.2,
+    "z": 30.7
+   },
+   {
+    "tipo": "erva",
+    "x": 12.3,
+    "z": 33.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -78.9,
+    "z": -29.9
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -70.2,
+    "z": 2.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -36.5,
+    "z": 14.5
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -38.2,
+    "z": 34.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -31.8,
+    "z": 75.8
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -33.4,
+    "z": 61.6
+   },
+   {
+    "tipo": "cogumelo",
+    "x": 2.5,
+    "z": 66.2
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -81.2,
+    "z": -11
+   },
+   {
+    "tipo": "cogumelo",
+    "x": -52.3,
+    "z": 24.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 5.1,
+    "z": 76.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -53.6,
+    "z": 53.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 2.1,
+    "z": 75.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -63.5,
+    "z": 38.1
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 75.6,
+    "z": 43.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 82.8,
+    "z": -6.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -66.4,
+    "z": -63.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -81.1,
+    "z": 10
+   },
+   {
+    "tipo": "madeira",
+    "x": 50.7,
+    "z": 3.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -80.5,
+    "z": -39.6
+   },
+   {
+    "tipo": "madeira",
+    "x": 66.9,
+    "z": -0.5
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 1.3,
+    "z": 6.3
+   },
+   {
+    "acao": "ler",
+    "alvo": "regua",
+    "texto": "Olhar a régua da água",
+    "x": -13.4,
+    "z": 5
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "muzzga1",
+    "texto": "À venda: Oca do Seco",
+    "x": 42.2,
+    "z": 32.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "palafita",
+    "texto": "Entrar: A Palafita",
+    "x": -6,
+    "z": -9.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -25.8,
+    "z": -21
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 13.9,
+    "z": -23
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -9.7,
+    "z": -36.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": 29.8,
+    "z": -39.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -43.6,
+    "z": -37.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 9.1,
+    "z": -52.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 47,
+    "z": -24.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -30.2,
+    "z": 20.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": 20.2,
+    "z": 22.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 9,
+    "texto": "Bater na porta",
+    "x": -12.6,
+    "z": 29.9
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "uniao",
+    "x": -54,
+    "z": -95
+   },
+   {
+    "para": "savana",
+    "x": 100,
+    "z": 20
+   },
+   {
+    "para": "tizzal",
+    "x": 10,
+    "z": 95
+   }
+  ],
+  "pontos": {
+   "casa_muzzga1": [
+    42.2,
+    32.3
+   ],
+   "regua": [
+    -13.4,
+    5
+   ],
+   "inicio": [
+    -80,
+    44
+   ],
+   "renasce": [
+    -6,
+    10
+   ],
+   "carroca": [
+    -58,
+    38
+   ],
+   "casa": [
+    42.2,
+    32.3
+   ]
+  }
+ },
+ "izzara": {
+  "tam": [
+   220,
+   210
+  ],
+  "mapa": [
+   1100,
+   1050
+  ],
+  "casas": [
+   {
+    "id": "izzara1",
+    "x": 29.2,
+    "z": -17.3
+   }
+  ],
+  "portas": [
+   {
+    "id": "salina",
+    "x": -22.4,
+    "z": -5.5
+   }
+  ],
+  "gente": [
+   {
+    "id": "atlan",
+    "x": -22,
+    "z": 27
+   },
+   {
+    "id": "primo20",
+    "x": -28.6,
+    "z": -57
+   },
+   {
+    "id": "guardal7",
+    "x": -16,
+    "z": -82
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 47.6,
+    "z": -78.3
+   },
+   {
+    "tipo": "erva",
+    "x": -41.9,
+    "z": 16.5
+   },
+   {
+    "tipo": "erva",
+    "x": 43.2,
+    "z": -1.9
+   },
+   {
+    "tipo": "erva",
+    "x": 48,
+    "z": 20.4
+   },
+   {
+    "tipo": "erva",
+    "x": 30.9,
+    "z": -47.4
+   },
+   {
+    "tipo": "cobre",
+    "x": -57.3,
+    "z": -19.5
+   },
+   {
+    "tipo": "cobre",
+    "x": 67.6,
+    "z": -35.6
+   },
+   {
+    "tipo": "cobre",
+    "x": -76.7,
+    "z": -49.2
+   },
+   {
+    "tipo": "cobre",
+    "x": -44.4,
+    "z": 42.5
+   },
+   {
+    "tipo": "cobre",
+    "x": 67.3,
+    "z": 3.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 77.7,
+    "z": -19.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 52,
+    "z": -61.2
+   },
+   {
+    "tipo": "madeira",
+    "x": 48.3,
+    "z": -11.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -25.7,
+    "z": -62.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -24.1,
+    "z": -52.6
+   },
+   {
+    "tipo": "gema",
+    "x": -85.3,
+    "z": 17.1
+   },
+   {
+    "tipo": "gema",
+    "x": -89.1,
+    "z": 29
+   },
+   {
+    "tipo": "gema",
+    "x": 22.9,
+    "z": -77.7
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "farol",
+    "texto": "Ler a porta do farol",
+    "x": 61,
+    "z": 18
+   },
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": -1.4,
+    "z": -3.6
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "izzara1",
+    "texto": "À venda: Casa de Pedra Negra",
+    "x": 29.2,
+    "z": -17.3
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "salina",
+    "texto": "Entrar: A Salina",
+    "x": -22.4,
+    "z": -5.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": 9.3,
+    "z": -9.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": -6.8,
+    "z": -18.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": -43.9,
+    "z": -10.7
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -48.2,
+    "z": 17.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": 32.1,
+    "z": 12.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 56.4,
+    "z": -18.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": -70.4,
+    "z": 1.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "dunas",
+    "x": -24,
+    "z": -105
+   }
+  ],
+  "pontos": {
+   "casa_izzara1": [
+    29.2,
+    -17.3
+   ],
+   "farol": [
+    61,
+    18
+   ],
+   "inicio": [
+    -20,
+    -88
+   ],
+   "renasce": [
+    -8,
+    0
+   ],
+   "carroca": [
+    -26,
+    -60
+   ],
+   "casa": [
+    29.2,
+    -17.3
+   ],
+   "cais": [
+    -8,
+    48.5
+   ]
+  }
+ },
+ "savana": {
+  "tam": [
+   250,
+   200
+  ],
+  "mapa": [
+   1250,
+   1000
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": 11.9,
+    "z": -69.7
+   },
+   {
+    "tipo": "erva",
+    "x": -48.3,
+    "z": 4.1
+   },
+   {
+    "tipo": "erva",
+    "x": -45.9,
+    "z": 37.9
+   },
+   {
+    "tipo": "erva",
+    "x": -69.6,
+    "z": 10.6
+   },
+   {
+    "tipo": "erva",
+    "x": 68.2,
+    "z": 48
+   },
+   {
+    "tipo": "erva",
+    "x": -33.9,
+    "z": 74.7
+   },
+   {
+    "tipo": "erva",
+    "x": 14.3,
+    "z": -53.5
+   },
+   {
+    "tipo": "erva",
+    "x": 85.5,
+    "z": -12.6
+   },
+   {
+    "tipo": "erva",
+    "x": 23.1,
+    "z": 72.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 108.4,
+    "z": 40.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 40.3,
+    "z": -24.6
+   },
+   {
+    "tipo": "madeira",
+    "x": -42.7,
+    "z": 25.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 37.6,
+    "z": 51.2
+   },
+   {
+    "tipo": "madeira",
+    "x": -13.6,
+    "z": -79.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 39,
+    "z": 85
+   },
+   {
+    "tipo": "madeira",
+    "x": -61.4,
+    "z": 25.9
+   },
+   {
+    "tipo": "madeira",
+    "x": 27.9,
+    "z": 16.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 108.5,
+    "z": 18.5
+   },
+   {
+    "tipo": "ferro",
+    "x": 23.2,
+    "z": -51.7
+   },
+   {
+    "tipo": "ferro",
+    "x": -12.8,
+    "z": -57.8
+   },
+   {
+    "tipo": "ferro",
+    "x": -29.8,
+    "z": 47.7
+   },
+   {
+    "tipo": "ferro",
+    "x": -32.4,
+    "z": 58.2
+   },
+   {
+    "tipo": "ferro",
+    "x": -66,
+    "z": -22.4
+   },
+   {
+    "tipo": "ferro",
+    "x": -10.6,
+    "z": -68.1
+   },
+   {
+    "tipo": "cobre",
+    "x": -88.3,
+    "z": -66
+   },
+   {
+    "tipo": "cobre",
+    "x": -42.9,
+    "z": -70.6
+   },
+   {
+    "tipo": "cobre",
+    "x": -10.7,
+    "z": 61.8
+   },
+   {
+    "tipo": "cobre",
+    "x": 50.2,
+    "z": -45
+   },
+   {
+    "tipo": "cobre",
+    "x": -26.6,
+    "z": 66.1
+   },
+   {
+    "tipo": "cobre",
+    "x": -8.7,
+    "z": 76.6
+   },
+   {
+    "tipo": "ninho",
+    "x": -54.3,
+    "z": 87.7
+   },
+   {
+    "tipo": "ninho",
+    "x": -82.1,
+    "z": 18.5
+   },
+   {
+    "tipo": "ninho",
+    "x": -11,
+    "z": -37.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 69,
+    "z": -28.6
+   },
+   {
+    "tipo": "ninho",
+    "x": -101.5,
+    "z": -77
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "javali",
+     "javali"
+    ],
+    "x": -18.5,
+    "z": -77.7
+   },
+   {
+    "tipos": [
+     "lobo",
+     "lobo",
+     "lobo"
+    ],
+    "x": 83.2,
+    "z": 9.9
+   },
+   {
+    "tipos": [
+     "chacal",
+     "chacal"
+    ],
+    "x": 23.9,
+    "z": 25.9
+   },
+   {
+    "tipos": [
+     "chacal",
+     "chacal",
+     "chacal"
+    ],
+    "x": 26.5,
+    "z": -31.2
+   },
+   {
+    "tipos": [
+     "ladrao",
+     "ladrao"
+    ],
+    "x": -16.7,
+    "z": 68.5
+   },
+   {
+    "tipos": [
+     "chacal",
+     "chacal",
+     "chacal"
+    ],
+    "noite": true,
+    "x": -34.1,
+    "z": 7.7
+   }
+  ],
+  "inter": [
+   {
+    "acao": "expedicao",
+    "alvo": "nascente",
+    "texto": "Descer à Nascente Seca",
+    "x": -77,
+    "z": -83.6
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "muzzga",
+    "x": -125,
+    "z": -25
+   },
+   {
+    "para": "zharuma",
+    "x": 125,
+    "z": 35
+   },
+   {
+    "para": "ssathra",
+    "x": -5,
+    "z": 100
+   }
+  ],
+  "pontos": {
+   "inicio": [
+    -6,
+    -8
+   ],
+   "renasce": [
+    -6,
+    -8
+   ]
+  }
+ },
+ "dunas": {
+  "tam": [
+   230,
+   210
+  ],
+  "mapa": [
+   1150,
+   1050
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "gema",
+    "x": -88,
+    "z": -40.2
+   },
+   {
+    "tipo": "gema",
+    "x": -18.9,
+    "z": -57.4
+   },
+   {
+    "tipo": "gema",
+    "x": 26.6,
+    "z": -38.3
+   },
+   {
+    "tipo": "gema",
+    "x": -46.3,
+    "z": 67.4
+   },
+   {
+    "tipo": "gema",
+    "x": 94.4,
+    "z": -88.5
+   },
+   {
+    "tipo": "gema",
+    "x": 24.5,
+    "z": 1.7
+   },
+   {
+    "tipo": "cobre",
+    "x": 39,
+    "z": 62.6
+   },
+   {
+    "tipo": "cobre",
+    "x": 77.9,
+    "z": 17.9
+   },
+   {
+    "tipo": "cobre",
+    "x": 74.6,
+    "z": -37.7
+   },
+   {
+    "tipo": "cobre",
+    "x": 66.8,
+    "z": -61.8
+   },
+   {
+    "tipo": "cobre",
+    "x": 33.5,
+    "z": -19.2
+   },
+   {
+    "tipo": "cobre",
+    "x": -65.7,
+    "z": -71.1
+   },
+   {
+    "tipo": "cobre",
+    "x": 58.2,
+    "z": 16.7
+   },
+   {
+    "tipo": "ferro",
+    "x": 19.6,
+    "z": 87.9
+   },
+   {
+    "tipo": "ferro",
+    "x": -66.6,
+    "z": -43
+   },
+   {
+    "tipo": "ferro",
+    "x": -49.7,
+    "z": -16.9
+   },
+   {
+    "tipo": "ferro",
+    "x": 52.4,
+    "z": -7.3
+   },
+   {
+    "tipo": "ferro",
+    "x": -71.1,
+    "z": 77.6
+   },
+   {
+    "tipo": "ferro",
+    "x": -56.3,
+    "z": 59.1
+   },
+   {
+    "tipo": "erva",
+    "x": -17.2,
+    "z": -27.8
+   },
+   {
+    "tipo": "erva",
+    "x": 22.4,
+    "z": 56.8
+   },
+   {
+    "tipo": "erva",
+    "x": 69.1,
+    "z": 27.1
+   },
+   {
+    "tipo": "erva",
+    "x": -3,
+    "z": 72.9
+   },
+   {
+    "tipo": "erva",
+    "x": 27.3,
+    "z": 71.6
+   },
+   {
+    "tipo": "ninho",
+    "x": -6.3,
+    "z": 43.3
+   },
+   {
+    "tipo": "ninho",
+    "x": 45.4,
+    "z": -4.5
+   },
+   {
+    "tipo": "ninho",
+    "x": 66.7,
+    "z": -73.9
+   },
+   {
+    "tipo": "ninho",
+    "x": 21.7,
+    "z": -75.1
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "escorpiao",
+     "escorpiao"
+    ],
+    "x": -51.7,
+    "z": -41.5
+   },
+   {
+    "tipos": [
+     "escorpiao",
+     "escorpiao",
+     "escorpiao"
+    ],
+    "x": -44.1,
+    "z": -82.9
+   },
+   {
+    "tipos": [
+     "chacal",
+     "chacal",
+     "chacal"
+    ],
+    "x": -91.5,
+    "z": 35.5
+   },
+   {
+    "tipos": [
+     "golem"
+    ],
+    "x": -22.2,
+    "z": 78.8
+   },
+   {
+    "tipos": [
+     "ladrao",
+     "bandido_besta"
+    ],
+    "x": 78.1,
+    "z": 16.2
+   },
+   {
+    "tipos": [
+     "escorpiao",
+     "escorpiao"
+    ],
+    "noite": true,
+    "x": -43.2,
+    "z": 47
+   }
+  ],
+  "inter": [
+   {
+    "acao": "ler",
+    "alvo": "portabaixo",
+    "texto": "Ler os azulejos da porta",
+    "x": 50.4,
+    "z": -383.6
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "trono",
+    "texto": "Entrar no Trono de Magma",
+    "x": 47,
+    "z": -66.8
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "tumba",
+    "texto": "Entrar na Tumba do Relógio",
+    "x": -79,
+    "z": 63.4
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "ssathra",
+    "x": -115,
+    "z": -15
+   },
+   {
+    "para": "zharuma",
+    "x": -15,
+    "z": -105
+   },
+   {
+    "para": "izzara",
+    "x": 21,
+    "z": 105
+   },
+   {
+    "para": "nasskara",
+    "x": 45,
+    "z": -1
+   }
+  ],
+  "pontos": {
+   "portabaixo": [
+    50.4,
+    -383.6
+   ],
+   "inicio": [
+    -14,
+    22
+   ],
+   "renasce": [
+    -14,
+    22
+   ]
+  }
+ },
+ "uniao": {
+  "tam": [
+   420,
+   400
+  ],
+  "mapa": [
+   1400,
+   1333
+  ],
+  "casas": [
+   {
+    "id": "uniao1",
+    "x": 80,
+    "z": -48.4
+   },
+   {
+    "id": "uniao2",
+    "x": -80,
+    "z": -49.8
+   },
+   {
+    "id": "uniao3",
+    "x": 58.9,
+    "z": -96.7
+   },
+   {
+    "id": "uniao4",
+    "x": -60,
+    "z": -95.9
+   }
+  ],
+  "portas": [
+   {
+    "id": "armas_uniao",
+    "x": -44,
+    "z": 48
+   },
+   {
+    "id": "forja_uniao",
+    "x": 45,
+    "z": 48.5
+   },
+   {
+    "id": "bazar_uniao",
+    "x": 47.2,
+    "z": 64.4
+   },
+   {
+    "id": "ervas_uniao",
+    "x": -45,
+    "z": 65.6
+   },
+   {
+    "id": "taverna_uniao",
+    "x": -78,
+    "z": 48
+   },
+   {
+    "id": "guilda_uniao",
+    "x": 79,
+    "z": 48
+   },
+   {
+    "id": "joias_uniao",
+    "x": -22,
+    "z": -47.9
+   },
+   {
+    "id": "mapas_uniao",
+    "x": 24,
+    "z": -48.4
+   },
+   {
+    "id": "palacio_uniao",
+    "x": 0,
+    "z": -117.4
+   }
+  ],
+  "gente": [
+   {
+    "id": "dorrin",
+    "x": -72.4,
+    "z": 48.8
+   },
+   {
+    "id": "halla",
+    "x": -13,
+    "z": 36
+   },
+   {
+    "id": "liora",
+    "x": 9,
+    "z": 68
+   },
+   {
+    "id": "zahir",
+    "x": 13,
+    "z": 101
+   },
+   {
+    "id": "nima",
+    "x": 6,
+    "z": 80
+   },
+   {
+    "id": "wendell",
+    "x": -11,
+    "z": 64
+   },
+   {
+    "id": "eluned",
+    "x": -8.6,
+    "z": 66.6
+   },
+   {
+    "id": "primo26",
+    "x": -144.4,
+    "z": 63.6
+   },
+   {
+    "id": "guardau1",
+    "x": -145,
+    "z": 51
+   },
+   {
+    "id": "guardau2",
+    "x": 145,
+    "z": 61
+   },
+   {
+    "id": "guardau3",
+    "x": -7,
+    "z": -113.4
+   },
+   {
+    "id": "guardau4",
+    "x": 7,
+    "z": -113.4
+   }
+  ],
+  "nos": [
+   {
+    "tipo": "erva",
+    "x": -191.2,
+    "z": -60.7
+   },
+   {
+    "tipo": "erva",
+    "x": -146.2,
+    "z": -67
+   },
+   {
+    "tipo": "erva",
+    "x": 188.4,
+    "z": 109.7
+   },
+   {
+    "tipo": "erva",
+    "x": 169.4,
+    "z": 129
+   },
+   {
+    "tipo": "erva",
+    "x": 84.9,
+    "z": 181.8
+   },
+   {
+    "tipo": "erva",
+    "x": -90.3,
+    "z": -179.8
+   },
+   {
+    "tipo": "erva",
+    "x": 120.2,
+    "z": -147.8
+   },
+   {
+    "tipo": "erva",
+    "x": -62.3,
+    "z": -175.1
+   },
+   {
+    "tipo": "madeira",
+    "x": -111.7,
+    "z": -138.2
+   },
+   {
+    "tipo": "madeira",
+    "x": 139.2,
+    "z": -166.9
+   },
+   {
+    "tipo": "madeira",
+    "x": -178.2,
+    "z": 51.8
+   },
+   {
+    "tipo": "madeira",
+    "x": 101.4,
+    "z": -162.4
+   },
+   {
+    "tipo": "madeira",
+    "x": 171.4,
+    "z": 66.5
+   },
+   {
+    "tipo": "madeira",
+    "x": 174.9,
+    "z": 36.4
+   },
+   {
+    "tipo": "madeira",
+    "x": -166.7,
+    "z": 140.1
+   },
+   {
+    "tipo": "madeira",
+    "x": 158.1,
+    "z": -63.3
+   },
+   {
+    "tipo": "ferro",
+    "x": 192.6,
+    "z": 127.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 155,
+    "z": 66.7
+   },
+   {
+    "tipo": "ferro",
+    "x": -101.7,
+    "z": -131.8
+   },
+   {
+    "tipo": "ferro",
+    "x": 157.3,
+    "z": -162
+   },
+   {
+    "tipo": "ferro",
+    "x": 67.7,
+    "z": -160.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 164.7,
+    "z": 83.7
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 164.9,
+    "z": 94.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 127.8,
+    "z": 156.2
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -123.9,
+    "z": -166.7
+   }
+  ],
+  "grupos": [],
+  "inter": [
+   {
+    "acao": "quadro",
+    "texto": "Ver contratos",
+    "x": 63,
+    "z": 50.5
+   },
+   {
+    "acao": "mural",
+    "texto": "Mural da Cúpula",
+    "x": 58.6,
+    "z": 49.6
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "uniao1",
+    "texto": "À venda: Sobrado da Escadaria",
+    "x": 80,
+    "z": -48.4
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "uniao2",
+    "texto": "À venda: Casa da Copa Pequena",
+    "x": -80,
+    "z": -49.8
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "uniao3",
+    "texto": "À venda: Casa de Barro do Alto",
+    "x": 58.9,
+    "z": -96.7
+   },
+   {
+    "acao": "comprarCasa",
+    "alvo": "uniao4",
+    "texto": "À venda: Casa de Pedra do Alto",
+    "x": -60,
+    "z": -95.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "armas_uniao",
+    "texto": "Entrar: Os Quatro Brasões",
+    "x": -44,
+    "z": 48
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "forja_uniao",
+    "texto": "Entrar: Forja da União",
+    "x": 45,
+    "z": 48.5
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "bazar_uniao",
+    "texto": "Entrar: Bazar das Quatro Moedas",
+    "x": 47.2,
+    "z": 64.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "ervas_uniao",
+    "texto": "Entrar: Folha e Frasco",
+    "x": -45,
+    "z": 65.6
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "taverna_uniao",
+    "texto": "Entrar: A Mesa Redonda",
+    "x": -78,
+    "z": 48
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "guilda_uniao",
+    "texto": "Entrar: Guilda da União",
+    "x": 79,
+    "z": 48
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "joias_uniao",
+    "texto": "Entrar: Joias do Meio",
+    "x": -22,
+    "z": -47.9
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "mapas_uniao",
+    "texto": "Entrar: Mapas das Quatro Nações",
+    "x": 24,
+    "z": -48.4
+   },
+   {
+    "acao": "entrarLoja",
+    "alvo": "palacio_uniao",
+    "texto": "Entrar: Palácio da União",
+    "x": 0,
+    "z": -117.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 0,
+    "texto": "Bater na porta",
+    "x": -75.4,
+    "z": 1
+   },
+   {
+    "acao": "bater",
+    "alvo": 1,
+    "texto": "Bater na porta",
+    "x": 40.4,
+    "z": 1.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 2,
+    "texto": "Bater na porta",
+    "x": 115.7,
+    "z": 1.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 3,
+    "texto": "Bater na porta",
+    "x": -110.5,
+    "z": 14.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 4,
+    "texto": "Bater na porta",
+    "x": -37.2,
+    "z": 11.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 5,
+    "texto": "Bater na porta",
+    "x": 37.8,
+    "z": 14.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 6,
+    "texto": "Bater na porta",
+    "x": 112,
+    "z": 13.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 7,
+    "texto": "Bater na porta",
+    "x": -109.5,
+    "z": 34.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 8,
+    "texto": "Bater na porta",
+    "x": -38.4,
+    "z": 30.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 9,
+    "texto": "Bater na porta",
+    "x": 52.2,
+    "z": 32.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 10,
+    "texto": "Bater na porta",
+    "x": 104.2,
+    "z": 48.3
+   },
+   {
+    "acao": "bater",
+    "alvo": 11,
+    "texto": "Bater na porta",
+    "x": -86.2,
+    "z": 64.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 12,
+    "texto": "Bater na porta",
+    "x": 34.1,
+    "z": 83.9
+   },
+   {
+    "acao": "bater",
+    "alvo": 13,
+    "texto": "Bater na porta",
+    "x": -98.4,
+    "z": -48
+   },
+   {
+    "acao": "bater",
+    "alvo": 14,
+    "texto": "Bater na porta",
+    "x": 109.5,
+    "z": -48.4
+   },
+   {
+    "acao": "bater",
+    "alvo": 15,
+    "texto": "Bater na porta",
+    "x": -76.1,
+    "z": -36.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 16,
+    "texto": "Bater na porta",
+    "x": 23.7,
+    "z": -36.5
+   },
+   {
+    "acao": "bater",
+    "alvo": 17,
+    "texto": "Bater na porta",
+    "x": -76.9,
+    "z": -18.1
+   },
+   {
+    "acao": "bater",
+    "alvo": 18,
+    "texto": "Bater na porta",
+    "x": 13.6,
+    "z": -18
+   },
+   {
+    "acao": "bater",
+    "alvo": 19,
+    "texto": "Bater na porta",
+    "x": -41.2,
+    "z": -96
+   },
+   {
+    "acao": "bater",
+    "alvo": 20,
+    "texto": "Bater na porta",
+    "x": -59.8,
+    "z": -84.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 21,
+    "texto": "Bater na porta",
+    "x": 55.4,
+    "z": -84.8
+   },
+   {
+    "acao": "bater",
+    "alvo": 22,
+    "texto": "Bater na porta",
+    "x": -61.7,
+    "z": -66
+   },
+   {
+    "acao": "bater",
+    "alvo": 23,
+    "texto": "Bater na porta",
+    "x": 55.4,
+    "z": -66.2
+   },
+   {
+    "acao": "bater",
+    "alvo": 24,
+    "texto": "Bater na porta",
+    "x": -47.3,
+    "z": 160
+   },
+   {
+    "acao": "bater",
+    "alvo": 25,
+    "texto": "Bater na porta",
+    "x": 29,
+    "z": 159.8
+   }
+  ],
+  "itens": [],
+  "saidas": [
+   {
+    "para": "lethien",
+    "x": -210,
+    "z": -55
+   },
+   {
+    "para": "ermo",
+    "x": -164,
+    "z": -200
+   },
+   {
+    "para": "muzzga",
+    "x": -164,
+    "z": 200
+   },
+   {
+    "para": "ishkar",
+    "x": 140,
+    "z": -200
+   }
+  ],
+  "pontos": {
+   "casa_uniao1": [
+    80,
+    -48.4
+   ],
+   "casa_uniao2": [
+    -80,
+    -49.8
+   ],
+   "casa_uniao3": [
+    58.9,
+    -96.7
+   ],
+   "casa_uniao4": [
+    -60,
+    -95.9
+   ],
+   "inicio": [
+    0,
+    84
+   ],
+   "renasce": [
+    0,
+    84
+   ],
+   "carroca": [
+    -148,
+    62
+   ],
+   "casa": [
+    80,
+    -48.4
+   ]
+  }
+ },
+ "ilha": {
+  "tam": [
+   260,
+   240
+  ],
+  "mapa": [
+   1300,
+   1200
+  ],
+  "casas": [],
+  "portas": [],
+  "gente": [],
+  "nos": [
+   {
+    "tipo": "gema",
+    "x": 86,
+    "z": 8.7
+   },
+   {
+    "tipo": "gema",
+    "x": -8.4,
+    "z": -57.2
+   },
+   {
+    "tipo": "gema",
+    "x": 12.3,
+    "z": 9.7
+   },
+   {
+    "tipo": "prata",
+    "x": -27.2,
+    "z": -29.6
+   },
+   {
+    "tipo": "prata",
+    "x": 11,
+    "z": -8
+   },
+   {
+    "tipo": "prata",
+    "x": -42.6,
+    "z": -0.6
+   },
+   {
+    "tipo": "prata",
+    "x": -19.9,
+    "z": -28.5
+   },
+   {
+    "tipo": "prata",
+    "x": 102.4,
+    "z": 14.6
+   },
+   {
+    "tipo": "erva",
+    "x": -23.4,
+    "z": 63.5
+   },
+   {
+    "tipo": "erva",
+    "x": -15,
+    "z": -40.3
+   },
+   {
+    "tipo": "erva",
+    "x": 90.8,
+    "z": -8.3
+   },
+   {
+    "tipo": "flor_lua",
+    "x": 8.6,
+    "z": 31.8
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -79.2,
+    "z": -13.4
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -22.4,
+    "z": 54.1
+   }
+  ],
+  "grupos": [
+   {
+    "tipos": [
+     "golem_mitral",
+     "lince_mitral"
+    ],
+    "x": -25.4,
+    "z": -67.3
+   },
+   {
+    "tipos": [
+     "lince_mitral",
+     "lince_mitral"
+    ],
+    "x": 74.7,
+    "z": 4.3
+   },
+   {
+    "tipos": [
+     "lince_mitral",
+     "lince_mitral",
+     "golem_mitral"
+    ],
+    "noite": true,
+    "x": 16.6,
+    "z": -18
+   }
+  ],
+  "inter": [
+   {
+    "acao": "barco",
+    "texto": "Subir no barco",
+    "x": 129.1,
+    "z": 22
+   },
+   {
+    "acao": "ler",
+    "alvo": "il_diario",
+    "texto": "Ler o diário molhado",
+    "x": 11,
+    "z": 13.6
+   },
+   {
+    "acao": "ler",
+    "alvo": "il_marco",
+    "texto": "Ler",
+    "x": -25.5,
+    "z": -26.1
+   },
+   {
+    "acao": "ler",
+    "alvo": "il_casco",
+    "texto": "Ler",
+    "x": 56.6,
+    "z": 52.8
+   },
+   {
+    "acao": "ler",
+    "alvo": "il_bigorna",
+    "texto": "Olhar a bigorna",
+    "x": 34,
+    "z": -18.4
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "jazida",
+    "texto": "Entrar na Jazida do Primeiro Metal",
+    "x": -34,
+    "z": -32.6
+   }
+  ],
+  "itens": [],
+  "saidas": [],
+  "pontos": {
+   "barco": [
+    129.1,
+    22
+   ],
+   "inicio": [
+    108.5,
+    22
+   ],
+   "renasce": [
+    108.5,
+    22
+   ]
+  }
+ },
+ "expedicoes": {
+  "labirinto": {
+   "bichos": [
+    "raiz",
+    "lobo",
+    "javali"
+   ],
+   "nos": [
+    "flor_lua",
+    "erva",
+    "erva",
+    "flor_lua",
+    "erva",
+    "erva",
+    "flor_lua",
+    "erva",
+    "erva",
+    "erva",
+    "erva",
+    "erva",
+    "flor_lua",
+    "erva",
+    "erva",
+    "flor_lua",
+    "erva",
+    "erva",
+    "flor_lua",
+    "erva",
+    "erva",
+    "erva",
+    "erva",
+    "erva"
+   ]
+  },
+  "ninho": {
+   "bichos": [
+    "aranha",
+    "ovo_aranha"
+   ],
+   "nos": [
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "ferro",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "gema",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "ferro",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "gema",
+    "cogumelo",
+    "gema",
+    "cogumelo"
+   ]
+  },
+  "cripta": {
+   "bichos": [
+    "esqueleto",
+    "osso_mago",
+    "candeia"
+   ],
+   "nos": [
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "gema",
+    "gema",
+    "prata",
+    "ferro",
+    "prata",
+    "prata",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "gema",
+    "gema",
+    "prata",
+    "ferro",
+    "prata",
+    "prata"
+   ]
+  },
+  "forte": {
+   "bichos": [
+    "bandido",
+    "bandido_besta"
+   ],
+   "nos": [
+    "carvao",
+    "carvao",
+    "carvao",
+    "madeira",
+    "carvao",
+    "carvao",
+    "carvao",
+    "carvao",
+    "madeira",
+    "carvao"
+   ]
+  },
+  "templo": {
+   "bichos": [
+    "afogado",
+    "afogado_xama"
+   ],
+   "nos": [
+    "gema",
+    "cogumelo",
+    "gema",
+    "flor_lua",
+    "flor_lua",
+    "cogumelo",
+    "prata",
+    "gema",
+    "gema",
+    "gema",
+    "cogumelo",
+    "gema",
+    "flor_lua",
+    "flor_lua",
+    "cogumelo",
+    "prata",
+    "gema",
+    "gema"
+   ]
+  },
+  "cristal": {
+   "bichos": [
+    "golem_cristal",
+    "morcego",
+    "cristal_bomba",
+    "aranha"
+   ],
+   "nos": [
+    "gema",
+    "ferro",
+    "gema",
+    "gema",
+    "gema",
+    "ferro",
+    "prata",
+    "prata",
+    "gema",
+    "gema",
+    "prata",
+    "ferro",
+    "prata",
+    "gema",
+    "prata",
+    "gema",
+    "prata",
+    "prata",
+    "prata",
+    "prata",
+    "gema",
+    "gema",
+    "prata",
+    "prata",
+    "gema",
+    "ferro",
+    "gema",
+    "gema",
+    "gema",
+    "ferro",
+    "prata",
+    "prata",
+    "gema",
+    "gema",
+    "prata",
+    "ferro",
+    "prata",
+    "gema",
+    "prata",
+    "gema",
+    "prata",
+    "prata",
+    "prata",
+    "prata",
+    "gema",
+    "gema",
+    "prata",
+    "prata"
+   ]
+  },
+  "raizes": {
+   "bichos": [
+    "espinheiro",
+    "vagalume",
+    "no_raiz",
+    "raiz"
+   ],
+   "nos": [
+    "erva",
+    "gema",
+    "madeira",
+    "gema",
+    "gema",
+    "gema",
+    "cogumelo",
+    "flor_lua",
+    "madeira",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "gema",
+    "erva",
+    "madeira",
+    "madeira",
+    "gema",
+    "erva",
+    "gema",
+    "madeira",
+    "gema",
+    "gema",
+    "gema",
+    "cogumelo",
+    "flor_lua",
+    "madeira",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "gema",
+    "erva",
+    "madeira",
+    "madeira",
+    "gema"
+   ]
+  },
+  "luar": {
+   "bichos": [
+    "sombra",
+    "sombra_arco"
+   ],
+   "nos": [
+    "flor_lua",
+    "prata",
+    "prata",
+    "prata",
+    "prata",
+    "flor_lua",
+    "flor_lua",
+    "prata",
+    "gema",
+    "flor_lua",
+    "gema",
+    "flor_lua",
+    "prata",
+    "flor_lua",
+    "prata",
+    "prata",
+    "prata",
+    "prata",
+    "flor_lua",
+    "flor_lua",
+    "prata",
+    "gema",
+    "flor_lua",
+    "gema",
+    "flor_lua",
+    "prata"
+   ]
+  },
+  "forja": {
+   "bichos": [
+    "cinzento",
+    "cinzento_mago",
+    "morcego_brasa",
+    "forjado"
+   ],
+   "nos": [
+    "ferro",
+    "prata",
+    "carvao",
+    "ferro",
+    "carvao",
+    "prata",
+    "prata",
+    "ferro",
+    "prata",
+    "carvao",
+    "ferro",
+    "carvao",
+    "prata",
+    "prata"
+   ]
+  },
+  "poco": {
+   "bichos": [
+    "casca_fria",
+    "aranha_funda",
+    "traga_brasa"
+   ],
+   "nos": [
+    "cogumelo",
+    "gema",
+    "prata",
+    "gema",
+    "prata",
+    "gema",
+    "gema",
+    "cogumelo",
+    "gema",
+    "gema",
+    "cogumelo",
+    "ferro",
+    "cogumelo",
+    "gema",
+    "prata",
+    "gema",
+    "prata",
+    "gema",
+    "gema",
+    "cogumelo",
+    "gema",
+    "gema",
+    "cogumelo",
+    "ferro"
+   ]
+  },
+  "nascente": {
+   "bichos": [
+    "lodo",
+    "girino_cego",
+    "morcego_palido",
+    "aranha_funda"
+   ],
+   "nos": [
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "prata",
+    "cogumelo",
+    "cobre",
+    "cobre",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "flor_lua",
+    "cobre",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "prata",
+    "cogumelo",
+    "cobre",
+    "cobre",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "flor_lua",
+    "cobre",
+    "cogumelo"
+   ]
+  },
+  "tumba": {
+   "bichos": [
+    "osso_areia",
+    "guarda_barro",
+    "osso_areia_mago",
+    "escorpiao"
+   ],
+   "nos": [
+    "cobre",
+    "prata",
+    "prata",
+    "gema",
+    "prata",
+    "prata",
+    "prata",
+    "gema",
+    "prata",
+    "cobre",
+    "gema",
+    "gema",
+    "prata",
+    "ferro",
+    "cobre",
+    "prata",
+    "prata",
+    "gema",
+    "prata",
+    "prata",
+    "prata",
+    "gema",
+    "prata",
+    "cobre",
+    "gema",
+    "gema",
+    "prata",
+    "ferro"
+   ]
+  },
+  "geleira": {
+   "bichos": [
+    "golem_gelo",
+    "lobo_neve",
+    "gelado_mago"
+   ],
+   "nos": [
+    "flor_lua",
+    "prata",
+    "prata",
+    "flor_lua",
+    "gema",
+    "prata",
+    "gema",
+    "prata",
+    "flor_lua",
+    "prata",
+    "flor_lua",
+    "flor_lua",
+    "prata",
+    "prata",
+    "flor_lua",
+    "gema",
+    "prata",
+    "gema",
+    "prata",
+    "flor_lua",
+    "prata",
+    "flor_lua"
+   ]
+  },
+  "tempestade": {
+   "bichos": [
+    "corvo_raio",
+    "condutor",
+    "tempestario",
+    "lince_raio"
+   ],
+   "nos": [
+    "gema",
+    "cobre",
+    "cobre",
+    "cobre",
+    "gema",
+    "cobre",
+    "gema",
+    "gema",
+    "cobre",
+    "gema",
+    "cobre",
+    "gema",
+    "cobre",
+    "cobre",
+    "cobre",
+    "gema",
+    "cobre",
+    "gema",
+    "gema",
+    "cobre",
+    "gema",
+    "cobre"
+   ]
+  },
+  "relogio": {
+   "bichos": [
+    "aranha_corda",
+    "guarda_latao",
+    "relojoeiro",
+    "corda"
+   ],
+   "nos": [
+    "cobre",
+    "ferro",
+    "prata",
+    "ferro",
+    "ferro",
+    "cobre",
+    "prata",
+    "ferro",
+    "cobre",
+    "cobre",
+    "ferro",
+    "ferro",
+    "ferro",
+    "prata",
+    "prata",
+    "cobre",
+    "ferro",
+    "prata",
+    "ferro",
+    "ferro",
+    "cobre",
+    "prata",
+    "ferro",
+    "cobre",
+    "cobre",
+    "ferro",
+    "ferro",
+    "ferro",
+    "prata",
+    "prata"
+   ]
+  },
+  "breu": {
+   "bichos": [
+    "mariposa_breu",
+    "breu_rasteiro",
+    "vulto_mago",
+    "vulto"
+   ],
+   "nos": [
+    "cogumelo",
+    "cogumelo",
+    "cogumelo",
+    "prata",
+    "gema",
+    "gema",
+    "prata",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "cogumelo",
+    "cogumelo",
+    "prata",
+    "gema",
+    "gema",
+    "prata",
+    "cogumelo",
+    "gema",
+    "cogumelo"
+   ]
+  },
+  "trono": {
+   "bichos": [
+    "guarda_magma",
+    "wyvernete",
+    "acolito",
+    "cria_magma"
+   ],
+   "nos": [
+    "gema",
+    "gema",
+    "ferro",
+    "ferro",
+    "ferro",
+    "prata",
+    "gema",
+    "prata",
+    "ferro",
+    "ferro",
+    "gema",
+    "carvao",
+    "prata",
+    "gema",
+    "gema",
+    "gema",
+    "gema",
+    "ferro",
+    "ferro",
+    "ferro",
+    "prata",
+    "gema",
+    "prata",
+    "ferro",
+    "ferro",
+    "gema",
+    "carvao",
+    "prata",
+    "gema",
+    "gema"
+   ]
+  },
+  "jazida": {
+   "bichos": [
+    "golem_mitral",
+    "mineiro_mitral",
+    "cantor_mitral",
+    "lince_mitral"
+   ],
+   "nos": [
+    "gema",
+    "mithril",
+    "prata",
+    "ferro",
+    "mithril",
+    "mithril",
+    "gema",
+    "prata",
+    "mithril",
+    "mithril",
+    "mithril",
+    "gema",
+    "mithril",
+    "prata",
+    "ferro",
+    "mithril",
+    "mithril",
+    "gema",
+    "prata",
+    "mithril",
+    "mithril",
+    "mithril"
+   ]
+  }
+ }
+}

@@ -1,0 +1,23 @@
+// Sair da água com o pulo e o bicho em cima do píer. Uso: node testes/agua.cjs
+const { abre } = require('./apoio/abre.cjs'), fs = require('fs'), src = fs.readFileSync(__dirname + '/fisica.cjs', 'utf8'), arma = 'espada', so = 'agua', save = eval('(' + src.match(/const save = (\{.*?\});\n/)[1] + ')');
+(async () => {
+  const { p, erros, fim } = await abre({ w: 1000, h: 560, save }); await p.addScriptTag({ path: __dirname + '/apoio/bot.js' }); await p.waitForSelector('[data-v=continuar]'); await p.locator('[data-v=continuar]').click(); await p.waitForFunction(() => ADVAN.jogando && !ADVAN.trocando, null, { timeout: 90000 }); let ruim = 0;
+  const diz = (n, r) => { console.log(n + ':', r.length ? 'RUIM ' + r.slice(0, 8).join(' | ') : 'ok'); ruim += r.length; };
+  await p.evaluate(() => { ADVAN.laco = () => {}; BOT.semDesenho(true); });
+  // o píer do porto, a pé, com cada tamanho de bicho atrás
+  diz('píer', await p.evaluate(async () => {
+    const J = ADVAN, o = []; J.S.hora = 11; await J._regiao('porto', 'renasce'); const R = J.reg, j = J.jog;
+    for (const [tipo, nivel] of [['dragao', 30], ['terrestre', 30], ['cavalo', 10], ['gato', 3]]) {
+      let pt; try { pt = J.monta.adota(tipo, { nivel }); } catch (e) { o.push(tipo + ' ' + e.message); continue; } if (!pt) { o.push('sem ' + tipo); continue; }
+      j.por(-24, -34, -Math.PI / 2); J.monta._larga(-22, -35, -1.5); BOT.passo(20); let baixo = 0, longe = 0, far = 0, n = 0; const anda = (x, z) => { J.ent.anal = { id: -9 }; let t = 0; while (Math.hypot(x - j.x, z - j.z) > .6 && t++ < 400) { J.cam.yaw = Math.atan2(x - j.x, z - j.z); J.ent.mov.x = 0; J.ent.mov.y = -1; BOT.passo(1); n++; const m = J.monta; if (R.naPonte(m.x, m.z) && m.y < .2 || (R.funda(m.x, m.z) > .6 && !R.naPonte(m.x, m.z))) baixo++; if (Math.hypot(m.x - j.x, m.z - j.z) > 9) longe++; far = Math.max(far, Math.hypot(m.x - j.x, m.z - j.z)); } J.ent.mov.y = 0; if (t > 398) o.push('não chegou em ' + x + ',' + z); BOT.passo(20); };
+      anda(-31, -34); anda(-50, -34); anda(-40, -33); anda(-52, -34); anda(-24, -34); if (baixo > 0 || longe > 12) o.push(`${tipo} ${nivel}: ${baixo} de ${n} passos na água, ${longe} longe, até ${far.toFixed(1)} m`);
+    } return o;
+  }));
+  // cai na água em volta do cais e dos rios: até duas esquivas para fora
+  for (const [reg, l] of [['porto', [[-36, -30.6], [-45, -37.2], [-31, -20], [-31, 5], [-45.4, -12], [-45.4, 24], [-40, 22], [-31, 45], [-54, -5]]], ['ssathra', null], ['muzzga', null], ['ismirel', null]]) diz('sair da água em ' + reg, await p.evaluate(async ([reg, l]) => {
+    const J = ADVAN, o = []; if (J.reg.id !== reg) await J._regiao(reg, 'renasce'); const R = J.reg, j = J.jog; let n = 0; if (!l) { l = []; for (let t = 0; t < 90000 && l.length < 12; t++) { const x = (Math.random() - .5) * R.tam[0] * .9, z = (Math.random() - .5) * R.tam[1] * .9; if (R.funda(x, z) > 1.3 && !R.naPonte(x, z) && R.enterrado(x, z, .5, R.aguaY - 1.1) <= 0) { let perto = false; for (let i = 0; i < 12; i++) if (R.funda(x + Math.sin(i / 2) * 5, z + Math.cos(i / 2) * 5) < .3) perto = true; if (perto) l.push([x, z]); } } }
+    J.ent.mov.x = J.ent.mov.y = 0; for (const [x, z] of l) { j.por(x, z, 0); j.y = R.aguaY - 1.1; BOT.passo(20); if (!j.nada) { o.push('não nadou em ' + x.toFixed(0) + ',' + z.toFixed(0)); continue; } n++; j.cdE = 0; j.esquivar(); BOT.passo(40); if (j.nada) o.push('ficou na água em ' + x.toFixed(1) + ',' + z.toFixed(1)); else if (Math.abs(j.y - R.pisar(j.x, j.z, j.y)) > .2 || R.enterrado(j.x, j.z, .3, j.y) > .05) o.push('mal posto em ' + j.x.toFixed(1) + ',' + j.z.toFixed(1)); } if (!n) o.push('nenhum lugar'); return o;
+  }, [reg, l]));
+  if (process.env.FOTO) { await p.evaluate(async () => { const J = ADVAN; await J._regiao('porto', 'renasce'); BOT.semDesenho(false); J.monta.adota('dragao', { nivel: 30 }); J.jog.por(-24, -34, -1.57); J.monta._larga(-22, -35, -1.5); J.ent.anal = { id: -9 }; for (let i = 0; i < 90; i++) { J.cam.yaw = -Math.PI / 2; J.ent.mov.y = -1; BOT.passo(1); } J.ent.mov.y = 0; J.cam.yaw = -.3; BOT.passo(25); }); await p.screenshot({ path: process.env.FOTO + '/pier.png' }); await p.evaluate(() => { const J = ADVAN, j = J.jog; j.por(-36, -30.4, 0); j.y = J.reg.aguaY - 1.1; J.cam.yaw = Math.PI; BOT.passo(25); }); await p.screenshot({ path: process.env.FOTO + '/nada.png' }); await p.evaluate(() => { const J = ADVAN; J.jog.cdE = 0; J.jog.esquivar(); BOT.passo(9); }); await p.screenshot({ path: process.env.FOTO + '/pulo.png' }); }
+  if (erros.length) { console.log(erros.slice(0, 3)); ruim++; } console.log(ruim ? 'RUIM ' + ruim : 'tudo certo'); await fim(); process.exit(ruim ? 1 : 0);
+})().catch((e) => { console.log('FALHA', e.message.slice(0, 500)); process.exit(1); });

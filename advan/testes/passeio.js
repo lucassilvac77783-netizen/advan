@@ -1,0 +1,12 @@
+import * as T from 'three';
+import { CRIAR, expedicao, interior } from '../src/regioes.js';
+import { Ambiente } from '../src/ceu.js';
+import { malhasDe } from '../src/mata.js'; import { criarPessoa } from '../src/pessoa.js'; import { posar } from '../src/anim.js';
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; document.body.appendChild(r.domElement);
+const s = new T.Scene(), c = new T.PerspectiveCamera(50, innerWidth / innerHeight, .1, 600), A = new Ambiente(s); let reg = null;
+const pe = criarPessoa({}); s.add(pe.raiz); for (let i = 0; i < 60; i++) posar(pe, { nome: 'andar', t: 1 }, .05, 2);
+window.ver = (id, { cam, alvo, hora = 11, est = 0, chuva = 0, sem = 5, moveis = [], p, fov = 50 }) => { A.estacaoDe(est); const t0 = performance.now(); if (reg?._id !== id) { reg?.soltar(); reg = CRIAR[id] ? CRIAR[id]() : id.startsWith('casa:') ? interior(id.slice(5), moveis) : expedicao(id, sem, 2); reg._id = id; s.add(reg.grupo); reg.grupo.add(...malhasDe(reg)); } const t1 = performance.now(); A.regiao(reg); A.chuva = chuva; c.fov = fov; c.updateProjectionMatrix(); const f = p || reg.pontos.inicio || reg.pontos.renasce; pe.raiz.position.set(f.x, reg.alt(f.x, f.z), f.z); pe.raiz.rotation.y = f.ry ?? 0; const q = pe.raiz.position;
+ if (cam === 'atras') { const ry = f.ry ?? 0; c.position.set(q.x - Math.sin(ry) * 5, q.y + 2.7, q.z - Math.cos(ry) * 5); c.lookAt(q.x + Math.sin(ry) * 3, q.y + 1.2, q.z + Math.cos(ry) * 3); } else { c.position.set(...cam); c.lookAt(...alvo); }
+ for (let i = 0; i < 90; i++) A.atualizar(.05, hora, q, c.position); r.info.reset(); r.render(s, c); return { ms: Math.round(t1 - t0), calls: r.info.render.calls, tri: r.info.render.triangles, salas: reg.salas?.length }; };
+// quantos triângulos cada tipo de coisa pesa no mapa (contorno e sombra contados à parte)
+window.conta = () => { const m = {}; reg.grupo.traverse((o) => { if (!o.isMesh || !o.geometry) return; const g = o.geometry, t = (g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : 1), k = (o.userData.tipo || (o.isInstancedMesh ? 'capim' : 'peças')) + (o.userData.contorno ? ' contorno' : ''); m[k] = (m[k] || 0) + t; if (o.castShadow) m['sombra ' + k] = (m['sombra ' + k] || 0) + t; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 16).map(([k, v]) => k + ' ' + Math.round(v / 1000) + 'k').join(', '); };

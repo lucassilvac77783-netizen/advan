@@ -1,0 +1,9 @@
+// dois jogos de verdade, Ana (dona do mundo) e Beto, ligados por código num correio local
+const { abre } = require('./abre.cjs'); const fs = require('fs'), http = require('http'), path = require('path'); const tx = fs.readFileSync(path.join(__dirname, '../fisica.cjs'), 'utf8').match(/const save = (\{.*?\});\n/)[1]; const save = (nome, mais) => ({ ...new Function('arma', 'so', 'return (' + tx + ')')('espada', 'x'), nome, ...mais });
+exports.dupla = async (maisA = {}, maisB = {}) => {
+  const { atender, naMemoria } = await import('../../servidor/sala.mjs'), banco = naMemoria(); const srv = http.createServer(async (q, r) => { let t = ''; for await (const c of q) t += c; const x = await atender(JSON.parse(t || 'null'), banco); r.writeHead(x.status, { 'access-control-allow-origin': '*', 'content-type': 'application/json' }); r.end(JSON.stringify(x.corpo)); }).listen(0), api = `http://localhost:${srv.address().port}/`;
+  const jogo = async (nome, mais) => { const a = await abre({ save: save(nome, mais), w: 480, h: 280 }), { p } = a; await p.evaluate((u) => { window.ADVAN_SALA = u;  }, api); await p.waitForSelector('[data-v=continuar]'); await p.locator('[data-v=continuar]').click(); await p.waitForFunction(() => ADVAN.jogando && !ADVAN.trocando, null, { timeout: 90000 }); return a; };
+  const [A, B] = await Promise.all([jogo('Ana', maisA), jogo('Beto', maisB)]), a = A.p, b = B.p, cod = await a.evaluate(() => ADVAN.companhia.abrir()); await b.evaluate((c) => ADVAN.companhia.entrar(c), cod);
+  const ate = (p, f, x, t = 20000) => p.waitForFunction(f, x, { timeout: t }).then(() => true, () => false); const viu = (p) => ate(p, () => ADVAN.companhia.l[0]?.P && ADVAN.companhia.l[0].junto, null, 40000); if (!(await viu(a)) || !(await viu(b))) throw new Error('não se acharam');
+  return { a, b, ate, erros: [...A.erros, ...B.erros], todos: () => [...A.erros, ...B.erros], fim: async () => { await Promise.all([A.fim(), B.fim()]); srv.close(); } };
+};

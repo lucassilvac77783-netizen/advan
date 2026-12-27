@@ -1,0 +1,19 @@
+{
+  "name": "advan",
+  "private": true,
+  "type": "module",
+  "description": "Advan: RPG para PC e Android",
+  "scripts": {
+    "build": "node ferramentas/montar.mjs",
+    "test": "eslint src && node --test testes/dados.test.mjs testes/sala.test.mjs testes/tubos.test.mjs",
+    "joga": "node testes/comeco.cjs"
+  },
+  "devDependencies": {
+    "@fontsource/abril-fatface": "^5.0.0",
+    "@fontsource/alegreya-sans": "^5.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "three": "0.188.0"
+  }
+}

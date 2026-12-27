@@ -1,0 +1,24 @@
+// Janela "Jogar com um amigo": mostrar o seu código ou digitar o de alguém.
+import { h, esc } from './ui.js';
+import { ERROS, VAGAS, arrumaCodigo } from './rede.js';
+
+const SITE = 'https://advan-wiki.netlify.app/jogar/';
+/** código que veio no link do convite (/jogar/?amigo=ABC234); vale até entrar no jogo */
+export const convite = (() => { try { const c = arrumaCodigo(new URLSearchParams(location.search).get('amigo') || ''); if (c) history.replaceState(null, '', location.pathname); return { codigo: c.length === 6 ? c : '' }; } catch { return { codigo: '' }; } })();
+/** codigo: já entra direto, sem digitar */
+export function telaAmigos(T, codigo = '') {
+  const J = T.J, C = J.companhia, V = C.visitas, P = T.ui.painel('Jogar com um amigo', { tam: 'p', ao: () => C.ouvintes.delete(ve) }), c = P.corpo; let faz = null, erro = '';
+  const botao = (t, f, cl = 'vai') => { const b = h(`<button class="${cl}">${t}</button>`); b.onclick = () => { T.som('clique'); f(); }; return b; }, tenta = (que, f) => { faz = que; erro = ''; ve(); f().catch((e) => { erro = e.message || ERROS.internet; }).finally(() => { faz = null; ve(); }); };
+  /** cada amigo com o lugar em que está, e as duas visitas: até a pessoa ou à casa dela */
+  const gente = () => { const l = h('<div class="lista"></div>'); for (const a of C.l) { const r = h(`<div class="linha amiga"><i class="bolinha" style="background:${a.cor}"></i><div><b class="nome">${esc(a.nome)}</b><p>${a.aliado ? 'Em aliança. ' : ''}${esc(V.onde(a).t)}</p></div></div>`), casa = botao('Visitar casa', () => V.visitar(a), ''); if (!a.casas.length) { casa.disabled = true; casa.textContent = 'Sem casa'; } r.append(botao(C.masmorraDe(a) ? 'Entrar junto' : 'Ir até lá', () => V.ate(a), ''), casa); { const t = botao('Trocar itens', () => { const n = C.trocas.preso(); if (n) { T.ui.dica(n); return; } P.fechar(); C.trocas.pede(a); }, ''); if (!a.troca) { t.disabled = true; t.title = 'A outra pessoa precisa atualizar o jogo'; } r.append(t); } { const t = botao(a.aliado ? 'Desfazer aliança' : 'Aliar-se', () => { if (a.aliado) C.alianca.desfaz(a); else { P.fechar(); C.alianca.pede(a); } }, ''); if (!a.alia) { t.disabled = true; t.title = 'A outra pessoa precisa atualizar o jogo'; } r.append(t); } l.append(r); } return l; };
+  const ve = () => {
+    if (!c.isConnected) return; c.innerHTML = ''; const cod = C.rede.codigo;
+    if (faz) c.append(h(`<p style="font-size:18px">${faz}</p>`));
+    else if (C.papel === 'dono') { c.append(h(cod ? `<div><p>Mande este código para o seu amigo. Ele vale por 20 minutos. Deixe o jogo aberto até a pessoa entrar.</p><div class="codigo">${cod.slice(0, 3)} ${cod.slice(3)}</div></div>` : '<p>O código venceu. Quem já entrou continua jogando.</p>')); c.append(C.l.length ? gente() : h('<p class="fraco">Ninguém entrou ainda.</p>')); const p = h('<div class="pes"></div>'); if (cod) p.append(botao('Copiar convite', async () => { const t = `Vem jogar Advan comigo! Abra ${SITE}?amigo=${cod} ou use o código ${cod}.`; try { await navigator.clipboard.writeText(t); T.ui.dica('Convite copiado. É só colar na conversa.'); } catch { T.ui.dica(`Não deu para copiar. Mande o código: ${cod}`); } })); p.append(botao('Fechar o mundo', () => C.sair(), 'esc')); if (!cod && C.l.length < VAGAS) p.append(botao('Novo código', () => tenta('Criando o código', () => C.abrir()))); c.append(p); }
+    else if (C.papel === 'visita') { c.append(h('<p style="margin-bottom:8px">Você está no mundo de um amigo.</p>'), gente()); const p = h('<div class="pes"></div>'); p.append(botao('Sair deste mundo', () => C.sair(), 'esc')); c.append(p); }
+    else {
+      const n = h('<input type="text" class="codigo" maxlength="8" placeholder="ABC 234" aria-label="Código do amigo" autocomplete="off" autocapitalize="characters" spellcheck="false">'), vai = () => { const v = arrumaCodigo(n.value); if (v.length < 6) { erro = 'O código tem 6 letras e números.'; ve(); return; } tenta('Entrando', () => C.entrar(v)); }; n.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') vai(); };
+      c.append(h(`<div><p>Até ${VAGAS} amigos podem entrar no seu mundo, pelo site ou pelo aplicativo.</p><p class="fraco">Cada pessoa ganha o próprio ouro, itens e experiência. Cada pessoa segue com as próprias missões. Aliados dividem os contratos da Guilda. O nível dos inimigos é o de quem abriu o mundo. A ligação é direta, então os aparelhos veem o endereço de rede um do outro: jogue com quem você conhece.</p></div>`), botao('Chamar para o meu mundo', () => tenta('Criando o código', () => C.abrir())), h('<h3 style="margin-top:18px">Entrar no mundo de alguém</h3>'), n, botao('Entrar', vai)); }
+    if (erro) c.append(h(`<p class="erro" role="alert">${esc(erro)}</p>`));
+  }; C.ouvintes.add(ve); if (codigo) tenta('Entrando', () => C.entrar(codigo)); else ve(); return P;
+}

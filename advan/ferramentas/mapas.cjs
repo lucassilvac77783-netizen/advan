@@ -1,0 +1,15 @@
+// Desenha o mapa de cada cidade e terra (www/mapas/*.webp) e escreve src/mapa_dados.js, que o atlas do jogo usa.
+// Uso: npm run build && node ferramentas/mapas.cjs [ids separados por vírgula]     Rode de novo quando uma cidade mudar de forma.
+const { abre } = require('../testes/apoio/abre.cjs'), fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '..');
+const src = fs.readFileSync(raiz + '/testes/fisica.cjs', 'utf8'), base = new Function('arma', 'so', 'return (' + src.match(/const save = (\{.*?\});\n/)[1] + ')')('espada', 'x'); delete base.pos;
+(async () => {
+  const { p, fim } = await abre({ w: 400, h: 240, save: base }); await p.addScriptTag({ path: raiz + '/testes/apoio/bot.js' }); await p.waitForSelector('[data-v=continuar]'); await p.locator('[data-v=continuar]').click(); await p.waitForFunction(() => ADVAN.jogando && !ADVAN.trocando, null, { timeout: 90000 });
+  fs.mkdirSync(raiz + '/www/mapas', { recursive: true }); const velho = raiz + '/src/mapa_dados.js', dados = process.argv[2] && fs.existsSync(velho) ? (await import(velho)).CIDADE_MAPA : {}, lug = JSON.parse(fs.readFileSync(raiz + '/../docs/advan/gerador-mapa/lugares.json'));
+  const ids = process.argv[2] ? process.argv[2].split(',') : await p.evaluate(() => { ADVAN.laco = () => {}; ADVAN.pausaIA = true; BOT.semDesenho(true); return Object.keys(ADVAN.atlasIds()); });
+  for (const id of ids) {
+    const r = await p.evaluate(async (id) => { ADVAN.laco = () => {}; ADVAN.pausaIA = true; BOT.semDesenho(true); ADVAN.S.flags.ilha = 1; await ADVAN._regiao(id, 'renasce'); const R = ADVAN.reg, e = Math.min(860 / R.tam[0], 860 / R.tam[1]), c = document.createElement('canvas'), o = ADVAN.pintaMapa(R, c, e, true); while (!o.next().done); const n = (v) => Math.round(v); const i = R.pontos.renasce || R.pontos.inicio || { x: 0, z: 0 }; return { i: [n(i.x), n(i.z)], img: c.toDataURL('image/webp', .72), t: R.tam.map(n), p: (R.portas || []).map((q) => [q.id, n(q.x), n(q.z)]), s: (R.saidas || []).map((q) => [q.para, n(q.x), n(q.z)]) }; }, id);
+    fs.writeFileSync(`${raiz}/www/mapas/${id}.webp`, Buffer.from(r.img.split(',')[1], 'base64')); dados[id] = { t: r.t, i: r.i, p: r.p, s: r.s }; console.log(id, Math.round(r.img.length * .75 / 1024) + ' KB');
+  }
+  const nomes = await p.evaluate(() => ADVAN.atlasIds()), exp = await p.evaluate(() => ADVAN.atlasExp()), pos = Object.fromEntries([...Object.entries(nomes), ...Object.entries(exp)].filter(([, n]) => lug[n]).map(([k, n]) => [k, lug[n]]));
+  fs.writeFileSync(velho, `// Feito por ferramentas/mapas.cjs: não edite à mão.\n/** onde cada lugar fica no desenho do continente, em fração da largura e da altura */\nexport const NO_MAPA = ${JSON.stringify(pos)};\n/** o mapa de cada lugar. t: tamanho em metros; i: o meio da vila; p: portas [prédio, x, z]; s: saídas [para onde, x, z] */\nexport const CIDADE_MAPA = {\n${Object.entries(dados).map(([k, v]) => `  ${k}: ${JSON.stringify(v)},`).join('\n')}\n};\n`); console.log('lugares no continente:', Object.keys(pos).length); await fim(); process.exit(0);
+})();
