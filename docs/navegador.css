@@ -1,0 +1,13 @@
+#vira{display:none;position:fixed;inset:0;z-index:9999;background:#20151f;color:#fff3da;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font:500 18px Alegreya,sans-serif}
+#vira b{font:400 30px Abril,serif}#vira p{margin:0}
+#vira button,#cheia{font:800 17px Alegreya,sans-serif;background:#e8b84a;color:#20151f;border:3px solid #20151f;padding:11px 18px;cursor:pointer}
+#cheia{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:50}#cheia[hidden]{display:none}
+#wiki{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(150px + env(safe-area-inset-right,0px));z-index:50;font:800 17px Alegreya,sans-serif;background:#f6f0df;color:#20151f;border:3px solid #20151f;padding:11px 18px;text-decoration:none;line-height:normal}#wiki[hidden]{display:none}
+@media (pointer:coarse) and (orientation:portrait){#vira{display:flex}}
+/* com convite, o aviso entra no lugar da frase de abertura: em tela baixa não cabem os dois */
+.tit p:has(+ p){display:none}
+/* o selo que a Netlify põe no canto de baixo à direita (plano grátis): o jogo abre espaço para ele em vez de ficar por baixo */
+html:has(#nl-badge-frame) :is(.criar,.tit .rod){--sb:58px}
+@media (max-height:720px){html:has(#nl-badge-frame) .fundo{--sb:52px}}
+html:not(.toque):has(#nl-badge-frame) .acoes{--sd:192px}
+.toque:has(#nl-badge-frame) .acoes{--sb:54px;transform:scale(.78);transform-origin:100% 100%}
