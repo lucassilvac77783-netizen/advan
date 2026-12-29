@@ -28,7 +28,7 @@ export const pendente = (minha, dele) => (!linhas(minha) && !linhas(dele) ? 'vaz
 /** ainda tenho tudo que ofereci? */
 export const possui = (S, f) => S.ouro >= f.o && f.i.every(([id, n]) => (S.mochila[id] || 0) >= n) && f.a.every((a) => a.id !== S.arma && S.armas.some((q) => q.id === a.id)) && f.p.every(([k, q]) => S.armaduras[k] === q && !Object.values(S.veste).includes(k));
 /** o que posso pôr na mesa: nada que esteja em uso */
-export function posses(S) { const usa = new Set(Object.values(S.veste)); return { a: S.armas.filter((a) => a.id !== S.arma), p: Object.entries(S.armaduras).filter(([k]) => ARMADURAS[k] && !usa.has(k)), i: Object.entries(S.mochila).filter(([k, n]) => n > 0 && trocavel(k)) }; }
+export function posses(S) { const usa = new Set(Object.values(S.veste)); return { a: S.armas.filter((a) => a.id !== S.arma), p: Object.entries(S.armaduras).filter(([k]) => ARMADURAS[k] && !ARMADURAS[k].so && !usa.has(k)), i: Object.entries(S.mochila).filter(([k, n]) => n > 0 && trocavel(k)) }; }
 /** troca feita: sai o meu, entra o dele. devolve o que chegou, em palavras */
 export function fecha(S, minha, dele) {
   S.ouro = Math.max(0, S.ouro - minha.o) + dele.o; for (const [id, n] of minha.i) tirar(S, id, n); const ids = new Set(minha.a.map((a) => a.id)); S.armas = S.armas.filter((a) => !ids.has(a.id)); for (const k in S.visualArma || {}) if (ids.has(S.visualArma[k])) S.visualArma[k] = null;

@@ -1,8 +1,10 @@
 // O que o mundo lembra de você: visitas, façanhas que correm de boca em boca e a reputação em cada cidade.
+import { desconto } from './espera_regras.js';
 import { precoDaCupula } from './cupula.js';
 import { NPCS } from './gente_dados.js';
 import { LUGAR } from './rotina.js';
 import { hostil } from './gente_elfos.js';
+import { NOTICIA } from './falas_23.js';
 import { PETS, petAtivo } from './pets.js';
 import * as F from './falas.js';
 import { titulo } from './fama.js';
@@ -20,10 +22,24 @@ const DEGRAU = [[-45, 'Malvisto'], [-12, 'Suspeito'], [12, 'Desconhecido'], [35,
 export const degrau = (v) => DEGRAU.findIndex(([a]) => v < a); export const nomeRep = (v) => DEGRAU[degrau(v)][1];
 /** devolve o nome novo se mudou de degrau */
 export function mudaRep(S, c, n) { if (!CIDADES[c]) return null; S.rep ||= {}; const a = rep(S, c), b = (S.rep[c] = clamp(a + n, -100, 100)); return degrau(a) !== degrau(b) ? nomeRep(b) : null; }
+/** de que povo é cada cidade: a notícia corre mais dentro do mesmo reino */
+const REINO = { elfo: 'naelis ilvaran sirelen lethien cinzaflor ruvanel ismirel thalorien', anao: 'toldur karn brasmund nevrak dhurgan', lagarto: 'ssathra zharuma nasskara ishkar tizzal muzzga izzara' };
+export const reinoDe = (c) => Object.keys(REINO).find((k) => REINO[k].split(' ').includes(c)) || (c === 'uniao' ? 'uniao' : 'humano');
+/** só de ouvir falar ninguém passa disto: para ser querido (e para os reis chamarem) é preciso aparecer e ajudar */
+export const TETO_NOTICIA = 30;
+/** o bem que você faz num lugar vira notícia nos outros: um quarto no mesmo reino, um oitavo no resto. Quem guarda rancor não muda de ideia por boato.
+ *  Devolve as cidades em que você acabou de ficar conhecido */
+export function espalha(S, de, n) {
+  const l = []; if (!(n > 0)) return l; S.rep ||= {}; const casa = CIDADES[de] ? reinoDe(de) : null;
+  for (const c of Object.keys(CIDADES)) { const a = rep(S, c); if (c === de || a >= TETO_NOTICIA || hostil(S, c) || (c === 'marco' && !S.feitas.ponte && a < 0)) continue; const b = (S.rep[c] = Math.min(TETO_NOTICIA, a + n * (reinoDe(c) === casa ? .25 : .125))); if (degrau(a) < 3 && degrau(b) === 3) l.push(c); }
+  return l;
+}
+/** o aviso de que a notícia chegou */
+export const correu = (l) => { const n = l.map((c) => CIDADES[c]), onde = n.length > 3 ? `${n.length} cidades` : n.length > 1 ? `${n.slice(0, -1).join(', ')} e ${n.at(-1)}` : n[0]; return de(NOTICIA).replace('{onde}', onde); };
 /** a cidade onde você está, mesmo dentro de casa ou de loja */
 export const cidadeDe = (J) => (CIDADES[J.reg.id] ? J.reg.id : CIDADES[J.S.regiao] ? J.S.regiao : null);
 /** até 10% a menos para quem é querido, até 10% a mais para quem é malvisto, e 3% para freguês antigo */
-export const fatorPreco = (S, id) => (hostil(S, LUGAR[id]) && id !== 'lisbe' ? 1.35 : 1) * (1 - clamp(rep(S, LUGAR[id]) / 100, -1, 1) * .1) * ((S.mem?.[id]?.n || 0) >= 10 ? .97 : 1) * precoDaCupula(S, LUGAR[id]);
+export const fatorPreco = (S, id) => (hostil(S, LUGAR[id]) && id !== 'lisbe' ? 1.35 : 1) * (1 - clamp(rep(S, LUGAR[id]) / 100, -1, 1) * .1) * ((S.mem?.[id]?.n || 0) >= 10 ? .97 : 1) * precoDaCupula(S, LUGAR[id]) * desconto(S);
 
 /* ---------- fama: o quanto o seu nome assusta ou anima quem nunca viu você ---------- */
 export function fama(S) { const dr = S.pets.filter((p) => /^(dragao|wyvern|terrestre)$/.test(p.tipo)).length, ch = ['rei_goblin', 'corvo', 'cervo', 'golem_rei'].filter((k) => S.venceu[k]).length; const p = S.nivel / 9 + dr * .5 + ch * .55 + (S.flags.selo ? .5 : 0); return p < 1.3 ? 0 : p < 2.4 ? 1 : p < 4 ? 2 : 3; }

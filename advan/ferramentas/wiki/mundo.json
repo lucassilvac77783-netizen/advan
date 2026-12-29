@@ -2554,6 +2554,11 @@
   "nos": [
    {
     "tipo": "erva",
+    "x": 38.4,
+    "z": 84.8
+   },
+   {
+    "tipo": "erva",
     "x": 94.2,
     "z": 58.3
    },
@@ -2578,9 +2583,9 @@
     "z": 107.6
    },
    {
-    "tipo": "erva",
+    "tipo": "madeira",
     "x": 61.3,
-    "z": 88.7
+    "z": -79.3
    },
    {
     "tipo": "madeira",
@@ -2619,8 +2624,13 @@
    },
    {
     "tipo": "madeira",
+    "x": 52,
+    "z": 99.7
+   },
+   {
+    "tipo": "madeira",
     "x": 63,
-    "z": -70
+    "z": 98
    },
    {
     "tipo": "madeira",
@@ -2633,14 +2643,9 @@
     "z": 63.5
    },
    {
-    "tipo": "madeira",
+    "tipo": "ninho",
     "x": 80.4,
-    "z": 66.8
-   },
-   {
-    "tipo": "madeira",
-    "x": 70.8,
-    "z": 69.8
+    "z": -72.7
    },
    {
     "tipo": "ninho",
@@ -2653,9 +2658,14 @@
     "z": -87.7
    },
    {
-    "tipo": "ninho",
-    "x": 84.4,
-    "z": -71.9
+    "tipo": "cobre",
+    "x": -26.4,
+    "z": -87.1
+   },
+   {
+    "tipo": "cobre",
+    "x": -21.4,
+    "z": -79.4
    },
    {
     "tipo": "cobre",
@@ -2666,16 +2676,6 @@
     "tipo": "cobre",
     "x": -29.4,
     "z": -71.3
-   },
-   {
-    "tipo": "cobre",
-    "x": 12.9,
-    "z": -96.3
-   },
-   {
-    "tipo": "cobre",
-    "x": -16.2,
-    "z": -84.7
    }
   ],
   "grupos": [
@@ -3280,203 +3280,203 @@
   "nos": [
    {
     "tipo": "cogumelo",
-    "x": -46.4,
-    "z": -74.7
+    "x": 94.6,
+    "z": -0.3
    },
    {
     "tipo": "cogumelo",
-    "x": -18.4,
-    "z": 14.3
+    "x": 121.5,
+    "z": 14.4
    },
    {
     "tipo": "cogumelo",
-    "x": -100,
-    "z": -28.2
+    "x": -6.5,
+    "z": 20.7
    },
    {
     "tipo": "cogumelo",
-    "x": -118.1,
-    "z": 25.7
+    "x": 67.4,
+    "z": 9.3
    },
    {
     "tipo": "cogumelo",
-    "x": -17.3,
-    "z": -92.7
+    "x": -80,
+    "z": -95.8
    },
    {
     "tipo": "cogumelo",
-    "x": 87.8,
-    "z": -39
+    "x": -42.3,
+    "z": -87.9
    },
    {
     "tipo": "cogumelo",
-    "x": 43,
-    "z": -73.4
+    "x": 36.2,
+    "z": -31.6
    },
    {
     "tipo": "cogumelo",
-    "x": -4.3,
-    "z": -87.3
+    "x": -109.8,
+    "z": -12.5
    },
    {
     "tipo": "cogumelo",
-    "x": -53.5,
-    "z": -75.2
+    "x": 131.6,
+    "z": -68
    },
    {
     "tipo": "cogumelo",
-    "x": -128.5,
-    "z": 1
+    "x": 97.1,
+    "z": -42.8
    },
    {
     "tipo": "flor_lua",
-    "x": -108.8,
-    "z": 13.5
+    "x": 72.3,
+    "z": -97.9
    },
    {
     "tipo": "flor_lua",
-    "x": 67.3,
-    "z": -39.9
+    "x": -8.7,
+    "z": 27.7
    },
    {
     "tipo": "flor_lua",
-    "x": -31.4,
-    "z": -22.9
+    "x": 84.3,
+    "z": -2.8
    },
    {
     "tipo": "flor_lua",
-    "x": -76.8,
-    "z": -29.8
+    "x": 62.5,
+    "z": -81
    },
    {
     "tipo": "flor_lua",
-    "x": 98.1,
-    "z": -71.3
+    "x": 140.8,
+    "z": -80.4
    },
    {
     "tipo": "flor_lua",
-    "x": 94.8,
-    "z": -25.8
-   },
-   {
-    "tipo": "flor_lua",
-    "x": 7.6,
-    "z": 4.6
-   },
-   {
-    "tipo": "flor_lua",
-    "x": -6.3,
-    "z": 41.4
-   },
-   {
-    "tipo": "erva",
-    "x": -79.7,
-    "z": 0.7
-   },
-   {
-    "tipo": "erva",
-    "x": -10.9,
-    "z": 5.4
-   },
-   {
-    "tipo": "erva",
-    "x": -86.9,
-    "z": -26.7
-   },
-   {
-    "tipo": "erva",
-    "x": -77.8,
-    "z": -65.9
-   },
-   {
-    "tipo": "erva",
-    "x": -138.8,
-    "z": -43.9
-   },
-   {
-    "tipo": "erva",
-    "x": -62.7,
-    "z": -30.7
-   },
-   {
-    "tipo": "erva",
-    "x": -36.9,
+    "x": -57.3,
     "z": -95.4
    },
    {
-    "tipo": "erva",
-    "x": 114.5,
-    "z": -2.3
+    "tipo": "flor_lua",
+    "x": -107.8,
+    "z": -2.9
+   },
+   {
+    "tipo": "flor_lua",
+    "x": -128.2,
+    "z": -36.4
    },
    {
     "tipo": "erva",
-    "x": -21.5,
-    "z": -75.7
+    "x": -110.5,
+    "z": -94.2
    },
    {
     "tipo": "erva",
-    "x": 57.4,
-    "z": 35.9
+    "x": 73.1,
+    "z": -87.5
+   },
+   {
+    "tipo": "erva",
+    "x": 1.5,
+    "z": -93.5
+   },
+   {
+    "tipo": "erva",
+    "x": 100.9,
+    "z": -74.1
+   },
+   {
+    "tipo": "erva",
+    "x": 19.8,
+    "z": 25.7
+   },
+   {
+    "tipo": "erva",
+    "x": 59.3,
+    "z": 45.8
+   },
+   {
+    "tipo": "erva",
+    "x": -58.7,
+    "z": -21.4
+   },
+   {
+    "tipo": "erva",
+    "x": -33.6,
+    "z": -52.2
+   },
+   {
+    "tipo": "erva",
+    "x": 133.3,
+    "z": -54.3
+   },
+   {
+    "tipo": "erva",
+    "x": 1.1,
+    "z": -7.4
    },
    {
     "tipo": "madeira",
-    "x": 116.8,
-    "z": -76.7
+    "x": 7.9,
+    "z": -9.5
    },
    {
     "tipo": "madeira",
-    "x": -39.2,
-    "z": -73.6
+    "x": 85.5,
+    "z": 27.1
    },
    {
     "tipo": "madeira",
-    "x": -66.8,
-    "z": -23.4
+    "x": 50.4,
+    "z": 39.6
    },
    {
     "tipo": "madeira",
-    "x": -100.4,
-    "z": -47.4
+    "x": -96.8,
+    "z": -94.5
    },
    {
     "tipo": "madeira",
-    "x": 97.4,
-    "z": -38.1
+    "x": -64.5,
+    "z": -65.2
    },
    {
     "tipo": "madeira",
-    "x": -30.2,
-    "z": 15.6
+    "x": -48.1,
+    "z": -42.7
    },
    {
     "tipo": "madeira",
-    "x": 29.1,
-    "z": -81.5
+    "x": 140.5,
+    "z": -25.1
    },
    {
     "tipo": "ninho",
-    "x": 32.9,
-    "z": -90.5
+    "x": 67.2,
+    "z": -37.4
    },
    {
     "tipo": "ninho",
-    "x": 34.5,
-    "z": -65.3
+    "x": 143.3,
+    "z": -34.6
    },
    {
     "tipo": "ninho",
-    "x": -139.1,
-    "z": -69.1
+    "x": -112.7,
+    "z": 28.4
    },
    {
     "tipo": "ninho",
-    "x": 44.4,
-    "z": -66.2
+    "x": -119.4,
+    "z": -29.3
    },
    {
     "tipo": "ninho",
-    "x": 107.9,
-    "z": 20.2
+    "x": 140.8,
+    "z": -56
    }
   ],
   "grupos": [
@@ -3485,40 +3485,40 @@
      "javali",
      "javali"
     ],
-    "x": 8.2,
-    "z": -31.8
+    "x": 21.9,
+    "z": -74.2
    },
    {
     "tipos": [
      "raiz",
      "raiz"
     ],
-    "x": -67.5,
-    "z": -22.2
+    "x": 112.8,
+    "z": 18.6
    },
    {
     "tipos": [
      "aranha",
      "aranha"
     ],
-    "x": 17.9,
-    "z": 14.6
+    "x": 3.3,
+    "z": 21
    },
    {
     "tipos": [
      "lobo",
      "lobo"
     ],
-    "x": 93.4,
-    "z": -25
+    "x": -92,
+    "z": -88.9
    },
    {
     "tipos": [
      "bandido",
      "bandido"
     ],
-    "x": -105.3,
-    "z": -10.7
+    "x": 84.9,
+    "z": -76.1
    },
    {
     "tipos": [
@@ -3527,8 +3527,8 @@
      "raiz"
     ],
     "noite": true,
-    "x": -78.7,
-    "z": -71.2
+    "x": 130.2,
+    "z": -21.3
    }
   ],
   "inter": [
@@ -4225,6 +4225,11 @@
   "nos": [
    {
     "tipo": "erva",
+    "x": 63.9,
+    "z": -19.8
+   },
+   {
+    "tipo": "erva",
     "x": -39.5,
     "z": -55.8
    },
@@ -4259,7 +4264,7 @@
     "z": 12.3
    },
    {
-    "tipo": "erva",
+    "tipo": "flor_lua",
     "x": 52.9,
     "z": -50.8
    },
@@ -4289,7 +4294,12 @@
     "z": 65.2
    },
    {
-    "tipo": "flor_lua",
+    "tipo": "madeira",
+    "x": -77.3,
+    "z": 48.7
+   },
+   {
+    "tipo": "madeira",
     "x": -50.9,
     "z": 29.3
    },
@@ -4314,12 +4324,12 @@
     "z": -21.7
    },
    {
-    "tipo": "madeira",
+    "tipo": "cogumelo",
     "x": 52.4,
     "z": -53.8
    },
    {
-    "tipo": "madeira",
+    "tipo": "cogumelo",
     "x": -38.3,
     "z": -74.6
    },
@@ -4344,12 +4354,12 @@
     "z": 65
    },
    {
-    "tipo": "cogumelo",
+    "tipo": "seda",
     "x": 15.1,
     "z": -66.1
    },
    {
-    "tipo": "cogumelo",
+    "tipo": "seda",
     "x": 41,
     "z": 25.7
    },
@@ -4357,16 +4367,6 @@
     "tipo": "seda",
     "x": 5.6,
     "z": -76.6
-   },
-   {
-    "tipo": "seda",
-    "x": 18.7,
-    "z": 52.3
-   },
-   {
-    "tipo": "seda",
-    "x": -59.7,
-    "z": 44
    }
   ],
   "grupos": [],
@@ -5310,6 +5310,11 @@
   "nos": [
    {
     "tipo": "seda",
+    "x": 57.4,
+    "z": -52.2
+   },
+   {
+    "tipo": "seda",
     "x": -70.2,
     "z": -56.5
    },
@@ -5354,7 +5359,7 @@
     "z": 16.5
    },
    {
-    "tipo": "seda",
+    "tipo": "erva",
     "x": 13.2,
     "z": -42.7
    },
@@ -5389,7 +5394,7 @@
     "z": 84.4
    },
    {
-    "tipo": "erva",
+    "tipo": "flor_lua",
     "x": -44.7,
     "z": 84.8
    },
@@ -5414,7 +5419,7 @@
     "z": -26.8
    },
    {
-    "tipo": "flor_lua",
+    "tipo": "cogumelo",
     "x": 31,
     "z": -51.1
    },
@@ -5437,11 +5442,6 @@
     "tipo": "cogumelo",
     "x": 41.8,
     "z": 44.8
-   },
-   {
-    "tipo": "cogumelo",
-    "x": 52.9,
-    "z": 49.4
    }
   ],
   "grupos": [],
@@ -7209,6 +7209,11 @@
    },
    {
     "tipo": "ferro",
+    "x": -74.6,
+    "z": 2
+   },
+   {
+    "tipo": "ferro",
     "x": -51.7,
     "z": 47.3
    },
@@ -7243,7 +7248,7 @@
     "z": 14.9
    },
    {
-    "tipo": "ferro",
+    "tipo": "carvao",
     "x": -78.5,
     "z": -12.7
    },
@@ -7264,18 +7269,8 @@
    },
    {
     "tipo": "carvao",
-    "x": 82.6,
-    "z": 4.8
-   },
-   {
-    "tipo": "carvao",
     "x": 73.5,
     "z": 19.5
-   },
-   {
-    "tipo": "carvao",
-    "x": 11.6,
-    "z": -68.8
    },
    {
     "tipo": "carvao",
@@ -7293,7 +7288,7 @@
     "z": -56.7
    },
    {
-    "tipo": "cobre",
+    "tipo": "carvao",
     "x": 63.6,
     "z": -24.5
    },
@@ -7328,7 +7323,7 @@
     "z": -53.6
    },
    {
-    "tipo": "prata",
+    "tipo": "cobre",
     "x": 56.9,
     "z": -20.4
    },
@@ -7341,6 +7336,11 @@
     "tipo": "prata",
     "x": 56.3,
     "z": -54.4
+   },
+   {
+    "tipo": "prata",
+    "x": 62.4,
+    "z": -14.2
    }
   ],
   "grupos": [],
@@ -7418,15 +7418,15 @@
     "acao": "bater",
     "alvo": 4,
     "texto": "Bater na porta",
-    "x": -33,
-    "z": -1.2
+    "x": -37.5,
+    "z": -1.3
    },
    {
     "acao": "bater",
     "alvo": 5,
     "texto": "Bater na porta",
-    "x": 21.1,
-    "z": 37.8
+    "x": 24.1,
+    "z": 42.3
    },
    {
     "acao": "bater",
@@ -7908,11 +7908,6 @@
    },
    {
     "tipo": "cobre",
-    "x": 40.8,
-    "z": 61
-   },
-   {
-    "tipo": "erva",
     "x": -13.2,
     "z": 82.2
    },
@@ -7942,7 +7937,7 @@
     "z": 57.8
    },
    {
-    "tipo": "gema",
+    "tipo": "erva",
     "x": 70.8,
     "z": -58.3
    },
@@ -7950,6 +7945,11 @@
     "tipo": "gema",
     "x": -44.3,
     "z": -59.6
+   },
+   {
+    "tipo": "gema",
+    "x": -61,
+    "z": 66.8
    }
   ],
   "grupos": [],
@@ -8095,13 +8095,23 @@
   "nos": [
    {
     "tipo": "carvao",
-    "x": 73.2,
-    "z": -44.7
+    "x": 13.5,
+    "z": 69.5
    },
    {
     "tipo": "carvao",
-    "x": 42.2,
-    "z": 66.1
+    "x": -33.3,
+    "z": -41
+   },
+   {
+    "tipo": "carvao",
+    "x": 87.2,
+    "z": -5.2
+   },
+   {
+    "tipo": "carvao",
+    "x": 73.2,
+    "z": -44.7
    },
    {
     "tipo": "carvao",
@@ -8120,23 +8130,8 @@
    },
    {
     "tipo": "carvao",
-    "x": 87.2,
-    "z": 28.7
-   },
-   {
-    "tipo": "carvao",
-    "x": 87.7,
-    "z": 35.8
-   },
-   {
-    "tipo": "carvao",
     "x": -33.8,
     "z": -17.9
-   },
-   {
-    "tipo": "ferro",
-    "x": 6.9,
-    "z": 65
    },
    {
     "tipo": "ferro",
@@ -8164,7 +8159,7 @@
     "z": -32.7
    },
    {
-    "tipo": "flor_lua",
+    "tipo": "ferro",
     "x": -0.4,
     "z": 35.4
    },
@@ -8175,13 +8170,13 @@
    },
    {
     "tipo": "flor_lua",
-    "x": -8.1,
-    "z": 17
+    "x": 24.4,
+    "z": -47.5
    },
    {
     "tipo": "flor_lua",
-    "x": 24.4,
-    "z": -47.5
+    "x": 37.3,
+    "z": 32.8
    },
    {
     "tipo": "flor_lua",
@@ -8189,19 +8184,24 @@
     "z": 36
    },
    {
-    "tipo": "gema",
+    "tipo": "flor_lua",
     "x": -74.3,
     "z": -41.9
    },
    {
     "tipo": "gema",
-    "x": 41.8,
-    "z": 43.6
+    "x": -8.7,
+    "z": 65.3
    },
    {
     "tipo": "gema",
-    "x": -8.7,
-    "z": 65.3
+    "x": -31.7,
+    "z": 68.5
+   },
+   {
+    "tipo": "gema",
+    "x": 77.3,
+    "z": 26.9
    }
   ],
   "grupos": [
@@ -8210,8 +8210,8 @@
      "esqueleto",
      "esqueleto"
     ],
-    "x": 72.1,
-    "z": 24.7
+    "x": -63.4,
+    "z": -25.7
    },
    {
     "tipos": [
@@ -8219,15 +8219,15 @@
      "lobo",
      "lobo"
     ],
-    "x": -63.4,
-    "z": -25.7
+    "x": -29.7,
+    "z": 12.8
    },
    {
     "tipos": [
      "golem"
     ],
-    "x": -29.7,
-    "z": 12.8
+    "x": 70.4,
+    "z": 48.5
    },
    {
     "tipos": [
@@ -8236,8 +8236,8 @@
      "esqueleto"
     ],
     "noite": true,
-    "x": 49.8,
-    "z": -18.3
+    "x": 62.9,
+    "z": -26.5
    }
   ],
   "inter": [
@@ -8263,7 +8263,7 @@
    },
    {
     "para": "uniao",
-    "x": 58.5,
+    "x": 34.5,
     "z": 85
    }
   ],
@@ -9276,6 +9276,16 @@
   "nos": [
    {
     "tipo": "seda",
+    "x": 24.7,
+    "z": 29.4
+   },
+   {
+    "tipo": "seda",
+    "x": -10.7,
+    "z": 32.6
+   },
+   {
+    "tipo": "seda",
     "x": 45.7,
     "z": 65.8
    },
@@ -9305,12 +9315,12 @@
     "z": -31.8
    },
    {
-    "tipo": "seda",
+    "tipo": "flor_lua",
     "x": 41.4,
     "z": -46.1
    },
    {
-    "tipo": "seda",
+    "tipo": "flor_lua",
     "x": -27.2,
     "z": 42.1
    },
@@ -9340,12 +9350,12 @@
     "z": 83.3
    },
    {
-    "tipo": "flor_lua",
+    "tipo": "erva",
     "x": -36.7,
     "z": -20.7
    },
    {
-    "tipo": "flor_lua",
+    "tipo": "erva",
     "x": 50.5,
     "z": -58.5
    },
@@ -9380,12 +9390,12 @@
     "z": 66.7
    },
    {
-    "tipo": "erva",
+    "tipo": "cogumelo",
     "x": 75.8,
     "z": -28.2
    },
    {
-    "tipo": "erva",
+    "tipo": "cogumelo",
     "x": 45.4,
     "z": 8.1
    },
@@ -9398,16 +9408,6 @@
     "tipo": "cogumelo",
     "x": -13,
     "z": 48.4
-   },
-   {
-    "tipo": "cogumelo",
-    "x": 72.3,
-    "z": 30
-   },
-   {
-    "tipo": "cogumelo",
-    "x": -45,
-    "z": -0.2
    }
   ],
   "grupos": [],
@@ -9584,6 +9584,21 @@
   "nos": [
    {
     "tipo": "ferro",
+    "x": -13.4,
+    "z": 76.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 53,
+    "z": 72.6
+   },
+   {
+    "tipo": "ferro",
+    "x": 58.4,
+    "z": -1.3
+   },
+   {
+    "tipo": "ferro",
     "x": 63.1,
     "z": -8.7
    },
@@ -9598,19 +9613,14 @@
     "z": -30.9
    },
    {
-    "tipo": "ferro",
+    "tipo": "prata",
     "x": 54.1,
     "z": -49.1
    },
    {
-    "tipo": "ferro",
+    "tipo": "prata",
     "x": -49.6,
     "z": -74.3
-   },
-   {
-    "tipo": "ferro",
-    "x": 54.9,
-    "z": -78.3
    },
    {
     "tipo": "prata",
@@ -9628,12 +9638,12 @@
     "z": -32.7
    },
    {
-    "tipo": "prata",
+    "tipo": "erva",
     "x": 80.6,
     "z": 36.3
    },
    {
-    "tipo": "prata",
+    "tipo": "erva",
     "x": -82.7,
     "z": -48.7
    },
@@ -9658,12 +9668,12 @@
     "z": -66
    },
    {
-    "tipo": "erva",
+    "tipo": "flor_lua",
     "x": -25.9,
     "z": -48.6
    },
    {
-    "tipo": "erva",
+    "tipo": "flor_lua",
     "x": -63.5,
     "z": -17.8
    },
@@ -9686,16 +9696,6 @@
     "tipo": "flor_lua",
     "x": -39.9,
     "z": -76.3
-   },
-   {
-    "tipo": "flor_lua",
-    "x": -65.5,
-    "z": -48.8
-   },
-   {
-    "tipo": "flor_lua",
-    "x": 13.5,
-    "z": 84.2
    }
   ],
   "grupos": [],
@@ -10695,6 +10695,11 @@
   "nos": [
    {
     "tipo": "ferro",
+    "x": -51.5,
+    "z": 74.3
+   },
+   {
+    "tipo": "ferro",
     "x": 50.2,
     "z": 60.9
    },
@@ -10724,7 +10729,7 @@
     "z": -66.3
    },
    {
-    "tipo": "ferro",
+    "tipo": "gema",
     "x": 77.6,
     "z": 30.4
    },
@@ -10744,7 +10749,7 @@
     "z": -8.8
    },
    {
-    "tipo": "gema",
+    "tipo": "carvao",
     "x": 19.9,
     "z": -74
    },
@@ -10764,7 +10769,7 @@
     "z": -67.2
    },
    {
-    "tipo": "carvao",
+    "tipo": "erva",
     "x": -80.5,
     "z": -18.9
    },
@@ -10782,11 +10787,6 @@
     "tipo": "erva",
     "x": 20.1,
     "z": -44.9
-   },
-   {
-    "tipo": "erva",
-    "x": 77.5,
-    "z": 31.5
    }
   ],
   "grupos": [],
@@ -10884,7 +10884,7 @@
    },
    {
     "para": "uniao",
-    "x": -40,
+    "x": -14,
     "z": 95
    }
   ],
@@ -12136,6 +12136,11 @@
   "nos": [
    {
     "tipo": "gema",
+    "x": -1.3,
+    "z": -69.4
+   },
+   {
+    "tipo": "gema",
     "x": -88,
     "z": -40.2
    },
@@ -12160,7 +12165,7 @@
     "z": -88.5
    },
    {
-    "tipo": "gema",
+    "tipo": "cobre",
     "x": 24.5,
     "z": 1.7
    },
@@ -12195,7 +12200,7 @@
     "z": -71.1
    },
    {
-    "tipo": "cobre",
+    "tipo": "ferro",
     "x": 58.2,
     "z": 16.7
    },
@@ -12225,7 +12230,7 @@
     "z": 77.6
    },
    {
-    "tipo": "ferro",
+    "tipo": "erva",
     "x": -56.3,
     "z": 59.1
    },
@@ -12250,7 +12255,7 @@
     "z": 72.9
    },
    {
-    "tipo": "erva",
+    "tipo": "ninho",
     "x": 27.3,
     "z": 71.6
    },
@@ -12268,11 +12273,6 @@
     "tipo": "ninho",
     "x": 66.7,
     "z": -73.9
-   },
-   {
-    "tipo": "ninho",
-    "x": 21.7,
-    "z": -75.1
    }
   ],
   "grupos": [
@@ -12281,8 +12281,8 @@
      "escorpiao",
      "escorpiao"
     ],
-    "x": -51.7,
-    "z": -41.5
+    "x": 73.8,
+    "z": -67.7
    },
    {
     "tipos": [
@@ -12290,8 +12290,8 @@
      "escorpiao",
      "escorpiao"
     ],
-    "x": -44.1,
-    "z": -82.9
+    "x": 20.5,
+    "z": -70.2
    },
    {
     "tipos": [
@@ -12299,23 +12299,23 @@
      "chacal",
      "chacal"
     ],
-    "x": -91.5,
-    "z": 35.5
+    "x": -51.7,
+    "z": -41.5
    },
    {
     "tipos": [
      "golem"
     ],
-    "x": -22.2,
-    "z": 78.8
+    "x": -44.1,
+    "z": -82.9
    },
    {
     "tipos": [
      "ladrao",
      "bandido_besta"
     ],
-    "x": 78.1,
-    "z": 16.2
+    "x": -91.5,
+    "z": 35.5
    },
    {
     "tipos": [
@@ -12323,8 +12323,8 @@
      "escorpiao"
     ],
     "noite": true,
-    "x": -43.2,
-    "z": 47
+    "x": -22.2,
+    "z": 78.8
    }
   ],
   "inter": [
@@ -12531,128 +12531,128 @@
   "nos": [
    {
     "tipo": "erva",
-    "x": -191.2,
-    "z": -60.7
+    "x": -188.3,
+    "z": 33.9
    },
    {
     "tipo": "erva",
-    "x": -146.2,
-    "z": -67
+    "x": 154.9,
+    "z": 159.8
    },
    {
     "tipo": "erva",
-    "x": 188.4,
-    "z": 109.7
-   },
-   {
-    "tipo": "erva",
-    "x": 169.4,
-    "z": 129
-   },
-   {
-    "tipo": "erva",
-    "x": 84.9,
-    "z": 181.8
-   },
-   {
-    "tipo": "erva",
-    "x": -90.3,
-    "z": -179.8
-   },
-   {
-    "tipo": "erva",
-    "x": 120.2,
-    "z": -147.8
-   },
-   {
-    "tipo": "erva",
-    "x": -62.3,
-    "z": -175.1
-   },
-   {
-    "tipo": "madeira",
-    "x": -111.7,
-    "z": -138.2
-   },
-   {
-    "tipo": "madeira",
-    "x": 139.2,
-    "z": -166.9
-   },
-   {
-    "tipo": "madeira",
-    "x": -178.2,
-    "z": 51.8
-   },
-   {
-    "tipo": "madeira",
-    "x": 101.4,
-    "z": -162.4
-   },
-   {
-    "tipo": "madeira",
-    "x": 171.4,
-    "z": 66.5
-   },
-   {
-    "tipo": "madeira",
     "x": 174.9,
-    "z": 36.4
+    "z": 184.6
+   },
+   {
+    "tipo": "erva",
+    "x": 101.2,
+    "z": 181.7
+   },
+   {
+    "tipo": "erva",
+    "x": -195.5,
+    "z": 166.4
+   },
+   {
+    "tipo": "erva",
+    "x": -125.8,
+    "z": 182.1
+   },
+   {
+    "tipo": "erva",
+    "x": 130.7,
+    "z": 169.8
+   },
+   {
+    "tipo": "erva",
+    "x": 171.8,
+    "z": 96.3
    },
    {
     "tipo": "madeira",
-    "x": -166.7,
-    "z": 140.1
+    "x": -185.2,
+    "z": -181.6
    },
    {
     "tipo": "madeira",
-    "x": 158.1,
-    "z": -63.3
+    "x": 173.5,
+    "z": 16.7
+   },
+   {
+    "tipo": "madeira",
+    "x": -156.3,
+    "z": 75.5
+   },
+   {
+    "tipo": "madeira",
+    "x": -176.2,
+    "z": 9.8
+   },
+   {
+    "tipo": "madeira",
+    "x": -174.7,
+    "z": -169.7
+   },
+   {
+    "tipo": "madeira",
+    "x": 194.3,
+    "z": 80.3
+   },
+   {
+    "tipo": "madeira",
+    "x": -164,
+    "z": 63.3
+   },
+   {
+    "tipo": "madeira",
+    "x": 179.8,
+    "z": -18
    },
    {
     "tipo": "ferro",
-    "x": 192.6,
-    "z": 127.6
+    "x": -194.5,
+    "z": -110.9
    },
    {
     "tipo": "ferro",
-    "x": 155,
-    "z": 66.7
+    "x": 167.5,
+    "z": -178.2
    },
    {
     "tipo": "ferro",
-    "x": -101.7,
-    "z": -131.8
+    "x": 165.6,
+    "z": 45.2
    },
    {
     "tipo": "ferro",
-    "x": 157.3,
-    "z": -162
+    "x": 178.3,
+    "z": -164.7
    },
    {
     "tipo": "ferro",
-    "x": 67.7,
-    "z": -160.9
+    "x": -192.9,
+    "z": 28.3
    },
    {
     "tipo": "flor_lua",
-    "x": 164.7,
-    "z": 83.7
+    "x": 106.5,
+    "z": 163.3
    },
    {
     "tipo": "flor_lua",
-    "x": 164.9,
-    "z": 94.9
+    "x": -161.2,
+    "z": 121.8
    },
    {
     "tipo": "flor_lua",
-    "x": 127.8,
-    "z": 156.2
+    "x": 175.9,
+    "z": 11.6
    },
    {
     "tipo": "flor_lua",
-    "x": -123.9,
-    "z": -166.7
+    "x": -180.3,
+    "z": -59.2
    }
   ],
   "grupos": [],
@@ -12668,6 +12668,13 @@
     "texto": "Mural da Cúpula",
     "x": 58.6,
     "z": 49.6
+   },
+   {
+    "acao": "expedicao",
+    "alvo": "adamante",
+    "texto": "Entrar no Coração da Serra",
+    "x": -165.4,
+    "z": -172
    },
    {
     "acao": "comprarCasa",
@@ -12764,183 +12771,197 @@
     "acao": "bater",
     "alvo": 0,
     "texto": "Bater na porta",
-    "x": -75.4,
-    "z": 1
+    "x": -73.9,
+    "z": 1.3
    },
    {
     "acao": "bater",
     "alvo": 1,
     "texto": "Bater na porta",
-    "x": 40.4,
-    "z": 1.4
+    "x": 39.7,
+    "z": 1
    },
    {
     "acao": "bater",
     "alvo": 2,
     "texto": "Bater na porta",
-    "x": 115.7,
-    "z": 1.1
+    "x": 116.3,
+    "z": 1.2
    },
    {
     "acao": "bater",
     "alvo": 3,
     "texto": "Bater na porta",
-    "x": -110.5,
-    "z": 14.9
+    "x": -110.3,
+    "z": 15.2
    },
    {
     "acao": "bater",
     "alvo": 4,
     "texto": "Bater na porta",
-    "x": -37.2,
-    "z": 11.5
+    "x": -44.1,
+    "z": 11.3
    },
    {
     "acao": "bater",
     "alvo": 5,
     "texto": "Bater na porta",
-    "x": 37.8,
-    "z": 14.3
+    "x": 25.2,
+    "z": 15.2
    },
    {
     "acao": "bater",
     "alvo": 6,
     "texto": "Bater na porta",
-    "x": 112,
-    "z": 13.3
+    "x": 103.9,
+    "z": 12.4
    },
    {
     "acao": "bater",
     "alvo": 7,
     "texto": "Bater na porta",
-    "x": -109.5,
-    "z": 34.1
+    "x": -110.8,
+    "z": 34
    },
    {
     "acao": "bater",
     "alvo": 8,
     "texto": "Bater na porta",
-    "x": -38.4,
-    "z": 30.6
+    "x": -34.8,
+    "z": 30.8
    },
    {
     "acao": "bater",
     "alvo": 9,
     "texto": "Bater na porta",
-    "x": 52.2,
-    "z": 32.3
+    "x": 78.3,
+    "z": 30.3
    },
    {
     "acao": "bater",
     "alvo": 10,
     "texto": "Bater na porta",
-    "x": 104.2,
-    "z": 48.3
+    "x": -54.8,
+    "z": 47.3
    },
    {
     "acao": "bater",
     "alvo": 11,
     "texto": "Bater na porta",
-    "x": -86.2,
-    "z": 64.6
+    "x": -86.7,
+    "z": 64.1
    },
    {
     "acao": "bater",
     "alvo": 12,
     "texto": "Bater na porta",
-    "x": 34.1,
-    "z": 83.9
+    "x": 77.9,
+    "z": 80.8
    },
    {
     "acao": "bater",
     "alvo": 13,
     "texto": "Bater na porta",
-    "x": -98.4,
-    "z": -48
+    "x": -99.1,
+    "z": -48.1
    },
    {
     "acao": "bater",
     "alvo": 14,
     "texto": "Bater na porta",
-    "x": 109.5,
-    "z": -48.4
+    "x": 108.8,
+    "z": -48.3
    },
    {
     "acao": "bater",
     "alvo": 15,
     "texto": "Bater na porta",
-    "x": -76.1,
-    "z": -36.8
+    "x": -77.8,
+    "z": -36.4
    },
    {
     "acao": "bater",
     "alvo": 16,
     "texto": "Bater na porta",
-    "x": 23.7,
-    "z": -36.5
+    "x": 23.3,
+    "z": -36.6
    },
    {
     "acao": "bater",
     "alvo": 17,
     "texto": "Bater na porta",
-    "x": -76.9,
-    "z": -18.1
+    "x": -78,
+    "z": -17.8
    },
    {
     "acao": "bater",
     "alvo": 18,
     "texto": "Bater na porta",
-    "x": 13.6,
-    "z": -18
+    "x": -16.3,
+    "z": -17.8
    },
    {
     "acao": "bater",
     "alvo": 19,
     "texto": "Bater na porta",
-    "x": -41.2,
-    "z": -96
+    "x": 77.8,
+    "z": -18
    },
    {
     "acao": "bater",
     "alvo": 20,
     "texto": "Bater na porta",
-    "x": -59.8,
-    "z": -84.6
+    "x": -39.9,
+    "z": -96.4
    },
    {
     "acao": "bater",
     "alvo": 21,
     "texto": "Bater na porta",
-    "x": 55.4,
-    "z": -84.8
+    "x": -60.1,
+    "z": -84.5
    },
    {
     "acao": "bater",
     "alvo": 22,
     "texto": "Bater na porta",
-    "x": -61.7,
-    "z": -66
+    "x": 56.2,
+    "z": -84.9
    },
    {
     "acao": "bater",
     "alvo": 23,
     "texto": "Bater na porta",
-    "x": 55.4,
-    "z": -66.2
+    "x": -60.2,
+    "z": -66.4
    },
    {
     "acao": "bater",
     "alvo": 24,
     "texto": "Bater na porta",
-    "x": -47.3,
-    "z": 160
+    "x": 54.9,
+    "z": -66.1
    },
    {
     "acao": "bater",
     "alvo": 25,
     "texto": "Bater na porta",
-    "x": 29,
-    "z": 159.8
+    "x": -65.9,
+    "z": 159.6
+   },
+   {
+    "acao": "bater",
+    "alvo": 26,
+    "texto": "Bater na porta",
+    "x": 28.8,
+    "z": 160
+   },
+   {
+    "acao": "bater",
+    "alvo": 27,
+    "texto": "Bater na porta",
+    "x": 81.5,
+    "z": 159.7
    }
   ],
   "itens": [],
@@ -12952,7 +12973,7 @@
    },
    {
     "para": "ermo",
-    "x": -164,
+    "x": -188,
     "z": -200
    },
    {
@@ -12962,7 +12983,7 @@
    },
    {
     "para": "ishkar",
-    "x": 140,
+    "x": 166,
     "z": -200
    }
   ],
@@ -13016,16 +13037,31 @@
   "nos": [
    {
     "tipo": "gema",
+    "x": 18.7,
+    "z": -24.9
+   },
+   {
+    "tipo": "gema",
+    "x": -37.6,
+    "z": -69.2
+   },
+   {
+    "tipo": "gema",
+    "x": 8.1,
+    "z": -34.8
+   },
+   {
+    "tipo": "gema",
     "x": 86,
     "z": 8.7
    },
    {
-    "tipo": "gema",
+    "tipo": "prata",
     "x": -8.4,
     "z": -57.2
    },
    {
-    "tipo": "gema",
+    "tipo": "prata",
     "x": 12.3,
     "z": 9.7
    },
@@ -13040,67 +13076,49 @@
     "z": -8
    },
    {
-    "tipo": "prata",
+    "tipo": "erva",
     "x": -42.6,
     "z": -0.6
    },
    {
-    "tipo": "prata",
+    "tipo": "erva",
+    "x": 12.9,
+    "z": -48.9
+   },
+   {
+    "tipo": "erva",
+    "x": -8.2,
+    "z": 52.4
+   },
+   {
+    "tipo": "erva",
     "x": -19.9,
     "z": -28.5
    },
    {
-    "tipo": "prata",
+    "tipo": "flor_lua",
     "x": 102.4,
     "z": 14.6
    },
    {
-    "tipo": "erva",
+    "tipo": "flor_lua",
+    "x": -23.1,
+    "z": -51
+   },
+   {
+    "tipo": "flor_lua",
     "x": -23.4,
     "z": 63.5
-   },
-   {
-    "tipo": "erva",
-    "x": -15,
-    "z": -40.3
-   },
-   {
-    "tipo": "erva",
-    "x": 90.8,
-    "z": -8.3
-   },
-   {
-    "tipo": "flor_lua",
-    "x": 8.6,
-    "z": 31.8
-   },
-   {
-    "tipo": "flor_lua",
-    "x": -79.2,
-    "z": -13.4
-   },
-   {
-    "tipo": "flor_lua",
-    "x": -22.4,
-    "z": 54.1
    }
   ],
   "grupos": [
    {
     "tipos": [
-     "golem_mitral",
-     "lince_mitral"
-    ],
-    "x": -25.4,
-    "z": -67.3
-   },
-   {
-    "tipos": [
      "lince_mitral",
      "lince_mitral"
     ],
-    "x": 74.7,
-    "z": 4.3
+    "x": 86.1,
+    "z": -7.8
    },
    {
     "tipos": [
@@ -13109,8 +13127,8 @@
      "golem_mitral"
     ],
     "noite": true,
-    "x": 16.6,
-    "z": -18
+    "x": 8.1,
+    "z": 30
    }
   ],
   "inter": [
@@ -13153,7 +13171,7 @@
     "alvo": "jazida",
     "texto": "Entrar na Jazida do Primeiro Metal",
     "x": -34,
-    "z": -32.6
+    "z": -39.4
    }
   ],
   "itens": [],
@@ -13215,13 +13233,10 @@
    "nos": [
     "cogumelo",
     "cogumelo",
-    "gema",
-    "ferro",
     "cogumelo",
     "gema",
-    "cogumelo",
-    "cogumelo",
     "gema",
+    "cogumelo",
     "gema",
     "cogumelo",
     "gema",
@@ -13229,16 +13244,11 @@
     "cogumelo",
     "cogumelo",
     "gema",
-    "ferro",
-    "cogumelo",
-    "gema",
-    "cogumelo",
-    "cogumelo",
-    "gema",
     "gema",
     "cogumelo",
     "gema",
-    "cogumelo"
+    "cogumelo",
+    "gema"
    ]
   },
   "cripta": {
@@ -13250,21 +13260,13 @@
    "nos": [
     "cogumelo",
     "gema",
+    "gema",
+    "cogumelo",
+    "prata",
     "cogumelo",
     "gema",
     "gema",
-    "prata",
-    "ferro",
-    "prata",
-    "prata",
     "cogumelo",
-    "gema",
-    "cogumelo",
-    "gema",
-    "gema",
-    "prata",
-    "ferro",
-    "prata",
     "prata"
    ]
   },
@@ -13274,16 +13276,12 @@
     "bandido_besta"
    ],
    "nos": [
-    "carvao",
-    "carvao",
-    "carvao",
+    "ferro",
+    "ferro",
     "madeira",
-    "carvao",
-    "carvao",
-    "carvao",
-    "carvao",
-    "madeira",
-    "carvao"
+    "ferro",
+    "ferro",
+    "madeira"
    ]
   },
   "templo": {
@@ -13292,24 +13290,16 @@
     "afogado_xama"
    ],
    "nos": [
-    "gema",
-    "cogumelo",
-    "gema",
-    "flor_lua",
-    "flor_lua",
-    "cogumelo",
     "prata",
     "gema",
     "gema",
-    "gema",
-    "cogumelo",
-    "gema",
     "flor_lua",
     "flor_lua",
-    "cogumelo",
     "prata",
     "gema",
-    "gema"
+    "gema",
+    "flor_lua",
+    "flor_lua"
    ]
   },
   "cristal": {
@@ -13321,52 +13311,32 @@
    ],
    "nos": [
     "gema",
-    "ferro",
-    "gema",
-    "gema",
-    "gema",
-    "ferro",
     "prata",
     "prata",
     "gema",
-    "gema",
     "prata",
-    "ferro",
-    "prata",
-    "gema",
-    "prata",
-    "gema",
-    "prata",
-    "prata",
-    "prata",
-    "prata",
-    "gema",
-    "gema",
-    "prata",
-    "prata",
-    "gema",
-    "ferro",
-    "gema",
-    "gema",
     "gema",
     "ferro",
     "prata",
     "prata",
     "gema",
     "gema",
+    "ferro",
+    "gema",
     "prata",
+    "gema",
+    "prata",
+    "prata",
+    "gema",
+    "prata",
+    "gema",
     "ferro",
     "prata",
-    "gema",
-    "prata",
-    "gema",
-    "prata",
-    "prata",
-    "prata",
     "prata",
     "gema",
     "gema",
-    "prata",
+    "ferro",
+    "gema",
     "prata"
    ]
   },
@@ -13380,40 +13350,28 @@
    "nos": [
     "erva",
     "gema",
-    "madeira",
-    "gema",
-    "gema",
-    "gema",
-    "cogumelo",
-    "flor_lua",
-    "madeira",
-    "gema",
-    "cogumelo",
-    "cogumelo",
-    "gema",
-    "gema",
     "erva",
-    "madeira",
-    "madeira",
+    "cogumelo",
     "gema",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "erva",
+    "erva",
     "erva",
     "gema",
-    "madeira",
-    "gema",
-    "gema",
-    "gema",
-    "cogumelo",
-    "flor_lua",
-    "madeira",
-    "gema",
-    "cogumelo",
-    "cogumelo",
-    "gema",
-    "gema",
     "erva",
-    "madeira",
-    "madeira",
-    "gema"
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "gema",
+    "cogumelo",
+    "cogumelo",
+    "erva",
+    "erva"
    ]
   },
   "luar": {
@@ -13423,29 +13381,19 @@
    ],
    "nos": [
     "flor_lua",
-    "prata",
-    "prata",
-    "prata",
-    "prata",
-    "flor_lua",
-    "flor_lua",
-    "prata",
     "gema",
-    "flor_lua",
-    "gema",
-    "flor_lua",
-    "prata",
-    "flor_lua",
-    "prata",
-    "prata",
     "prata",
     "prata",
     "flor_lua",
     "flor_lua",
+    "flor_lua",
     "prata",
-    "gema",
     "flor_lua",
     "gema",
+    "prata",
+    "prata",
+    "flor_lua",
+    "flor_lua",
     "flor_lua",
     "prata"
    ]
@@ -13459,19 +13407,15 @@
    ],
    "nos": [
     "ferro",
-    "prata",
-    "carvao",
     "ferro",
     "carvao",
     "prata",
-    "prata",
     "ferro",
-    "prata",
-    "carvao",
+    "ferro",
     "ferro",
     "carvao",
     "prata",
-    "prata"
+    "ferro"
    ]
   },
   "poco": {
@@ -13485,26 +13429,18 @@
     "gema",
     "prata",
     "gema",
+    "gema",
     "prata",
     "gema",
-    "gema",
     "cogumelo",
-    "gema",
-    "gema",
-    "cogumelo",
-    "ferro",
     "cogumelo",
     "gema",
     "prata",
     "gema",
+    "gema",
     "prata",
     "gema",
-    "gema",
-    "cogumelo",
-    "gema",
-    "gema",
-    "cogumelo",
-    "ferro"
+    "cogumelo"
    ]
   },
   "nascente": {
@@ -13517,31 +13453,19 @@
    "nos": [
     "cogumelo",
     "gema",
-    "cogumelo",
-    "prata",
-    "cogumelo",
-    "cobre",
-    "cobre",
-    "cogumelo",
     "gema",
-    "cogumelo",
     "cogumelo",
     "flor_lua",
-    "cobre",
+    "gema",
+    "cogumelo",
     "cogumelo",
     "cogumelo",
     "gema",
-    "cogumelo",
-    "prata",
-    "cogumelo",
-    "cobre",
-    "cobre",
-    "cogumelo",
     "gema",
-    "cogumelo",
     "cogumelo",
     "flor_lua",
-    "cobre",
+    "gema",
+    "cogumelo",
     "cogumelo"
    ]
   },
@@ -13554,33 +13478,25 @@
    ],
    "nos": [
     "cobre",
-    "prata",
-    "prata",
     "gema",
-    "prata",
-    "prata",
-    "prata",
-    "gema",
-    "prata",
-    "cobre",
-    "gema",
-    "gema",
-    "prata",
     "ferro",
+    "ferro",
+    "ferro",
+    "gema",
     "cobre",
-    "prata",
-    "prata",
     "gema",
-    "prata",
-    "prata",
-    "prata",
-    "gema",
+    "ferro",
     "prata",
     "cobre",
     "gema",
+    "ferro",
+    "ferro",
+    "ferro",
     "gema",
-    "prata",
-    "ferro"
+    "cobre",
+    "gema",
+    "ferro",
+    "prata"
    ]
   },
   "geleira": {
@@ -13592,26 +13508,20 @@
    "nos": [
     "flor_lua",
     "prata",
-    "prata",
-    "flor_lua",
     "gema",
-    "prata",
-    "gema",
-    "prata",
+    "flor_lua",
+    "esmeralda",
+    "esmeralda",
     "flor_lua",
     "prata",
     "flor_lua",
-    "flor_lua",
-    "prata",
-    "prata",
-    "flor_lua",
-    "gema",
     "prata",
     "gema",
-    "prata",
     "flor_lua",
-    "prata",
-    "flor_lua"
+    "esmeralda",
+    "esmeralda",
+    "flor_lua",
+    "prata"
    ]
   },
   "tempestade": {
@@ -13622,27 +13532,17 @@
     "lince_raio"
    ],
    "nos": [
-    "gema",
+    "cobre",
+    "prata",
+    "prata",
     "cobre",
     "cobre",
     "cobre",
-    "gema",
     "cobre",
-    "gema",
-    "gema",
-    "cobre",
-    "gema",
-    "cobre",
-    "gema",
+    "prata",
+    "prata",
     "cobre",
     "cobre",
-    "cobre",
-    "gema",
-    "cobre",
-    "gema",
-    "gema",
-    "cobre",
-    "gema",
     "cobre"
    ]
   },
@@ -13655,35 +13555,17 @@
    ],
    "nos": [
     "cobre",
-    "ferro",
-    "prata",
-    "ferro",
+    "cobre",
     "ferro",
     "cobre",
-    "prata",
     "ferro",
     "cobre",
     "cobre",
-    "ferro",
-    "ferro",
-    "ferro",
-    "prata",
-    "prata",
     "cobre",
     "ferro",
-    "prata",
-    "ferro",
-    "ferro",
-    "cobre",
-    "prata",
-    "ferro",
-    "cobre",
     "cobre",
     "ferro",
-    "ferro",
-    "ferro",
-    "prata",
-    "prata"
+    "cobre"
    ]
   },
   "breu": {
@@ -13699,20 +13581,20 @@
     "cogumelo",
     "prata",
     "gema",
+    "cogumelo",
+    "cogumelo",
     "gema",
     "prata",
     "cogumelo",
-    "gema",
-    "cogumelo",
     "cogumelo",
     "cogumelo",
     "cogumelo",
     "prata",
     "gema",
-    "gema",
-    "prata",
+    "cogumelo",
     "cogumelo",
     "gema",
+    "prata",
     "cogumelo"
    ]
   },
@@ -13726,34 +13608,51 @@
    "nos": [
     "gema",
     "gema",
-    "ferro",
-    "ferro",
-    "ferro",
     "prata",
-    "gema",
-    "prata",
-    "ferro",
-    "ferro",
-    "gema",
     "carvao",
-    "prata",
-    "gema",
-    "gema",
-    "gema",
-    "gema",
-    "ferro",
-    "ferro",
     "ferro",
     "prata",
     "gema",
-    "prata",
-    "ferro",
     "ferro",
     "gema",
+    "gema",
+    "prata",
     "carvao",
+    "ferro",
     "prata",
     "gema",
-    "gema"
+    "ferro"
+   ]
+  },
+  "adamante": {
+   "bichos": [
+    "golem_rubro",
+    "cavador",
+    "vidente_ima",
+    "aranha_ima",
+    "roi_ferro"
+   ],
+   "nos": [
+    "prata",
+    "esmeralda",
+    "adamantina",
+    "esmeralda",
+    "esmeralda",
+    "adamantina",
+    "adamantina",
+    "adamantina",
+    "ferro",
+    "adamantina",
+    "prata",
+    "esmeralda",
+    "adamantina",
+    "esmeralda",
+    "esmeralda",
+    "adamantina",
+    "adamantina",
+    "adamantina",
+    "ferro",
+    "adamantina"
    ]
   },
   "jazida": {
@@ -13761,28 +13660,16 @@
     "golem_mitral",
     "mineiro_mitral",
     "cantor_mitral",
-    "lince_mitral"
+    "boneco_mira",
+    "lince_mitral",
+    "escudeiro_mitral"
    ],
    "nos": [
     "gema",
     "mithril",
-    "prata",
-    "ferro",
     "mithril",
     "mithril",
     "gema",
-    "prata",
-    "mithril",
-    "mithril",
-    "mithril",
-    "gema",
-    "mithril",
-    "prata",
-    "ferro",
-    "mithril",
-    "mithril",
-    "gema",
-    "prata",
     "mithril",
     "mithril",
     "mithril"

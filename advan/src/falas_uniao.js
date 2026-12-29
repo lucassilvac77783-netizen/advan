@@ -46,7 +46,7 @@ export const RESPOSTAS_U = {
   'Cada povo ergueu uma torre no palácio, e cada um jura que a sua é a mais alta. A Halla mediu. Não quer contar.': 'E você, qual acha?|A que tem sombra na hora do meu almoço.',
   'Das treze às vinte, os quatro reis e as quatro rainhas sentam na Cúpula. O resto do dia o palácio é de quem quiser passear.': 'Qualquer pessoa entra?|Qualquer uma. Limpe os pés, que o rei anão repara.',
   'Minha mãe veio carregando pedra. Eu vim carregando pão. Minha filha só carrega livro. Está dando certo.': 'E a neta vai carregar o quê?|Nada, tomara. Vai só passear.',
-  'O aqueduto é élfico, a água é da serra anã, a bacia é lagarta e a conta é nossa.': 'E vale o preço?|Beba um gole e me diga.',
+  'A fonte é élfica, a água é da serra anã, a bacia é lagarta e a conta é nossa.': 'E vale o preço?|Beba um gole e me diga.',
   'No dia da primeira feira ninguém sabia o preço de nada na moeda do outro. Trocamos chapéus. Tenho um chapéu anão até hoje.': 'Serve em você?|Serve de vaso. A planta adora.',
   'Se você for querido nos quatro reinos, a Cúpula acaba sabendo seu nome. Aí é melhor já ter jantado.': 'Por quê?|Porque eles não pedem favor pequeno.',
   'O mural da praça conta o que a Cúpula decidiu. Quem lê cedo compra barato.': 'E quem lê tarde?|Conversa comigo na fila.',

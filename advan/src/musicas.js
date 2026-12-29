@@ -2,7 +2,6 @@
 // ac = jeito do acompanhamento, i = instrumento dele, pad = cama de cordas ou coro, bat = batida do compasso.
 // forma: A e B são as partes; letra minúscula toca a parte sem a melodia. As antigas guardam tudo em ac e m.
 export const TEMAS = {
-  titulo: { bpm: 84, c: 3, mel: 'caixinha', arp: 'harpa', pad: .5, ac: 'Dm Dm Gm A Dm Bb A A Dm C Bb A Gm A Dm Dm', m: 'D5:2 F5|A5:2 G5:.5 F5:.5|G5 Bb4 D5|C#5:2 E5|F5 D5 A4|Bb4:1.5 D5:.5 F5|E5:2 D5|C#5:3|D5 F5 A5|G5:2 E5|F5 D5 Bb4|A4:2 C#5|D5 Bb4 G4|A4 C#5 E5|D5:3|-:3' },
   vila: { bpm: 94, c: 3, mel: 'flauta', arp: 'harpa', pad: .35, ac: 'F C Dm Bb F C Bb C F C Dm Am Bb F C F', m: 'A4 C5 F5|E5:2 C5|D5 F5 A5|G5:1.5 F5:.5 D5|C5 F5 A4|C5:2 G4|Bb4 D5 F5|E5:3|A5 F5 C5|G5:2 E5|F5 D5 A4|C5:2 E5|D5 F5 Bb5|A5:1.5 G5:.5 F5|E5 G5 C5|F5:3' },
   estrada: { bpm: 106, c: 4, mel: 'flauta', arp: 'harpa', pad: .3, tam: 1, ac: 'G D Em C G D C D Em C G D Em C D G', m: 'G4 B4 D5 B4|A4:1.5 B4:.5 A4 F#4|G4 B4 E5:2|D5 C5 B4 G4|B4 D5 G5 F#5:.5 E5:.5|D5:2 A4:2|C5 E5 D5 B4|A4:4|E5:1.5 F#5:.5 G5 B5|A5 G5 E5:2|D5 B4 G4 B4|A4:3 B4|G5 F#5 E5 B4|C5 E5 G5 E5|F#5 D5 A4 C5|B4:4' },
   capital: { bpm: 128, c: 3, mel: 'acordeao', arp: 'cordaCurta', pad: .4, ac: 'C G Am F C F G G C E Am F Dm G C C', m: 'E5 G5 C6|B5:2 G5|C6 A5 E5|F5:2 A5|G5 E5 C5|A5 F5 C5|D5 E5 F5|G5:3|C6 B5 C6|G#5:2 B5|A5 E5 C5|F5:2 E5|D5 F5 A5|G5 B4 D5|C5:2 E5|C5:3' },

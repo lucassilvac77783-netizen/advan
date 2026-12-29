@@ -20,14 +20,15 @@ export const COMODOS = {
   cozinha: { nome: 'Cozinha', lado: 'o', laje: true, parede: '#c9b78c', piso: '#b9a68a', roda: '#5f7a6a', desc: 'Fogão, pia e mesa. Dá para cozinhar em casa.',
     moveis: [['fogao', -.28, 'n'], ['pia', .06, 'n'], ['armario_cozinha', .36, 'n'], ['panelas', .06, 'n'], ['mesa', -.06, .14], ['cadeira', -.06, .14, 0, -.8, 0], ['cadeira', -.06, .14, 0, .8, 2]],
     grande: [['fogao', -.28, 'n'], ['pia', .06, 'n'], ['armario_cozinha', .36, 'n'], ['panelas', .06, 'n'], ['mesa_farta', -.06, .12], ...[-.6, .6].flatMap((x) => [['cadeira', -.06, .12, x, -.88, 0], ['cadeira', -.06, .12, x, .88, 2]])] },
-  sala: { nome: 'Sala de estar', lado: 'l', parede: '#7f8a72', piso: '#8a6446', roda: '#e6d8bc', desc: 'Lareira, sofá e lugar para receber gente.',
-    moveis: [['lareira', 0, 'n'], ['tapete', 0, .02], ['sofa', 0, .2, 0, 0, 2], ['poltrona', .3, -.04, 0, 0, 3], ['estante', -.33, 'n'], ['planta', .4, 'n'], ['quadro', .28, 'n']] },
+  // no arquivo salvo o cômodo da direita se chama "sala" desde a 0.5; hoje ele é o quarto, e a sala é o cômodo grande
+  sala: { nome: 'Quarto', lado: 'l', parede: '#7f8a72', piso: '#8a6446', roda: '#e6d8bc', desc: 'A cama vai para lá, com guarda-roupa. O cômodo grande vira a sala, com lareira e sofá.',
+    moveis: [['guarda', -.3, 'n'], ['planta', .4, 'n'], ['quadro', .28, 'n']] },
   banho: { nome: 'Banheiro', lado: 'n', eixo: -1, laje: true, parede: '#a9c0c0', xadrez: '#5f7f88', piso: '#e6e0d2', roda: '#f0ebe0', desc: 'Banheira de pés, pia e uma casinha com porta. Quem toma banho agrada mais.',
     moveis: [['banheira', -.22, 'n'], ['lavatorio', .16, 'n'], ['espelho', .16, 'n'], ['latrina', .38, 'n'], ['toalheiro', -.42, .2, 0, 0, 1]] },
   pets: { nome: 'Canto dos companheiros', lado: 'n', eixo: 1, parede: '#b9a06a', piso: '#a5805a', roda: '#7a5a3a', desc: 'Ninhos, comedouro e arranhador. Mais bichos podem ficar em casa.',
     moveis: [['ninho', -.34, 'n'], ['ninho', -.06, 'n'], ['arranhador', .22, 'n'], ['caixa_brinquedo', .4, 'n'], ['comedouro', -.36, .22]] },
 };
-export const NOME_COMODO = { principal: 'Quarto', ...Object.fromEntries(Object.entries(COMODOS).map(([k, c]) => [k, c.nome])) };
+export const NOME_COMODO = { principal: 'Sala', ...Object.fromEntries(Object.entries(COMODOS).map(([k, c]) => [k, c.nome])) };
 export const precoObra = (id, k) => PLANTAS[id].obra?.[k] || 0;
 
 /** todos os cômodos abertos: { id, x, z, l, p, d } (d: a porta, medida ao longo da parede do principal) */
@@ -73,8 +74,20 @@ export function abrirComodo(M, id, C, k, guardadas) {
   C.com[k] = Math.round(melhor.d * 100) / 100; const out = { arredou: [], guardou: [] }, R = comodosDe(id, C.com), main = R[0], fx = passagens(id, C.com);
   const poe = (m, alvo) => { const x0 = m.x, z0 = m.z; let b = null; for (let i = 0; i <= 60; i++) for (let j = -40; j <= 40; j++) for (const s of i ? [-1, 1] : [1]) { const q = encaixa(M, alvo, { ...m, x: x0 + s * i * .25, z: z0 + j * .25 }), v = Math.abs(q.x - x0) + Math.abs(q.z - z0) * 3; if ((!b || v < b.v) && cabeAqui(M, id, { com: C.com, moveis: C.moveis.filter((o) => o !== m) }, q, fx)) b = { v, x: q.x, z: q.z }; } if (b) { m.x = b.x; m.z = b.z; } return !!b; };
   for (const m of [...C.moveis]) if (tampa(M, fx.slice(1), m)) { if (poe(m, main)) out.arredou.push(M[m.tipo].nome); else { C.moveis.splice(C.moveis.indexOf(m), 1); guardadas.push({ tipo: m.tipo, cor: m.cor }); out.guardou.push(M[m.tipo].nome); } }
-  const q = R.find((o) => o.id === k); for (const [tipo, x, z, dx = 0, dz = 0, ry = 0] of (pl.completa && COMODOS[k].grande) || COMODOS[k].moveis) { const m = { tipo, x: q.x + x * q.l + dx, z: z === 'n' ? -99 : q.z + z * q.p + dz, ry, comodo: undefined }; delete m.comodo; encaixa(M, q, m); if (cabeAqui(M, id, C, m, fx) || poe(m, q)) C.moveis.push(m); else guardadas.push({ tipo }); }
+  const mobilia = (l, q) => { for (const [tipo, x, z, dx = 0, dz = 0, ry = 0] of l) { if (tipo === 'guarda' && C.moveis.some((m) => m.tipo === tipo)) continue; const m = { tipo, x: q.x + x * q.l + dx, z: z === 'n' ? -99 : q.z + z * q.p + dz, ry }; encaixa(M, q, m); if (cabeAqui(M, id, C, m, fx) || poe(m, q)) C.moveis.push(m); else guardadas.push({ tipo }); } };
+  if (k === 'sala') { C.quarto = 1; mudaDe(M, id, C, DORME, R[0], R.find((o) => o.id === k)); }
+  mobilia((pl.completa && COMODOS[k].grande) || COMODOS[k].moveis, R.find((o) => o.id === k)); if (k === 'sala') mobilia(ESTAR, R[0]);
   return out;
 }
+/** o que é de quarto e o que é de sala */
+const DORME = (m, d) => d.uso?.[0] === 'dormir' || d.uso?.[0] === 'roupas', DESCANSA = (m) => /^(sofa|poltrona|cadeirao|lareira|tapete|estante|piano)/.test(m.tipo), ESTAR = [['lareira', 0, 'n'], ['tapete', 0, .06], ['sofa', 0, .24, 0, 0, 2], ['poltrona', .28, .06, 0, 0, 3], ['estante', -.33, 'n']];
+/** leva os móveis de um tipo de um cômodo para outro. O que não couber fica onde estava */
+function mudaDe(M, id, C, quais, de, para) {
+  const R = comodosDe(id, C.com), fx = passagens(id, C.com), l = C.moveis.filter((m) => quais(m, M[m.tipo]) && acha(R, m.x, m.z).id === de.id).sort((a, b) => M[b.tipo].t[0] * M[b.tipo].t[1] - M[a.tipo].t[0] * M[a.tipo].t[1]); C.moveis = C.moveis.filter((m) => !l.includes(m));
+  for (const m of l) { let b = null; const gira = m.ry % 2 ? [m.ry, 0] : [m.ry, 1]; for (const ry of gira) { for (let x = para.x - para.l / 2; x <= para.x + para.l / 2; x += .25) for (let z = para.z - para.p / 2; z <= para.z + para.p / 2; z += .25) { const q = encaixa(M, para, { ...m, ry, x, z }), fundo = quais === DORME || /^(lareira|estante|piano)/.test(m.tipo), v = fundo ? (q.z - para.z + para.p / 2) * 2 + Math.abs(q.x - para.x) * .5 : Math.hypot(q.x - para.x, q.z - para.z - .8); if ((!b || v < b.v) && cabeAqui(M, id, C, q, fx)) b = { v, x: q.x, z: q.z, ry }; } if (b) break; } if (b) Object.assign(m, { x: b.x, z: b.z, ry: b.ry }); C.moveis.push(m); }
+}
+/** casa de antes da 2.3: a cama ia no cômodo grande e o sofá no pequeno. Troca os dois, uma vez só */
+export function trocaQuarto(M, id, C, guardadas = []) { if (C.quarto || C.com?.sala == null) return false; C.quarto = 1; const R = comodosDe(id, C.com), a = R[0], b = R.find((r) => r.id === 'sala'), tira = C.moveis.filter((m) => DESCANSA(m) && acha(R, m.x, m.z).id === 'sala'), fica = C.moveis.filter((m) => !tira.includes(m)); C.moveis = fica; mudaDe(M, id, C, DORME, a, b); C.moveis.push(...tira); mudaDe(M, id, C, DESCANSA, b, a); const fx = passagens(id, C.com);
+  for (const m of tira) if (!cabeAqui(M, id, C, m, fx)) { C.moveis.splice(C.moveis.indexOf(m), 1); guardadas.push({ tipo: m.tipo, cor: m.cor }); } return true; }
 /** casa que já vem completa: abre o que faltar */
 export function completar(M, id, C, guardadas) { const o = { arredou: [], guardou: [] }; if (PLANTAS[id].completa) for (const k of Object.keys(COMODOS)) { const r = abrirComodo(M, id, C, k, guardadas); if (r) { o.arredou.push(...r.arredou); o.guardou.push(...r.guardou); } } return o; }

@@ -1,7 +1,7 @@
 // Paredes das masmorras: todo ponto onde se para tem pedra na frente, e de lugar nenhum se vê o chão que fica atrás delas.
 // Uso: node testes/paredes.cjs [tipo ...] (FOTO=<pasta> guarda o pior quadro de cada uma)
 const { abre } = require('./apoio/abre.cjs'), fs = require('fs'), src = fs.readFileSync(__dirname + '/fisica.cjs', 'utf8'), arma = 'espada', so = 'npc', base = eval('(' + src.match(/const save = (\{.*?\});\n/)[1] + ')');
-const TODAS = ['caverna', 'mina', 'mata', 'ninho', 'cristal', 'raizes', 'poco', 'forja', 'cripta', 'forte', 'templo', 'labirinto', 'luar', 'geleira', 'tempestade', 'relogio', 'breu', 'trono', 'jazida'], l = process.argv.slice(2).length ? process.argv.slice(2) : TODAS;
+const TODAS = ['caverna', 'mina', 'mata', 'ninho', 'cristal', 'raizes', 'poco', 'forja', 'cripta', 'forte', 'templo', 'labirinto', 'luar', 'geleira', 'tempestade', 'relogio', 'breu', 'trono', 'adamante', 'jazida'], l = process.argv.slice(2).length ? process.argv.slice(2) : TODAS;
 (async () => {
   const { p, fim, erros } = await abre({ w: 480, h: 270, save: base }); await p.addScriptTag({ path: __dirname + '/apoio/bot.js' }); await p.waitForSelector('[data-v=continuar]'); await p.locator('[data-v=continuar]').click(); await p.waitForFunction(() => ADVAN.jogando && !ADVAN.trocando, null, { timeout: 60000 }); let ruins = 0;
   for (const tipo of l) {

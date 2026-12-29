@@ -54,7 +54,7 @@ export function bolaDe(reg, o) {
 }
 /** manda para a placa de vídeo, uma por vez, as imagens e as malhas que só seriam enviadas ao entrar na vista: tudo junto daria um tranco */
 const simples = new T.MeshBasicMaterial(), plano = new T.PlaneGeometry(), ponto = new T.WebGLRenderTarget(1, 1), cenaSobe = new T.Scene(), camSobe = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-function sobe(r, g) { const m = new T.Mesh(g, simples), a = r.getRenderTarget(), s = r.shadowMap.needsUpdate, { start, count } = g.drawRange; g.setDrawRange(0, 3); m.frustumCulled = false; cenaSobe.add(m); r.shadowMap.needsUpdate = false; r.setRenderTarget(ponto); try { r.render(cenaSobe, camSobe); } finally { g.setDrawRange(start, count); r.setRenderTarget(a); r.shadowMap.needsUpdate = s; m.removeFromParent(); } }
+export function sobe(r, g) { const m = new T.Mesh(g, simples), a = r.getRenderTarget(), s = r.shadowMap.needsUpdate, { start, count } = g.drawRange; g.setDrawRange(0, 3); m.frustumCulled = false; cenaSobe.add(m); r.shadowMap.needsUpdate = false; r.setRenderTarget(ponto); try { r.render(cenaSobe, camSobe); } finally { g.setDrawRange(start, count); r.setRenderTarget(a); r.shadowMap.needsUpdate = s; m.removeFromParent(); } }
 /** a pintura do chão é grande: o lugar dela é reservado e a imagem vai em faixas */
 function* sobePintura(r, t) {
   if (r.properties.get(t).__webglTexture) return; const c = t.image, { width: W, height: H } = c, g = c.getContext('2d'), gl = r.getContext(), st = r.state, fim = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { r.initTexture(t); } finally { t.source.dataReady = true; } yield;
@@ -88,16 +88,16 @@ export function adianta(J) { rumo.vx = rumo.vz = 0; segue(J, 0); for (const f of
 const poe = (g, x, z) => { g.position.set(x, 0, z); g.updateMatrix(); g.matrixAutoUpdate = false; g.updateMatrixWorld(true); }, F = new T.Frustum(), M4 = new T.Matrix4(), CX = new T.Box3();
 /** esse pedaço de mundo está na frente da câmera? */
 const naVista = (J, x, z, t) => { const c = J.cam.c; c.updateMatrixWorld(); F.setFromProjectionMatrix(M4.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)); CX.min.set(x - t.l / 2, -12, z - t.p / 2); CX.max.set(x + t.l / 2, 34, z + t.p / 2); return F.intersectsBox(CX); };
-/** quais cidades e quais cascas entram em cena vistas desse ponto. Quem já está em cena só sai bem depois de sumir no horizonte. calma: cidade pronta que ainda está à vista espera a câmera virar */
-function elenco(J, reg, p, calma) {
+/** quais cidades e quais cascas entram em cena vistas desse ponto. Quem já está em cena só sai bem depois de sumir no horizonte. calma: cidade pronta que ainda está à vista espera a câmera virar. aosPoucos: com o jogo andando, quem não está pronto espera a obra (passoObra) em vez de parar tudo para nascer agora; só não espera quem já está em cima da divisa */
+function elenco(J, reg, p, calma, aosPoucos) {
   const [X, Z] = onde(J, p), far = vista(J), l = [], c = [], sub = reg.terra.sub, porta = sub && Math.hypot(X - reg.terra.porta[0], Z - reg.terra.porta[1]); for (const id of IDS) {
-    if (id === reg.id) continue; const t = TERRAS[id]; if (sub && porta > (reg.vizs?.length ? 34 : 30)) continue; if (t.sub) { if (t.sub === reg.id && foraDe(t, X, Z) < (J.mundos.get(id)?.grupo.parent ? 40 : 34) && (J.mundos.has(id) || foraDe(t, X, Z) < 14)) l.push(id); continue; } const d = foraDe(t, X, Z), ja = !!J.mundos.get(id)?.grupo.parent, cj = !!cascaPronta(id)?.grupo.parent; if (d < far + (cj ? LARGO + 60 : LARGO)) { if (cj || cascaPronta(id) || d < far + 60) c.push(id); } if (d > far + (ja ? 45 : 10)) continue;
-    if (ja || d < JUNTO || (J.mundos.has(id) && !(calma && d > 60 && d < far * .92 && naVista(J, t.x - reg.terra.x, t.z - reg.terra.z, t)))) l.push(id);
+    if (id === reg.id) continue; const t = TERRAS[id]; if (sub && porta > (reg.vizs?.length ? 34 : 30)) continue; if (t.sub) { if (t.sub === reg.id && foraDe(t, X, Z) < (J.mundos.get(id)?.grupo.parent ? 40 : 34) && (J.mundos.has(id) || foraDe(t, X, Z) < 14)) l.push(id); continue; } const d = foraDe(t, X, Z), ja = !!J.mundos.get(id)?.grupo.parent, cj = !!cascaPronta(id)?.grupo.parent; if (d < far + (cj ? LARGO + 60 : LARGO)) { if (cj || cascaPronta(id) || d < (aosPoucos ? 40 : far + 60)) c.push(id); } if (d > far + (ja ? 45 : 10)) continue;
+    if (ja || d < (aosPoucos && !J.mundos.has(id) ? 10 : JUNTO) || (J.mundos.has(id) && !(calma && d > 60 && d < far * .92 && naVista(J, t.x - reg.terra.x, t.z - reg.terra.z, t)))) l.push(id);
   } return [l, c];
 }
 /** põe em cena o que está perto e tira o que ficou longe. so: apenas a terra em volta, sem as outras cidades */
-export function vizinhar(J, reg, p, so, calma) {
-  if (!reg.terra) { reg.vizs = []; reg.viz = null; reg.cascas = []; for (const id of IDS) cascaPronta(id)?.grupo.removeFromParent(); return; } poe(reg.grupo, 0, 0); const [l, c] = elenco(J, reg, p, calma), aqui = reg.terra;
+export function vizinhar(J, reg, p, so, calma, aosPoucos = calma) {
+  if (!reg.terra) { reg.vizs = []; reg.viz = null; reg.cascas = []; for (const id of IDS) cascaPronta(id)?.grupo.removeFromParent(); return; } poe(reg.grupo, 0, 0); const [l, c] = elenco(J, reg, p, calma, aosPoucos), aqui = reg.terra;
   reg.vizs = so ? [] : l.map((id) => { const b = mundo(J, id), x = TERRAS[id].x - aqui.x, z = TERRAS[id].z - aqui.z; if (!b.grupo.parent) J.cena.add(b.grupo); poe(b.grupo, x, z); J.coletas.montar(b); J.amb.pintar(b); return { id, x, z, reg: b }; });
   reg.cascas = [...(aqui.sub ? [] : [reg.id]), ...c].map((id) => { const C = casca(J, id), x = TERRAS[id].x - aqui.x, z = TERRAS[id].z - aqui.z; if (!C.grupo.parent) J.cena.add(C.grupo); C.miolando(id !== reg.id && !reg.vizs.some((v) => v.id === id)); poe(C.grupo, x, z); J.amb.pintar(C); return { id, x, z, reg: C }; });
   for (const r of [reg, ...reg.vizs.map((v) => v.reg)]) if (r.festa) r.festa.visible = !!festaDoDia(J.S.dia);
@@ -106,7 +106,7 @@ export function vizinhar(J, reg, p, so, calma) {
 }
 /** de tempos em tempos: alguma cidade chegou perto, ficou pronta ou sumiu no horizonte? Devolve se a cena mudou */
 export function revisa(J) {
-  const reg = J.reg; if (!reg?.terra || J.trocando) return false; const [l, c] = elenco(J, reg, undefined, true), chave = (a) => [...a].sort().join(); if (chave(l) === chave(reg.vizs.map((v) => v.id)) && chave(c) === chave(reg.cascas.map((v) => v.id).filter((id) => id !== reg.id))) return false; vizinhar(J, reg, undefined, false, true); J._pecas(); J._esconde(1); return true;
+  const reg = J.reg; if (!reg?.terra || J.trocando) return false; const [l, c] = elenco(J, reg, undefined, true, true), chave = (a) => [...a].sort().join(); if (chave(l) === chave(reg.vizs.map((v) => v.id)) && chave(c) === chave(reg.cascas.map((v) => v.id).filter((id) => id !== reg.id))) return false; vizinhar(J, reg, undefined, false, true); J._pecas(); J._esconde(1); return true;
 }
 /** a vizinha que interessa agora (gente, bichos): a mais perto. Só troca de uma para a outra com folga de uns passos */
 export function maisPerto(J, reg = J.reg, p = J.jog) {
@@ -115,9 +115,9 @@ export function maisPerto(J, reg = J.reg, p = J.jog) {
 }
 /** o jogador entrou no terreno de outra região: ela vira a atual e tudo muda de origem no mesmo quadro */
 export function atravessar(J, id) {
-  const a = J.reg, S = J.S, j = J.jog; if (!a.vizs.some((q) => q.id === id)) vizinhar(J, a); const v = a.vizs.find((q) => q.id === id); if (!v) return; const b = v.reg, x = -v.x, z = -v.z; if (j.coleta) j.pararColeta(); a.viz = b; a.vizinha = v;
+  const a = J.reg, S = J.S, j = J.jog; if (!a.vizs.some((q) => q.id === id)) { mundo(J, id); vizinhar(J, a, undefined, false, false, true); } const v = a.vizs.find((q) => q.id === id); if (!v) return; const b = v.reg, x = -v.x, z = -v.z; if (j.coleta) j.pararColeta(); a.viz = b; a.vizinha = v;
   j.x += x; j.z += z; J.cam.alvo.x += x; J.cam.alvo.z += z; J.cam.c.position.x += x; J.cam.c.position.z += z; J.fx.desloca(x, z); J.luta.desloca(x, z); J.monta?.desloca?.(x, z); if (b.semVoo) J.monta?.pousaJa?.(); J.vida.chegar(b, x, z);
-  S.regiao = id; J.reg = J.reg2 = b; vizinhar(J, b); const nova = !S.visitou[id]; S.visitou[id] = true;
+  S.regiao = id; J.reg = J.reg2 = b; vizinhar(J, b, undefined, false, false, true); const nova = !S.visitou[id]; S.visitou[id] = true;
   J.gente.trocar(a, b, x, z); J.coletas.chegar(b); J.amb.regiao(b, true); J.interDe(b); J._pecas(); J._esconde(1); J.inter = null; J.tm = 0; j._poe(); if (nova) J.ganhaXp(40); J.missoes.evento('chegar', id); J.mudou(); J._portao(); if (id === 'marco') J.baloes.chegouMarco(); else J.baloes.chegouElfos(id); J._anuncia();
 }
 

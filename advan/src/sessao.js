@@ -1,6 +1,7 @@
 // A sessão da Cúpula ao vivo: a porta que abre às treze, os debates em voz alta, a plateia que reage, o púlpito do povo e o que muda no mundo.
 import { conversa, emSessao, emDia, decide, efeito, opina, opinou, jaDecidiu, pautaDoDia, valendo, ABRE, FECHA } from './cupula.js';
 import { PLATEIA } from './falas_cupula.js';
+import { SAI_24 } from './falas_24.js';
 import { rep, mudaRep, CIDADES } from './memoria.js';
 import { abreIlha } from './lugares.js';
 import { refazMar } from './passagem.js';
@@ -43,14 +44,14 @@ export class Sessao {
   /** a sessão abriu ou fechou com o jogador no palácio */
   _vira(on) {
     const J = this.J, G = J.gente; this.on = on; J.som.toca('sino', .9); if (on) { this.fila = []; this.t = 9; J.ui.titulao('Cúpula Real Internacional', 'As coroas vão subir. A porta do fundo está aberta'); if (!G.gen) G.gen = G._plateia(this.reg); return; }
-    this.fila = []; J.ui.dica('Sessão encerrada. As coroas voltam amanhã, às treze'); const p = this.reg.planta_.p / 2 - .95; G.l.filter((g) => g.plateia).forEach((g, i) => J.depois(1 + i * .5, () => { if (G.l.includes(g) && !g.falando) G._vai(g, { x: 0, z: p, ry: 0 }, true); }));
+    this.fila = []; J.ui.dica('Sessão encerrada. As coroas voltam amanhã, às treze'); const p = this.reg.planta_.p / 2 - .95; G.l.filter((g) => g.plateia).forEach((g, i) => J.depois(1 + i * .5, () => { if (!G.l.includes(g) || g.falando) return; G._vai(g, { x: 0, z: p, ry: 0 }, true); if (i % 5 === 2) J.baloes.diz(g, SAI_24[Math.floor(i / 5) % SAI_24.length], 'fala', { t: 2.8 }); }));
   }
   /** as coroas param o debate e falam com você. É aqui que o mundo ganha um pedaço a mais */
   async pedido() {
     const J = this.J, S = J.S, j = J.jog; if (this.pedindo) return; this.pedindo = true; this.fila = []; J.cinema = true; if (J.monta.em) J.monta.descer(true); J.som.toca('sino', .9); const acha = (id) => J.gente.l.find((q) => q.id === id && !q.ida), olha = (g, d = 3.6, arf = .06) => { J.cam.foco = { x: g.x, y: g.y + 1.5, z: g.z, d, yaw: Math.atan2(g.x - j.x, g.z - j.z), arf }; };
     try {
       j.ry = Math.atan2(CUP.x - j.x, CUP.z - 8 - j.z); for (const q of PEDIDO.abre) await this._fala(q, acha, olha); let r = await J.ui.fala(NPCS.u_edmar, [PEDIDO.pergunta(S.nome)], [{ v: 1, t: 'Eu vou' }, { v: 2, t: 'Por que eu?' }, { v: 0, t: 'Preciso pensar' }]); if (r === 2) { for (const q of PEDIDO.porque) await this._fala(q, acha, olha); r = await J.ui.fala(NPCS.u_celestine, ['E então?'], [{ v: 1, t: 'Eu vou' }, { v: 0, t: 'Preciso pensar' }]); }
-      if (r !== 1) { await this._fala(PEDIDO.pensa, acha, olha); this.espera = -60; return; } for (const q of PEDIDO.aceita) await this._fala(q, acha, olha); S.flags.ilha = S.dia; if (abreIlha(true)) refazMar(J); J.gente.l.filter((g) => g.plateia && !g.ida).slice(0, 5).forEach((g, i) => J.baloes.depois(1 + i * .8, () => J.baloes.diz(g, PEDIDO.plateia[i], 'fala', { t: 3, alc: 34 })));
+      if (r !== 1) { await this._fala(PEDIDO.pensa, acha, olha); this.espera = -60; return; } for (const q of PEDIDO.aceita) await this._fala(q, acha, olha); S.flags.ilha = S.dia; S.flags.espera27 = 1; if (abreIlha(true)) refazMar(J); J.gente.l.filter((g) => g.plateia && !g.ida).slice(0, 5).forEach((g, i) => J.baloes.depois(1 + i * .8, () => J.baloes.diz(g, PEDIDO.plateia[i], 'fala', { t: 3, alc: 34 })));
       J.missoes.comecar('u_lanca'); J.missoes.seguir('u_lanca'); J.depois(5, () => J.ui.titulao('Ilha sem Nome', 'Um lugar novo apareceu no seu mapa, depois do mar')); mudaRep(S, 'uniao', 5); J.grava();
     } finally { J.ui.fecharFala(); J.cam.foco = null; J.cinema = false; this.pedindo = false; this.t = 5; }
   }

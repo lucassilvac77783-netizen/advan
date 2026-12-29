@@ -2,7 +2,7 @@
 import { h, esc } from './ui.js';
 import { ic } from './icones.js';
 import { ITENS, PRECO_CAVALO, PRECO_PELO, chuvaDoDia, ELEM } from './dados.js';
-import { PETS, OVOS, COMIDA, COME_DIA, NIVEL_PET, PELOS, SELAS_COR, xpPet, petDe, petAtivo, podeMontar, novoPet, ganharPet, sortearOvo, sortearLinhagem, elementoDoAr, especie, corpoPet, ultPet, raridadePet, RARIDADE, NIVEL_ULT, LINHAGENS, alimentar, comeu, forcaPet } from './pets.js';
+import { PETS, OVOS, COMIDA, COME_DIA, NIVEL_PET, PELOS, SELAS_COR, xpPet, petDe, petAtivo, podeMontar, novoPet, ganharPet, sortearOvo, sortearLinhagem, elementoDoAr, especie, corpoPet, ultPet, raridadePet, RARIDADE, NIVEL_ULT, LINHAGENS, alimentar, comeu, forcaPet, TINTA, coresTinta, nasceuCom, pintar } from './pets.js';
 import { tirar, dar, nivelProf } from './estado.js';
 import { fato } from './memoria.js';
 import { Montador, cil, esf } from './mundo.js';
@@ -66,6 +66,10 @@ export function abaPets(T, c, P) {
     if (S.pets.length > 1) pes.append(bt('Soltar', async () => { if (await T.ui.pergunta(`Soltar ${p.nome}?`, 'Vai viver no campo e não volta mais.', 'Soltar', 'Ficar')) { if (seu) J.monta.troca(null); S.pets = S.pets.filter((q) => q !== p); P.pet = null; refaz(); } })); det.append(pes);
     const f = h(`<div class="campo" style="margin-top:10px"><label>Comida de hoje: ${n} de ${maxCome(S)}</label><div class="chips"></div></div>`); for (const k of com) f.lastChild.append(bt(`${ic(k, 20)} ${ITENS[k].nome} (${S.mochila[k]})`, () => { if (!alimentar(S, p, k, maxCome(S))) return; tirar(S, k); J.monta._domou(2); T.som('bebe'); S.missoes && J.missoes.conferir(); const a = p.nivel; J.ui.dica(`${p.nome} gostou`); refaz(); return a; }, 'chip', n >= maxCome(S))); if (!com.length) f.lastChild.append(h('<p class="fraco">Petisco se compra no armazém e na estalagem. Pão, torta e cogumelo também servem.</p>')); if (p.nivel < NIVEL_PET) det.append(f);
     if (p.adorno || S.mochila.coroinha) det.append(h('<div style="margin-top:10px"></div>')), det.lastChild.append(bt(`${ic('coroinha', 22)} ${p.adorno ? 'Tirar a coroinha' : 'Pôr a coroinha'}`, () => { if (p.adorno) { p.adorno = null; dar(S, 'coroinha', 1); } else if (tirar(S, 'coroinha')) p.adorno = 'coroa'; T.som('presente'); if (seu) J.monta.troca(p); refaz(); }));
+    const tintas = coresTinta(p); if (tintas.length > 1) {
+      const falta = S.ouro < TINTA.ouro || (S.mochila.gema || 0) < TINTA.gema, f2 = h(`<div class="campo" style="margin-top:10px"><label>Tinta de escamas</label><div class="chips"></div><p class="fraco">${TINTA.ouro} moedas e ${TINTA.gema} cristais de mana por pintura. Voltar à cor de nascença é de graça. Cor rara ou lendária, só de nascença.</p></div>`);
+      for (const [i, nome] of tintas) { const de = i === nasceuCom(p), b = bt(`${nome}${de && p.cor !== i ? ' (de nascença)' : ''}`, async () => { if (!de && !await T.ui.pergunta(`Pintar ${p.nome} de ${nome.toLowerCase()}?`, `Custa ${TINTA.ouro} moedas e ${TINTA.gema} cristais de mana. A força não muda.`, 'Pintar', 'Agora não')) return; if (!pintar(S, p, i)) return; T.som('presente'); if (seu) J.monta.troca(p); T.ui.dica(`${p.nome} ficou de cor nova`); refaz(); }, `chip ${p.cor === i ? 'on' : ''}`, p.cor === i || !de && falta); $('.chips', f2).append(b); } det.append(f2);
+    }
     if (podeMontar(p)) det.append(T.cores('Manta da sela', SELAS_COR, () => p.sela || SELAS_COR[0], (v) => { p.sela = v; if (seu) J.monta.troca(p); }));
   };
   for (const p of [...S.pets].sort((a, b) => (b.id === S.pet) - (a.id === S.pet) || b.nivel - a.nivel)) { const r = h(`<button class="linha pet" data-id="${p.id}">${ic('pet_' + corpoPet(p), 42)}<div><b class="nome">${esc(p.nome)}</b><p>${especie(p).nome}, nível ${p.nivel}${selo(p)}</p></div>${S.pet === p.id ? '<b style="color:#ffd98a">Com você</b>' : `<span class="fraco">${J.pouso.onde(p)}</span>`}</button>`); r.onclick = () => { T.som('clique'); ver(p); }; l.append(r); }

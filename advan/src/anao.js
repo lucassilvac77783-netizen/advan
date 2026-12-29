@@ -20,7 +20,8 @@ export const matPedra = new T.MeshToonMaterial({ vertexColors: true, gradientMap
 matPedra.onBeforeCompile = (sh) => {
   sh.vertexShader = 'varying vec3 vPd;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvPd = position;');
   sh.fragmentShader = 'varying vec3 vPd;\nfloat az(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-  { vec3 nf = normalize(cross(dFdx(vPd), dFdy(vPd))); vec2 q = abs(nf.y) > .7 ? vPd.xz : vec2(dot(vPd.xz, normalize(vec2(nf.z, -nf.x) + 1e-5)), vPd.y);
+  { vec3 nf = normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))); nf = (vec4(nf, 0.) * viewMatrix).xyz; /* medido a partir do olho e arredondado de grau em grau: pela posição no mapa a conta tremia e a junta virava pontinhos */
+    float la = floor(atan(-nf.x, nf.z) * 57.29578 + .5) / 57.29578; vec2 q = abs(nf.y) > .7 ? vPd.xz : vec2(dot(vPd.xz, vec2(cos(la), sin(la))), vPd.y);
     vec2 t = abs(nf.y) > .7 ? vec2(1.5, 1.5) : vec2(1.3, .56); vec2 g = q / t; g.x += .5 * mod(floor(g.y), 2.); vec2 c = floor(g), f = fract(g); vec2 d = min(f, 1. - f) * t; float w = max(fwidth(q.x), fwidth(q.y));
     float perto = 1. - smoothstep(.05, .22, w); float junta = 1. - smoothstep(.025, .05 + w, min(d.x, d.y));
     diffuseColor.rgb *= mix(1., (.88 + .24 * az(c)) * (1. - .42 * junta), perto); }`);

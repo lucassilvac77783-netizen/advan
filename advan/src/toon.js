@@ -5,8 +5,11 @@ import { sorte } from './util.js';
 /* sombra de recorte: borda limpa e parada (o filtro da biblioteca chuvisca), que some aos poucos no limite da área */
 {
   const s = T.ShaderChunk.shadowmap_pars_fragment, a = s.indexOf('vec2 texelSize', s.indexOf('SHADOWMAP_TYPE_PCF')), b = s.indexOf(') * 0.2;', a); if (a < 0 || b < 0) throw new Error('filtro de sombra mudou');
-  T.ShaderChunk.shadowmap_pars_fragment = s.slice(0, a) + `vec2 px = shadowRadius / shadowMapSize;
-				shadow = ( texture( shadowMap, vec3( shadowCoord.xy + vec2( -.5, -.17 ) * px, shadowCoord.z ) ) + texture( shadowMap, vec3( shadowCoord.xy + vec2( .17, -.5 ) * px, shadowCoord.z ) ) + texture( shadowMap, vec3( shadowCoord.xy + vec2( .5, .17 ) * px, shadowCoord.z ) ) + texture( shadowMap, vec3( shadowCoord.xy + vec2( -.17, .5 ) * px, shadowCoord.z ) ) ) * .25;
+  // leituras com peso, para a borda sair contínua, sem dentes: quatro no celular (valem por nove), nove no computador (valem por vinte e cinco)
+  const le = (x, y) => `texture( shadowMap, vec3( ${x}.x, ${y}.y, shadowCoord.z ) )`, celular = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, soma = (n) => [...Array(n * n).keys()].map((k) => `w${k % n}.x * w${k / n | 0}.y * ${le('o' + k % n, 'o' + (k / n | 0))}`).join(' + ');
+  T.ShaderChunk.shadowmap_pars_fragment = s.slice(0, a) + `vec2 uvS = shadowCoord.xy * shadowMapSize, bS = floor( uvS + .5 ), fS = uvS + .5 - bS; bS -= .5;
+				${celular ? 'vec2 w0 = 3. - 2. * fS, w1 = 1. + 2. * fS, o0 = ( ( 2. - fS ) / w0 - 1. + bS ) / shadowMapSize, o1 = ( fS / w1 + 1. + bS ) / shadowMapSize;' : 'vec2 w0 = 4. - 3. * fS, w1 = vec2( 7. ), w2 = 1. + 3. * fS, o0 = ( ( 3. - 2. * fS ) / w0 - 2. + bS ) / shadowMapSize, o1 = ( ( 3. + fS ) / 7. + bS ) / shadowMapSize, o2 = ( fS / w2 + 2. + bS ) / shadowMapSize;'}
+				shadow = ( ${celular ? soma(2) : soma(3)} ) / ${celular ? '16.' : '144.'};
 				shadow = smoothstep( .22, .78, shadow ); vec2 bd = abs( shadowCoord.xy - .5 ); shadow = mix( shadow, 1., smoothstep( .39, .49, max( bd.x, bd.y ) ) );` + s.slice(b + 8);
 }
 
@@ -157,24 +160,28 @@ export function matChao({ controle, contato, tam, desl = [0, 0], grama = '#8fa05
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vW = transformed;');
-    sh.fragmentShader = 'varying vec3 vW;uniform sampler2D uCtl,uGr,uBa,uPe,uRu,uSo;uniform vec2 uTam,uDe;uniform float uNu,uAn,uLg,uIl;uniform vec3 uCG,uCP,uCB,uFu,uCF,uPr;uniform float uT;\n' + sh.fragmentShader.replace('#include <map_fragment>', `
+    sh.fragmentShader = 'varying vec3 vW;uniform sampler2D uCtl,uGr,uBa,uPe,uRu,uSo;uniform vec2 uTam,uDe;uniform float uNu,uAn,uLg,uIl;uniform vec3 uCG,uCP,uCB,uFu,uCF,uPr;uniform float uT;\n' + sh.fragmentShader.replace('void main() {', '/* lado da face medido a partir do olho: pela posição no mapa faltava precisão e a encosta ficava pontilhada */\nvec3 nFace(){ return (vec4(normalize(cross(dFdx(vViewPosition),dFdy(vViewPosition))),0.)*viewMatrix).xyz; }\nvoid main() {').replace('#include <map_fragment>', `
       vec2 w = vW.xz, uvc = w/uTam+.5; vec3 k = texture2D(uCtl, uvc).rgb; float so = texture2D(uSo, uvc).r; w += uDe;
       float r = (texture2D(uRu,w*.045).r-.5)*.5+(texture2D(uRu,w*.12).g-.5)*.34+(texture2D(uRu,w*.31).b-.5)*.2;
       float mancha = texture2D(uRu,w*.013).r;
       float larga = texture2D(uRu,w*.0043).g;
       vec3 g = texture2D(uGr,w*.2).rgb*uCG*(mancha>.55?1.09:mancha<.4?.9:1.)*(larga>.58?vec3(1.07,1.05,.9):larga<.42?vec3(.9,.97,1.02):vec3(1.));
       float nev = 0.;
-      if (uAn>0.) { float an = smoothstep(300.,350.,w.x+r*40.)*(1.-smoothstep(394.,446.,w.y+r*40.))*(1.-smoothstep(735.,790.,w.x+r*30.)*smoothstep(185.,240.,w.y+r*30.)*(1.-smoothstep(400.,460.,w.y+r*30.))); vec3 nn = normalize(cross(dFdx(vW),dFdy(vW))); float ing = 1.-abs(nn.y), lu = dot(g,vec3(.3,.6,.1));
+      if (uAn>0.) { float an = smoothstep(300.,350.,w.x+r*40.)*(1.-smoothstep(394.,446.,w.y+r*40.))*(1.-smoothstep(735.,790.,w.x+r*30.)*smoothstep(185.,240.,w.y+r*30.)*(1.-smoothstep(400.,460.,w.y+r*30.))); vec3 nn = nFace(); float ing = 1.-abs(nn.y), lu = dot(g,vec3(.3,.6,.1));
         vec3 urze = lu*(mancha>.52?vec3(1.02,.98,.74):vec3(.96,.9,.84))*1.08; urze = mix(urze, lu*vec3(1.12,1.,.92), step(.56,larga)*.7);
         float alto = smoothstep(16.,44.,vW.y); vec3 pd = mix(vec3(.36,.345,.36), vec3(.27,.29,.35), alto)*(.84+.32*step(.5,texture2D(uRu,vec2(w.x-w.y,vW.y*1.3)*.021).g))*(.92+.18*step(.52,texture2D(uRu,vec2(w.x+w.y,vW.y*.6)*.06).r)); urze = mix(urze, pd, step(.2,ing+r*.05));
         nev = step(.5, smoothstep(12.,34.,vW.y+r*16.) + (1.-smoothstep(62.,132.,length((w-vec2(676.,-164.))*vec2(.9,1.))+r*30.))); float gruda = texture2D(uRu,vec2(w.x+w.y*.7,vW.y*.45)*.016).r*.7+texture2D(uRu,vec2(w.x-w.y,vW.y*.5)*.05).r*.3-ing*.12+nn.z*.05; nev = max(nev*(1.-step(.38,ing+r*.08)), step(.3,ing)*step(.60-.42*smoothstep(28.,100.,vW.y),gruda)*alto); urze = mix(urze, vec3(.86,.90,1.)*(mancha>.5?1.:.95), nev); g = mix(g, urze, an); }
       if (uLg>0.) { float sx = w.x+r*44., sz = w.y+r*44., sc = max(smoothstep(625.,700.,sx)*smoothstep(792.,850.,sz), smoothstep(735.,790.,sx)*smoothstep(185.,240.,sz)*(1.-smoothstep(400.,460.,sz))), re = (1.-smoothstep(1055.,1125.,sz))*(1.-smoothstep(1090.,1170.,sx));
-        vec3 nl = normalize(cross(dFdx(vW),dFdy(vW))); float il = 1.-abs(nl.y), lv = dot(texture2D(uGr,w*.2).rgb,vec3(.3,.6,.1)); re *= step(.33+.3*(1.-re),mancha+r*.12);
+        vec3 nl = nFace(); float il = 1.-abs(nl.y), lv = dot(texture2D(uGr,w*.2).rgb,vec3(.3,.6,.1)); re *= step(.33+.3*(1.-re),mancha+r*.12);
         float on = sin((w.x*.6+w.y*.8+3.*sin(w.x*.12+w.y*.05))*2.1+r*5.); vec3 ar = vec3(.80,.60,.36)*(mancha>.55?1.05:mancha<.4?.94:1.)*(larga>.57?1.04:1.)*(1.-.07*step(.62,on));
         vec3 ca = lv*vec3(1.55,1.18,.60)*(mancha>.52?1.06:.95); vec3 c1 = mix(ar, ca, re);
         float f = vW.y*.42+texture2D(uRu,w*.01).g*3.+r*.8, i = floor(f), hh = fract(sin(i*12.99)*437.5); vec3 pv = mix(vec3(.50,.155,.075), vec3(.66,.27,.125), hh); pv = mix(pv, vec3(.76,.40,.21), step(.8,hh)); pv *= 1.-.16*step(.86,f-i); c1 = mix(c1, pv, step(.24,il+r*.05)); g = mix(g, c1, step(.5,sc+r*.1)); }
-      if (uIl>0.) { vec3 ni = normalize(cross(dFdx(vW),dFdy(vW))); float ii = 1.-abs(ni.y); vec3 ro = mix(vec3(.40,.43,.50), vec3(.30,.33,.41), smoothstep(8.,36.,vW.y))*(.86+.28*step(.5,texture2D(uRu,vec2(w.x-w.y,vW.y*1.3)*.021).g))*(.92+.16*step(.52,texture2D(uRu,vec2(w.x+w.y,vW.y*.6)*.06).r));
+      if (uIl>0.) { vec3 ni = nFace(); float ii = 1.-abs(ni.y); vec3 ro = mix(vec3(.40,.43,.50), vec3(.30,.33,.41), smoothstep(8.,36.,vW.y))*(.86+.28*step(.5,texture2D(uRu,vec2(w.x-w.y,vW.y*1.3)*.021).g))*(.92+.16*step(.52,texture2D(uRu,vec2(w.x+w.y,vW.y*.6)*.06).r));
         ro = mix(ro, vec3(.74,.85,.95), step(.86,fract(vW.y*.11+(w.x-w.y)*.035+r*1.4+mancha*2.))*step(.5,texture2D(uRu,w*.03).b)); g = mix(g, ro, step(.17,ii+r*.05)); float on = sin((w.x*.5+w.y*.7+3.*sin(w.x*.12+w.y*.05))*2.1+r*5.); g = mix(g, vec3(.90,.78,.56)*(mancha>.55?1.04:mancha<.4?.95:1.)*(1.-.05*step(.62,on))*(vW.y<-.35?.8:1.), step(vW.y+r*1.1, .95)); }
+      { vec2 sb = abs(w-vec2(660.,520.)); if ((sb.x>88. || w.y<438.) && sb.x<420. && sb.y<150. && vW.y>1.5) { vec3 ns = nFace(); float is = 1.-abs(ns.y), cm = floor(vW.y*.34+(w.x+w.y)*.02+r*1.6);
+        vec3 pd = mix(vec3(.40,.365,.335), vec3(.335,.305,.295), smoothstep(14.,60.,vW.y))*(.88+.2*fract(sin(cm*12.99)*437.5))*(.88+.24*step(.5,texture2D(uRu,vec2(w.x-w.y,vW.y*.5)*.045).g)); pd = mix(pd, g*.8, step(.62,texture2D(uRu,vec2(w.x+w.y,vW.y)*.03).b)*step(is,.5)*.8);
+        float gr = texture2D(uRu,vec2(w.x+w.y*.7,vW.y*.4)*.016).r*.7+texture2D(uRu,vec2(w.x-w.y,vW.y*.5)*.05).r*.3, al = smoothstep(72.,150.,vW.y);
+        pd = mix(pd, vec3(.86,.90,1.)*(mancha>.5?1.:.95), step(.70-.46*al+is*.1,gr)*step(.02,al)); g = mix(g, pd, step(.215,is+r*.09)*step(sb.y,146.+r*10.)); } }
       if (uFu.z>0.) { float fu = 1.-smoothstep(uFu.z*.45,uFu.z,length(vW.xz-uFu.xy)+r*34.); fu = (fu>.66?.92:fu>.33?.62:fu>.08?.3:0.); float cz = dot(g,vec3(.3,.6,.1)); g = mix(g, cz*uCF*1.5, fu*.94); }
       vec3 b = texture2D(uBa,w*.17).rgb*uCB, p = texture2D(uPe,w*.1111).rgb*(mancha>.55?vec3(1.05,1.04,1.):mancha<.41?vec3(.93,.92,.95):vec3(1.))*(larga>.57?vec3(1.03,1.,.96):larga<.43?vec3(.95,.97,1.01):vec3(1.));
       // a praça: anéis de pedra talhada em volta do centro, com três faixas escuras

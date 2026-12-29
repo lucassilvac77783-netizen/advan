@@ -1,4 +1,4 @@
-// Som feito na hora, sem arquivos: efeitos curtos e músicas tocadas por instrumentos simples.
+// Som feito na hora: efeitos curtos e músicas tocadas por instrumentos simples. Só a música do menu inicial é um arquivo (www/musica/titulo.ogg).
 import { clamp } from './util.js';
 import { TEMAS, LISTAS } from './musicas.js';
 const NOTA = { C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11 };
@@ -16,14 +16,22 @@ const BATE = { g: ['grave', .17], c: ['caixa', .05], h: ['chi', .03], t: ['tambo
 
 export class Som {
   constructor() { this.mem = {}; this.ouviu = []; this.moldes = {}; this.prep = ['piano', 'alaude', 'marimba', 'sino'].flatMap((i) => [220, 440, 880, 110].map((f) => [i, f])); this.v = { efeitos: .8, musica: .55 }; this.tema = null; this.ult = {}; }
-  ligar() { if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } try { const C = this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.comp = C.createDynamicsCompressor(); this.comp.connect(C.destination); this.gE = C.createGain(); this.gM = C.createGain(); this.gE.connect(this.comp); this.gM.connect(this.comp); const n = C.sampleRate, b = C.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.ru = b; this.volume(); this.eco = C.createDelay(1); this.eco.delayTime.value = .27; const g = C.createGain(); g.gain.value = .28; const f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; this.eco.connect(f); f.connect(g); g.connect(this.eco); g.connect(this.gM); setInterval(() => this._agenda(), 70); if (this.quer) this.musica(this.quer); } catch { this.ctx = null; } }
-  volume(v) { Object.assign(this.v, v); if (this.ctx) { this.gE.gain.value = this.v.efeitos; this.gM.gain.value = this.v.musica * .5; } }
-  pausa(p) { if (!this.ctx) return; p ? this.ctx.suspend() : this.ctx.resume(); }
+  ligar() { this._menuToca(); if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; } try { const C = this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.comp = C.createDynamicsCompressor(); this.comp.connect(C.destination); this.gE = C.createGain(); this.gM = C.createGain(); this.gE.connect(this.comp); this.gM.connect(this.comp); const n = C.sampleRate, b = C.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.ru = b; this.volume(); this.eco = C.createDelay(1); this.eco.delayTime.value = .27; const g = C.createGain(); g.gain.value = .28; const f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2200; this.eco.connect(f); f.connect(g); g.connect(this.eco); g.connect(this.gM); setInterval(() => this._agenda(), 70); if (this.quer) this.musica(this.quer); } catch { this.ctx = null; } }
+  volume(v) { Object.assign(this.v, v); if (this.menu && !this.menu.some) this.menu.a.volume = this.v.musica * .6; if (this.ctx) { this.gE.gain.value = this.v.efeitos; this.gM.gain.value = this.v.musica * .5; } }
+  pausa(p) { if (this.menu && !this.menu.some) p ? this.menu.a.pause() : this._menuToca(); if (!this.ctx) return; p ? this.ctx.suspend() : this.ctx.resume(); }
 
   /* ---------- músicas ---------- */
+  /** a música do menu inicial. Vem inteira para a memória, para dar a volta sem engasgar; o navegador pode pedir um toque antes de tocar */
+  async _menuAbre() {
+    const m = this.menu = { a: new Audio() }; m.a.loop = true; m.a.volume = this.v.musica * .6;
+    try { const r = await fetch('musica/titulo.ogg'); if (!r.ok) throw new Error(r.status); m.url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'audio/ogg' })); if (this.menu !== m || m.some) { URL.revokeObjectURL(m.url); return; } m.a.src = m.url; this._menuToca(); } catch { /* sem o arquivo, o menu fica quieto */ }
+  }
+  _menuToca() { const m = this.menu; if (m?.url && !m.some && m.a.paused && !document.hidden) m.a.play().catch(() => {}); }
+  /** começou o jogo: a música do menu vai sumindo e sai da memória */
+  _menuFecha() { const m = this.menu; if (!m || m.some) return; const v = m.a.volume; let k = 1; m.some = setInterval(() => { k -= .05; m.a.volume = Math.max(0, v * k); if (k > 0) return; clearInterval(m.some); m.a.pause(); m.a.removeAttribute('src'); if (m.url) URL.revokeObjectURL(m.url); if (this.menu === m) this.menu = null; }, 70); }
   /** toca um tema sozinho, em laço, ou uma lista (@lugar), que troca de música quando a atual acaba */
   musica(nome) {
-    this.quer = nome; if (!this.ctx || this.tema === nome) return; const C = this.ctx, t = C.currentTime; if (this.at?.lista) this.mem[this.tema] = { at: this.at, saiu: t }; this.tema = nome;
+    this.quer = nome; if (nome === 'titulo') { if (!this.menu) this._menuAbre(); } else this._menuFecha(); if (!this.ctx || this.tema === nome) return; const C = this.ctx, t = C.currentTime; if (this.at?.lista) this.mem[this.tema] = { at: this.at, saiu: t }; this.tema = nome;
     if (this.gt) { const g = this.gt; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 1.1); setTimeout(() => g.disconnect(), 3500); }
     const L = LISTAS[nome]; if (!L && !TEMAS[nome]) { this.gt = null; this.at = null; return; } this.gt = C.createGain(); this.gt.gain.setValueAtTime(0, t); this.gt.gain.linearRampToValueAtTime(1, t + 1.3); this.gt.connect(this.gM);
     const m = this.mem[nome], briga = nome === '@luta' || nome === '@chefe';

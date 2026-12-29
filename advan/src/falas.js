@@ -1,5 +1,15 @@
 // O que o povo diz. {nome} vira o seu nome, {par} o de quem se casou com você, {pet} o do bicho que está do seu lado.
 export { ENCONTRO, RUA_DE, FRIEZA } from './falas_mais.js';
+import { PAPO_22, PASSA_22 } from './falas_22.js';
+import { PAPO_23, PASSA_23 } from './falas_23.js';
+import { PAPO_24, PASSA_24 } from './falas_24.js';
+import { PASSA_25 } from './falas_25.js';
+import { PASSA_26 } from './falas_26.js';
+import { PASSA_28 } from './falas_28.js';
+import { PASSA_29 } from './falas_29.js';
+import { PASSA_30 } from './falas_30.js';
+import { PASSA_31 } from './falas_31.js';
+import { PASSA_32 } from './falas_32.js';
 import { PASSA_C, FATOS_C } from './gente_cidades.js';
 import { PASSA_E, FATOS_E } from './gente_elfos.js';
 import { PASSA_U } from './gente_uniao.js';
@@ -119,4 +129,4 @@ export const VIZINHOS = ['Deixa os dois em paz!', 'A guerra acabou, ouviu? Vai p
 
 // tudo que está em falas_mais.js entra aqui, para o resto do jogo ver uma lista só
 const junta = (a, b) => { for (const [k, l] of Object.entries(b)) a[k] = [...(a[k] || []), ...l]; };
-junta(MAIS, MAIS_2); junta(MAIS, MAIS_3); junta(PASSA, PASSA_2); junta(PASSA, PASSA_3); junta(PAPO_LOJA, PAPO_LOJA_2); PAPO.push(...PAPO_2); PASSA_NOITE.push(...NOITE_2); PASSA_CHUVA.push(...CHUVA_2); PASSA_DRAGAO.push(...DRAGAO_2); PASSA_FAMA.push(...FAMA_2);
+junta(MAIS, MAIS_2); junta(MAIS, MAIS_3); junta(PASSA, PASSA_2); junta(PASSA, PASSA_3); junta(PAPO_LOJA, PAPO_LOJA_2); junta(PASSA, PASSA_22); junta(PASSA, PASSA_23); junta(PASSA, PASSA_24); junta(PASSA, PASSA_25); junta(PASSA, PASSA_26); junta(PASSA, PASSA_28); junta(PASSA, PASSA_29); junta(PASSA, PASSA_30); junta(PASSA, PASSA_31); junta(PASSA, PASSA_32); PAPO.push(...PAPO_2, ...PAPO_22, ...PAPO_23, ...PAPO_24); PASSA_NOITE.push(...NOITE_2); PASSA_CHUVA.push(...CHUVA_2); PASSA_DRAGAO.push(...DRAGAO_2); PASSA_FAMA.push(...FAMA_2);

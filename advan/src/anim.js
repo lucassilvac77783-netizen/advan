@@ -61,6 +61,10 @@ export const POSES = {
   afago: (t, i) => { const h = clamp(i.h ?? .6, .3, 1.2), b = clamp((1.1 - h) / .8, 0, 1); return { y: -.12 - b * .3, quadril: [.1, 0, 0], tronco: [.22 + b * .34, 0, 0], cabeca: [.1, S(t * 1.4) * .08, .08], bracoD: [-.95 + S(t * 3.4) * .13, .1, -.06], antD: [-.25 + C(t * 3.4) * .1, 0, 0], bracoE: [-.45, 0, .28], antE: [-.9, 0, 0], coxaE: [-.5 - b * .95, 0, .12], pernaE: [.55 + b * 1.15, 0, 0], coxaD: [-.05 - b * .15, 0, -.12], pernaD: [.4 + b * 1.25, 0, 0] }; },
   /** pulo de quem sai da água: os joelhos sobem e os braços vão à frente */
   pular: (t) => { const k = S(clamp(t, 0, 1) * PI); return { y: 0, tronco: [.12 + k * .2, 0, 0], cabeca: [-.2, 0, 0], bracoE: [-1.2 - k * 1.1, 0, .25], antE: [-.4, 0, 0], bracoD: [-1.2 - k * 1.1, 0, -.25], antD: [-.4, 0, 0], coxaE: [-.4 - k * .9, 0, .06], pernaE: [.5 + k * .9, 0, 0], coxaD: [-.1 - k * .5, 0, -.06], pernaD: [.4 + k * .8, 0, 0] }; },
+  /** a coroa abaixa a cabeça: mão no peito e o corpo dobrado */
+  reverencia: (t) => ({ y: -.02 + S(t * 1.2) * .004, quadril: [.08, 0, 0], tronco: [.42, 0, 0], cabeca: [.3, 0, 0], bracoD: [-.5, 0, .5], antD: [-1.5, 0, .5], bracoE: [.1, 0, .16], antE: [-.15, 0, 0], coxaE: [-.08, 0, .03], coxaD: [-.08, 0, -.03] }),
+  /** a estátua: a espada para o céu, a outra mão na cintura */
+  estatua: () => ({ y: 0, quadril: [0, .12, 0], tronco: [-.08, -.1, 0], cabeca: [-.16, .06, 0], bracoD: [-2.7, 0, -.5], antD: [-.15, 0, .3], bracoE: [.25, 0, .72], antE: [-1.5, 0, -.5], coxaE: [-.16, 0, .1], pernaE: [.06, 0, 0], coxaD: [.1, 0, -.12], pernaD: [.1, 0, 0] }),
   /** abraço de pé. i.lado: para que lado deita a cabeça */
   abraco: (t, i) => ({ y: S(t * 1.5) * .008, tronco: [.1, 0, S(t * .9) * .03], cabeca: [.06, 0, .28 * (i.lado || 1)], bracoE: [-1.2, 0, .12], antE: [-.5, 0, -1.05], bracoD: [-1.05, 0, -.12], antD: [-.5, 0, 1.05], coxaE: [0, 0, .04], coxaD: [0, 0, -.04] }),
   /** sentado lado a lado, encostado. i.lado: 1 = a outra pessoa está à esquerda (+x), -1 = à direita */

@@ -3,7 +3,7 @@ import { pessoaAosPoucos, criarPessoa, criarArma, PADRAO } from './pessoa.js';
 import { posar, POSES } from './anim.js';
 import { empunhar, largar } from './porte.js';
 import { costas } from './jogador.js';
-import { armaVista, visArmadura } from './estado.js';
+import { armaVista } from './estado.js';
 import { ELEM, ARMAS, TIERS, CASAS, EXPED, LENDARIAS } from './dados.js';
 import { PETS, corpoPet, visPet, tamanhoPet, especie } from './pets.js';
 import { criarBicho } from './criaturas.js';
@@ -94,7 +94,7 @@ export class Companhia {
   /** onde se está: o mundo aberto é um lugar só; cada loja é outro; a casa é a de quem mora nela */
   lugar() { const J = this.J, r = J.reg, t = r.terra; if (J.exp?.chave && !J.trocando) return J.exp.chave; if (r.visita) return `casa:${r.visita.id}:${r.visita.casa}`; if (r.id === 'casa' && this.papel) return `casa:${this.meuId}:${r.casaId}`; if (J.exp || r.expedicao || r.id === 'casa') return 'so:' + (this.papel === 'dono' ? 0 : 1) + (this.so ||= Math.random().toString(36).slice(2, 8)); return t ? (t.sub ? r.id : 'mundo') : r.id === 'dentro' ? 'loja:' + r.predio : r.id; }
   origem() { const t = this.J.reg.terra; return t && !t.sub ? [t.x, t.z] : [0, 0]; }
-  _quemSou() { const S = this.J.S, a = armaVista(S); return { t: 'oi', v: PROTOCOLO, nome: S.nome, ap: { ...S.ap, armadura: visArmadura(S) }, arma: a ? { tipo: a.tipo, tier: a.tier, runa: a.runa, lenda: a.lenda } : null, casas: this.visitas.minhas(), tr: 1, al: 1 }; }
+  _quemSou() { const S = this.J.S, a = armaVista(S); return { t: 'oi', v: PROTOCOLO, nome: S.nome, ap: { ...S.ap, armadura: this.J.jog.armadura() }, arma: a ? { tipo: a.tipo, tier: a.tier, runa: a.runa, lenda: a.lenda } : null, casas: this.visitas.minhas(), tr: 1, al: 1 }; }
   _apresenta() { const m = this._quemSou(); this.eu = JSON.stringify(m); this.rede.manda(m, true); }
   _conta() {
     const J = this.J, j = J.jog, M = J.monta, [ox, oz] = this.origem(), p = j.P.raiz.position, em = M.em && M.M, m = { t: 'p', s: ++this.s, l: this.lugar(), x: n2(p.x + ox), y: n2(p.y), z: n2(p.z + oz), r: n2(j.P.raiz.rotation.y), a: conta(j.P.ult || { nome: 'parado', t: 0 }), g: !!j.guardada, v: n2(J.S.vida / j.N.vidaMax), c: j.caido ? 1 : 0, n: j.nada ? 1 : 0 }; if (j.ferr && j.coleta?.ferr) m.f = j.coleta.ferr; m.o = J.S.regiao; if (J.barco.em) m.bc = 1; if (J.carona.em) { m.gp = J.carona.a.id; m.gv = J.carona.voa ? 1 : 0; }

@@ -1,4 +1,14 @@
 // Cada fala tem a sua resposta: quem escuta responde ao que foi dito, e a pessoa responde de volta ao assunto. Formato: 'você|a pessoa'.
+import { RESP_22, DEPOIS_22 } from './falas_22.js';
+import { RESP_23, DEPOIS_23 } from './falas_23.js';
+import { RESP_24, DEPOIS_24 } from './falas_24.js';
+import { RESP_25 } from './falas_25.js';
+import { RESP_26 } from './falas_26.js';
+import { RESP_28 } from './falas_28.js';
+import { RESP_29 } from './falas_29.js';
+import { RESP_30 } from './falas_30.js';
+import { RESP_31 } from './falas_31.js';
+import { RESP_32 } from './falas_32.js';
 
 /** fala da rua -> o que você responde e o que a pessoa devolve */
 import { RESPOSTAS_U } from './falas_uniao.js';
@@ -1159,3 +1169,4 @@ export const PARA_PERGUNTA = [
   'Sim. Eu acho que sim.|Era o que eu queria ouvir. Podia ser mentira, também servia.',
   'Ninguém sabe.|É o que eu sempre digo! E ninguém me ouve, porque ninguém sabe!',
 ];
+Object.assign(RESPOSTAS, RESP_22, RESP_23, RESP_24, RESP_25, RESP_26, RESP_28, RESP_29, RESP_30, RESP_31, RESP_32); Object.assign(DEPOIS_DO_PAPO, DEPOIS_22, DEPOIS_23, DEPOIS_24);

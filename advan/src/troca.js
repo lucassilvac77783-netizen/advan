@@ -4,7 +4,7 @@ import { ITENS, ARMADURAS, QUALI } from './dados.js';
 import { lendaDe, nomeArma } from './estado.js';
 import { vazia, limpaOferta, linhas, valor, falta, pendente, possui, posses, fecha, MAX_LINHAS, MAX_OURO } from './troca_regras.js';
 import { h, esc } from './ui.js';
-import { ic } from './icones.js';
+import { ic, icArma } from './icones.js';
 
 const $ = (s, e) => e.querySelector(s), ESPERA = 30, chave = (a, b) => JSON.stringify(a) + '|' + JSON.stringify(b);
 
@@ -55,12 +55,12 @@ export class Trocas {
   _feito() { const M = this.m, J = this.J, veio = fecha(J.S, M.meu, M.dele); this._fim(null); J.som.toca('moeda'); J.jog.equipar(); J.jog.refaz(); J.missoes.conferir(); J.mudou(); J.grava(); J.ui.titulao('Troca feita', veio.length ? `Você recebeu: ${veio.join(', ')}` : ''); }
 
   _cel(tipo, v) {
-    if (tipo === 'i') return h(`<button class="cel" aria-label="${ITENS[v[0]].nome}, ${v[1]}" title="${ITENS[v[0]].nome}">${ic(v[0], 38)}<i>${v[1]}</i></button>`);
-    const [nome, q, desenho] = tipo === 'a' ? [nomeArma(v), v.q, lendaDe(v) ? v.lenda : v.tipo] : [ARMADURAS[v[0]].nome, v[1], v[0]]; return h(`<button class="cel q${q}" aria-label="${nome}, ${QUALI[q].nome}" title="${nome}, ${QUALI[q].nome}">${ic(desenho, 38)}</button>`);
+    if (tipo === 'i') return h(`<button class="cel" aria-label="${ITENS[v[0]].nome}, ${v[1]}" title="${ITENS[v[0]].nome}">${ic(v[0], 50)}<i>${v[1]}</i></button>`);
+    const [nome, q, desenho] = tipo === 'a' ? [nomeArma(v), v.q, icArma(v)] : [ARMADURAS[v[0]].nome, v[1], v[0]]; return h(`<button class="cel q${q}" aria-label="${nome}, ${QUALI[q].nome}" title="${nome}, ${QUALI[q].nome}">${ic(desenho, 50)}</button>`);
   }
   _nome(tipo, v) { return tipo === 'i' ? `${v[1] > 1 ? v[1] + ' ' : ''}${ITENS[v[0]].nome}` : tipo === 'a' ? `${nomeArma(v)}, ${QUALI[v.q].nome}` : `${ARMADURAS[v[0]].nome}, ${QUALI[v[1]].nome}`; }
   _lado(titulo, f, meu) {
-    const d = h(`<div class="mesa"><h3>${titulo}</h3><div class="lista"></div></div>`), l = d.lastChild; for (const t of ['a', 'p', 'i']) for (const v of f[t]) { const r = h(`<div class="linha">${ic(t === 'i' ? v[0] : t === 'a' ? (lendaDe(v) ? v.lenda : v.tipo) : v[0], 30)}<div><b class="nome">${esc(this._nome(t, v))}</b>${t === 'a' && lendaDe(v) ? `<p>${lendaDe(v).desc}</p>` : ''}</div>${meu ? '<button class="esc">Tirar</button>' : ''}</div>`); if (meu) $('button', r).onclick = () => this._muda((o) => { o[t] = o[t].filter((q) => q !== v); }); l.append(r); }
+    const d = h(`<div class="mesa"><h3>${titulo}</h3><div class="lista"></div></div>`), l = d.lastChild; for (const t of ['a', 'p', 'i']) for (const v of f[t]) { const r = h(`<div class="linha">${ic(t === 'i' ? v[0] : t === 'a' ? icArma(v) : v[0], 40)}<div><b class="nome">${esc(this._nome(t, v))}</b>${t === 'a' && lendaDe(v) ? `<p>${lendaDe(v).desc}</p>` : ''}</div>${meu ? '<button class="esc">Tirar</button>' : ''}</div>`); if (meu) $('button', r).onclick = () => this._muda((o) => { o[t] = o[t].filter((q) => q !== v); }); l.append(r); }
     if (!linhas(f)) l.append(h(`<p class="fraco">${meu ? 'Toque nas suas coisas, aqui embaixo, para pôr na mesa.' : 'Ainda não pôs nada.'}</p>`)); d.append(h(`<p class="soma">${ic('ouro', 20)} ${f.o} moedas<span class="fraco">Itens valem ${valor(f)}</span></p>`)); return d;
   }
   async _quanto(id, max) { const P = this.J.ui.painel(ITENS[id].nome, { tam: 'p' }), n = h(`<input type="number" inputmode="numeric" min="1" max="${max}" value="1" aria-label="Quantidade">`), p = h('<div class="pes"><button class="t">Tudo</button><button class="vai s">Pôr na mesa</button></div>'); P.corpo.append(h(`<p>Quantos? Você tem ${max}.</p>`), n, p); n.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') P.fechar(+n.value); }; $('.t', p).onclick = () => P.fechar(max); $('.s', p).onclick = () => P.fechar(+n.value); const v = await P.fim; return Number.isFinite(v) && v >= 1 ? Math.min(max, Math.floor(v)) : 0; }

@@ -70,7 +70,7 @@ export class Junta {
   /* ---------- avisos ---------- */
   manda(real, lugar) {
     this.t -= real; if (lugar !== this.onde) { this.onde = lugar; this.ev = []; } if (this.ev.length) this._despacha(lugar); this._placar(lugar); if (this.t > 0) return; this.t = .1; const L = this.L, l = this.aqui; if (!l.length) return; const [ox, oz] = this.C.origem();
-    const E = L.ini.filter((e) => e.fora == null && e.uid && e.estado !== 'caido' && l.some((a) => dist(a.x, a.z, e.x, e.z) < PERTO)).slice(0, 60).map((e) => [e.uid, e.tipo, e.nivel, e.gk, n2(e.x + ox), n2(e.y), n2(e.z + oz), n2(e.ry), Math.round(e.vida), e.vidaMax, ANIMAS.indexOf(e.an), n2(e.at || 0), ESTADOS.indexOf(e.estado), n2(e.vel || 0), n2(e.M.raiz.position.y - e.y), (e.flash > 0 ? 1 : 0) | (e.rendido ? 2 : 0) | (e.atordoa > 0 ? 4 : 0) | (e.fase > 1 ? 8 : 0)]);
+    const E = L.ini.filter((e) => e.fora == null && e.uid && e.estado !== 'caido' && l.some((a) => dist(a.x, a.z, e.x, e.z) < PERTO)).slice(0, 60).map((e) => [e.uid, e.tipo, e.nivel, e.gk, n2(e.x + ox), n2(e.y), n2(e.z + oz), n2(e.ry), Math.round(e.vida), e.vidaMax, ANIMAS.indexOf(e.an), n2(e.at || 0), ESTADOS.indexOf(e.estado), n2(e.vel || 0), n2(e.M.raiz.position.y - e.y), (e.flash > 0 ? 1 : 0) | (e.rendido ? 2 : 0) | (e.atordoa > 0 ? 4 : 0) | (e.fase > 1 ? 8 : 0) | (e.fase > 2 ? 16 : 0) | (e.casca ? 32 : 0)]);
     for (let i = 0; i < E.length; i += 30) this.C.rede.manda({ t: 'i', l: lugar, e: E.slice(i, i + 30) }); const T = agora(); for (const [k, t] of this.mortos) if (T - t > 30) this.mortos.delete(k);
   }
   /** masmorra: quem chega depois precisa saber o que já caiu */
@@ -107,7 +107,7 @@ export class Junta {
         if (meus.length) { if (de > this.eu) continue; for (const o of meus) L.tirar(o, true); if (g) g.vivos = null; if (c) c.vivo = null; } // os dois acharam o mesmo bando na mesma hora: vale o de quem tem o número menor
         e = L.criar(q[1], x, z, { nivel: num(q[2], 1, 200, 1), grupo: g, uid: q[0] }); e.gk = gk; e.fila = []; if (g) (g.vivos ||= []).push(e); if (c) { c.vivo = e; if (D < 34) J.chegaChefe(e); }
       }
-      e.fora = de; e.visto = T; e.vidaMax = num(q[9], 1, 1e8, 1); e.vida = num(q[8], 0, e.vidaMax); e.estado = ESTADOS[q[12]] || 'persegue'; e.rendido = !!(q[15] & 2); if (q[15] & 1) e.flash = Math.max(e.flash, .05); e.atordoa = q[15] & 4 ? .3 : 0; e.fase = q[15] & 8 ? 2 : 1;
+      e.fora = de; e.visto = T; e.vidaMax = num(q[9], 1, 1e8, 1); e.vida = num(q[8], 0, e.vidaMax); e.estado = ESTADOS[q[12]] || 'persegue'; e.rendido = !!(q[15] & 2); if (q[15] & 1) e.flash = Math.max(e.flash, .05); e.atordoa = q[15] & 4 ? .3 : 0; e.fase = q[15] & 16 ? 3 : q[15] & 8 ? 2 : 1; e.casca = !!(q[15] & 32);
       e.fila.push({ em: T, X, Z, y: num(q[5], -500, 500), ry: num(q[7], -1e4, 1e4), an: ANIMAS[q[10]] || 'parado', at: num(q[11], 0, 1e5), v: num(q[13], 0, 40), p: num(q[14], -3, 12) }); if (e.fila.length > 12) e.fila.shift();
     }
   }

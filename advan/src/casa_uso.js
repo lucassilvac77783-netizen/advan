@@ -11,7 +11,7 @@ const $ = (s, p) => p.querySelector(s), espera = (s) => new Promise((ok) => setT
 
 export async function cozinhar(J) {
   const S = J.S, T = J.telas, P = J.ui.painel('Cozinha', { tam: 'm' }), desenha = () => {
-    P.corpo.innerHTML = ''; const l = h('<div class="lista"></div>'); for (const r of RECEITAS) { const ok = temTudo(S, r.custo), q = h(`<div class="linha">${ic(r.id, 44)}<div><b class="nome">${ITENS[r.id].nome}</b><p>${ITENS[r.id].desc}${S.mochila[r.id] ? ` Você tem ${S.mochila[r.id]}.` : ''}</p>${T.custo(r.custo)}</div><button class="${ok ? 'vai' : ''}" ${ok ? '' : 'disabled'}>Cozinhar</button></div>`);
+    P.corpo.innerHTML = ''; const l = h('<div class="lista"></div>'); for (const r of RECEITAS) { const ok = temTudo(S, r.custo), q = h(`<div class="linha">${ic(r.id, 48)}<div><b class="nome">${ITENS[r.id].nome}</b><p>${ITENS[r.id].desc}${S.mochila[r.id] ? ` Você tem ${S.mochila[r.id]}.` : ''}</p>${T.custo(r.custo)}</div><button class="${ok ? 'vai' : ''}" ${ok ? '' : 'disabled'}>Cozinhar</button></div>`);
       $('button', q).onclick = () => { if (!gastar(S, r.custo)) return; const par = J.gente.l.some((g) => g.id === S.conjuge), n = par && R() < .25 ? 2 : 1; dar(S, r.id, n); T.som('bebe'); J.ui.dica(n > 1 ? 'Cozinharam a dois: rendeu uma porção a mais' : `${ITENS[r.id].nome} no ponto`); J.missoes.conferir(); J.mudou(); desenha(); }; l.append(q); } P.corpo.append(l); }; desenha(); await P.fim;
 }
 export async function banho(J) {

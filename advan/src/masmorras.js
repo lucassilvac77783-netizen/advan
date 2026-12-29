@@ -11,6 +11,7 @@ import { Regiao, P, cx, cxb, prisma, cil, esf, ico, mecha, tom, tor, distLinha, 
 import { Montador } from './geo.js';
 import { matCena, matAgua } from './toon.js';
 import { sorte, ruido, clamp, dist, damp, R as sorteio } from './util.js';
+import { MINERIO, POUCO } from './dados.js';
 
 const S = Math.sin, C = Math.cos;
 const L = 3; // lado do ladrilho em que as plantas de parede reta são desenhadas
@@ -60,11 +61,12 @@ const vao = (q) => { const p = q.pai; if (q.vira) { const s = Math.sign(q.x - p.
 
 /* ---------- o que toda masmorra tem ---------- */
 const saida = (R, x, z, f) => { R.solida(x, z, Math.PI, f, { partes: true, fino: true }); R.luz(x, 1.8, z - .4, '#dff0ff', 6, 6); R.interage({ id: 'sairExp', x, z: z - 1.4, texto: 'Voltar com o que juntou', acao: 'sairExpedicao', raio: 2.6 }); };
-const claro = (m) => { m.add(cxb(), '#cfe0e6', { z: -.2, sx: 3.4, sy: 3, sz: .1 }, 0, false); };
+const claro = (m) => { m.add(cxb(), '#cfe0e6', { z: 0, sx: 3.4, sy: 3, sz: .1 }, 0, false); };
 function acaba(R, ini, ch, chefe) { R.grupos ||= []; R.nos ||= []; R.baus ||= []; R.chefe = { x: ch.x, z: ch.z - Math.min(5, ch.r * .35), tipo: chefe, sala: ch }; R.pontos = { inicio: { x: ini.x, z: ini.z, ry: Math.PI }, renasce: { x: ini.x, z: ini.z, ry: Math.PI } }; R.saidas = []; R.gente = []; return R.finalizar(); }
 /** ponto solto dentro de uma sala, longe da parede e do que já tem ali */
 const canto = (R, r, q, m = 2) => { for (let i = 0; i < 24; i++) { const x = q.hx ? q.x + r.entre(-1, 1) * (q.hx - m) : q.x + Math.sin(i * 2.4) * q.r * r.entre(.4, .75), z = q.hz ? q.z + r.entre(-1, 1) * (q.hz - m) : q.z + Math.cos(i * 2.4) * q.r * r.entre(.4, .75); if (R.sdf(x, z) < -m + .2 && !R.ocupado(x, z, .9) && !(R.nos || []).some((o) => dist(o.x, o.z, x, z) < 2) && !(R.livreDe || []).some(([a, b, c]) => dist(a, b, x, z) < c)) return [x, z]; } return null; };
-const coleta = (R, r, q, l, n) => { R.nos ||= []; for (let i = 0; i < n; i++) { const p = canto(R, r, q, 1.6); if (p) R.nos.push({ tipo: r.de(l), x: p[0], z: p[1] }); } };
+/** certo: a chance de cada veio de minério existir */
+const coleta = (R, r, q, l, n, certo = POUCO) => { R.nos ||= []; for (let i = 0; i < n; i++) { const p = canto(R, r, q, 1.6), tipo = r.de(l); if (p && !(MINERIO.has(tipo) && r() > certo)) R.nos.push({ tipo, x: p[0], z: p[1] }); } };
 const bando = (R, q, tipos, o = {}) => (R.grupos ||= []).push({ x: q.x, z: q.z, tipos, raio: q.r * .55, ativa: q.r, ...o });
 const quantos = (r, k, nivel, max = 5) => clamp(r.int(2, 3) + Math.floor(k / 3) + (nivel > 3 ? 1 : 0), 2, max);
 const regiao = (tipo, semente, nome, tam, o) => new Regiao({ id: tipo, semente, nome, tam, expedicao: true, borda: 2, altura: () => 0, ...o });
@@ -211,7 +213,7 @@ function forja(r, semente, nivel) {
     if (q.tipo === 'inicio') { nasParedes(q, (x, z) => P.tocha(R, x, z, 1.9)); P.barril(R, q.x - 7, q.z - 6.4); P.caixote(R, q.x + 7, q.z - 6, 1.1); continue; } if (q.tipo === 'extra') { (R.baus ||= []).push({ x: q.x, z: q.z, ry: r() * 6 }); carvao(q.x + 3.6, q.z - 3.4, 1); coleta(R, r, q, ['ferro', 'carvao', 'prata'], 2); R.luz(q.x, 1.2, q.z + 2, '#ffb06a', 3.4, 4); continue; }
     if (q.tipo === 'chefe') { fornalha(q.x, q.z - q.hz + 1.7, 0, true); for (const s of [-1, 1]) { fornalha(q.x + s * (q.hx - 1.7), q.z - 5, -s * Math.PI / 2, true); P.bigorna(R, q.x + s * 12, q.z + 11, s * .6, true); carvao(q.x + s * 14, q.z + 6, 1.3); cano(q.x + s * (q.hx - .5), q.z + 8, 4); } continue; }
     k++; const s = k % 2 ? 1 : -1, esp = tres.indexOf(q), n = quantos(r, k, nivel); nasParedes(q, (x, z) => { if (r() < .6) cano(x, z, 4); }, .4); P.bigorna(R, q.x - s * (q.hx - 3.4), q.z - q.hz + 3.6, r() * 6, r() < .4); carvao(q.x + s * (q.hx - 2.4), q.z + q.hz - 2.6, 1); bando(R, q, Array.from({ length: n }, (_, i) => ['forjado', 'cinzento', 'cinzento_mago', 'morcego_brasa', 'cinzento'][(i + k) % 5])); coleta(R, r, q, ['ferro', 'carvao', 'prata', 'carvao'], r.int(1, 2));
-    if (esp < 0) { const u = s; jato(q.x - u * (q.hx - .35), q.z - 3, u * Math.PI / 2, q.hx * 2 - 1); if (k > 2) jato(q.x + u * (q.hx - .35), q.z + 4, -u * Math.PI / 2, q.hx * 2 - 1); R.luz(q.x, 1.6, q.z, '#ffb06a', 4, 5); continue; }
+    if (esp < 0) { const u = s; jato(q.x - u * (q.hx - .35), q.z - 3.9, u * Math.PI / 2, q.hx * 2 - 1); if (k > 2) jato(q.x + u * (q.hx - .35), q.z + 4, -u * Math.PI / 2, q.hx * 2 - 1); R.luz(q.x, 1.6, q.z, '#ffb06a', 4, 5); continue; }
     const px = seg[seg.indexOf(q) + 1], sx = Math.sign(px.x - q.x), c = px.vira ? canal(q.x + sx * (q.hx + (Math.abs(px.x - q.x) - q.hx - px.hx) / 2), q.z, true) : canal(q.x, q.z - q.hz - (q.z - px.z - q.hz - px.hz) / 2, false), vx = q.x - s * (q.hx - 1.5), vz = q.z + 3; (R.livreDe ||= []).push([vx, vz, 2.6]); let fechou = false, giro = 0;
     R.solida(vx, vz, s * Math.PI / 2, (m) => { m.add(cxb(), '#7a6862', { sx: 1.5, sz: 1, sy: .4 }); m.add(cil(1, 1, 12), FE, { y: .4, sx: .34, sz: .34, sy: 1.5 }); m.add(cil(1, .8, 12), '#8a5a3a', { y: 1.9, sx: .44, sz: .44, sy: .24 }); m.add(cil(1, 1, 10), FE, { y: 1.2, z: -.9, rx: Math.PI / 2, sx: .22, sz: .22, sy: .9 }); }, { h: 2 }); const roda = new T.Group(), mo = new Montador(); mo.add(tor(.13, 8, 22), '#c8452f', { s: .5 }); for (let i = 0; i < 3; i++) mo.add(cxb(), '#c8452f', { rz: i * Math.PI / 3, y: 0, sx: .07, sz: .06, sy: .48 }); mo.add(cil(1, 1, 10), FE, { rx: Math.PI / 2, z: -.3, sx: .08, sz: .08, sy: .36 }); roda.add(mo.malha(matCena)); roda.position.set(vx + s * .62, R.alt(vx, vz) + 1.25, vz); roda.rotation.y = s * Math.PI / 2; roda.userData.solta = true; R.grupo.add(roda); R.luz(vx + s, 1.6, vz, '#ffd08a', 3.4, 4);
     const it = R.interage({ id: 'valvula' + k, x: vx + s * 1.4, z: vz, texto: 'Fechar a válvula', acao: 'mecanismo', raio: 2.6, faz(J) { if (fechou) return; fechou = true; it.raio = 0; feitas++; c.frio = true; J.som.toca('madeira', .8); J.depois(.5, () => { J.som.toca('agua', .8); J.fx.treme(.12); if (feitas === 3) R.portao.abre(); J.aviso(feitas === 3 ? 'A pressão caiu' : 'O metal esfriou', feitas === 3 ? 'A porta da Grande Oficina destravou' : `${['', 'Uma válvula', 'Duas válvulas'][feitas]} de três. Dá para passar por cima do canal`); }); } }); R.mec.push((J, dt) => { giro = damp(giro, fechou ? 6.3 : 0, 3, dt); roda.rotation.z = giro; }); (R.valvulas ||= []).push({ it, c });

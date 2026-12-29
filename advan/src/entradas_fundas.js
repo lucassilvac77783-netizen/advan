@@ -1,10 +1,30 @@
 // As bocas das cinco masmorras do fim, cada uma na sua terra. Todas olham para o sul, para a trilha que chega.
-import { P, cx, cxb, cil, esf, ico, mecha, tom, tor, trap } from './mundo.js';
+import { P, cx, cxb, cil, esf, ico, mecha, tom, tor, trap, pedraG } from './mundo.js';
 import { boca } from './terras_livres.js';
 const S = Math.sin, C = Math.cos, PI = Math.PI;
 /** o raio desenhado: três riscos que se encontram nas quinas, numa peça só. e: meia altura */
 export const raio = (m, cor, x, y, z, e, fundo = .04) => { const p = [[.38, 1], [-.36, .08], [.36, -.08], [-.38, -1]]; for (let i = 0; i < 3; i++) { const [a, b] = p[i], [c, d] = p[i + 1], u = (c - a) * e, v = (d - b) * e; m.add(cx(), cor, { x: x + (a + c) / 2 * e, y: y + (b + d) / 2 * e, z: z + i * .002, rz: Math.atan2(-u, v), sx: e * .24, sy: Math.hypot(u, v) + e * .2, sz: fundo }, 0, false); } };
 const vao = (m, l, a, z = -.6) => m.add(cxb(), '#0a070c', { z, sx: l, sy: a, sz: .4 }, 0, false);
+
+/** a pedra que puxa: um ímã do tamanho de uma casa cravado no pé da montanha, com o ferro do mundo inteiro grudado nele. ry: para onde ele olha */
+export function bocaAdamante(R, x, z, ry) {
+  const PE = ['#6e645e', '#7d726a', '#5c534f'], VE = '#33282e', RU = '#d8405a', FE = '#9aa3b2', X = (a, b) => x + S(ry) * b + C(ry) * a, Z = (a, b) => z + C(ry) * b - S(ry) * a, F = 8, y0 = Math.min(...[[-6, 1], [6, 1], [0, 3], [-6, -6], [6, -6]].map(([a, b]) => R.alt(X(a, b), Z(a, b))));
+  R.solida(X(0, -F), Z(0, -F), ry, (m) => {
+    // o túnel e a massa de pedra que o prende à montanha
+    m.add(cxb(), '#0a070c', { y: -1.4, z: 1.5, sx: 6, sy: 7.8, sz: .4 }, 0, false); m.add(cxb(), VE, { y: -1.6, z: -3.4, sx: 9, sz: 5.4, sy: 10.4 }); for (const s of [-1, 1]) m.add(cxb(), VE, { x: s * 3.6, y: -1.6, z: .2, sx: 1.8, sz: 3, sy: 8.4 });
+    for (const [a, b, c, e, h, k] of [[-5.9, -.6, -.6, 2.6, 7.4, 1], [5.9, -.6, -.8, 2.7, 8, 2], [-8.8, -1, -1.4, 2.9, 5.2, 3], [8.9, -1, -1.6, 2.9, 4.6, 4], [-4.6, 7, -1.8, 2.9, 4.4, 5], [4.8, 7.2, -2, 3, 4.8, 6], [0, 8.8, -2.2, 4.4, 4.4, 2], [-11.6, -1, -2.6, 2.5, 3.2, 6], [11.8, -1, -2.8, 2.5, 3.4, 1], [-7.4, 5, -3.4, 3.6, 6, 4], [7.6, 5, -3.6, 3.6, 6, 3]]) m.add(pedraG(k), PE[k % 3], { x: a, y: b + h * .42, z: c, sx: e, sy: h * .8, sz: e * .95, ry: k * 1.3 });
+    // a ferradura: dois braços e o arco, com as pontas claras no chão
+    m.add(mecha([[-3.7, -1, 2], [-3.9, 3, 2], [-2.9, 6.6, 1.9], [0, 8.1, 1.8], [2.9, 6.6, 1.9], [3.9, 3, 2], [3.7, -1, 2]], 1.15, 1.05, { ponta: 1, barriga: 0, lados: 8, seg: 26 }), '#8a2c3e'); for (const s of [-1, 1]) m.add(cil(1, 1, 9), '#d8dce6', { x: s * 3.72, y: -.9, z: 2, sx: 1.26, sz: 1.18, sy: 2.2 });
+    for (const s of [-1, 1]) {
+      for (const [a, b, c, e, w] of [[5.4, .4, 2, 1.9, .3], [6.6, .2, 1.8, 1.3, .22], [8.6, .1, 1.5, 1.6, .26], [5, 7.6, 1.1, 1.6, .24], [7, 5.4, 1.2, 1.2, .2]]) m.add(cil(.04, 1, 5), e > 1.5 ? RU : '#ff8a94', { x: s * a, y: b, z: c, rz: -s * .3, rx: .35, sx: w, sz: w, sy: e }, 0, false);
+      // espada, picareta e elmo que o ímã não devolveu
+      m.add(cx(), FE, { x: s * 3, y: 6.4, z: 3.1, rz: s * .9, sx: .16, sy: 1.9, sz: .05 }); m.add(cx(), '#6b4d38', { x: s * 3.7, y: 6.95, z: 3.1, rz: s * .9, sx: .5, sy: .1, sz: .1 }); m.add(cil(1, 1, 6), '#7a5a3c', { x: s * 4.5, y: 2.6, z: 3.15, rz: s * .5, sx: .06, sz: .06, sy: 1.5 }); m.add(mecha([[s * 3.4, 3.7, 3.15], [s * 3.8, 4.1, 3.2], [s * 4.4, 4.1, 3.15]], .09, .09, { ponta: .2, barriga: .3, lados: 5 }), FE); }
+    m.add(esf(10, 7), FE, { x: .5, y: 7.6, z: 3, sx: .42, sy: .5, sz: .36 }); m.add(cx(), '#2a2430', { x: .5, y: 7.5, z: 3.34, sx: .5, sy: .08, sz: .06 }); for (let i = 0; i < 9; i++) m.add(cx(), i % 2 ? FE : '#6b7282', { x: S(i * 2.3) * 2.2, y: 7.3 + C(i * 1.7) * .7, z: 2.9, rz: i, ry: i, sx: .34, sy: .1, sz: .1 });
+    // terra e pedra solta que desceram da encosta
+    for (let i = 0; i < 14; i++) { const s = i % 2 ? 1 : -1; m.add(pedraG(1 + i % 6), PE[i % 3], { x: s * (5.6 + (i * 1.37) % 7), y: -.1, z: 1.8 + (i * .83) % 2.2, s: .3 + (i * .29) % .6, ry: i }); }
+  }, { partes: true, y: y0 });
+  R.luz(X(0, -5), y0 + 1.8, Z(0, -5), '#ff7a86', 8, 8); for (const s of [-1, 1]) P.tocha(R, X(s * 6.2, -2.4), Z(s * 6.2, -2.4), 2); boca(R, 'adamante', X(0, -.6), Z(0, -.6), 'Entrar no Coração da Serra');
+}
 
 export function bocaGeleira(R, x, z) {
   const GE = ['#c4e4f8', '#9fd0f0', '#e4f6ff', '#7fb0dc'];

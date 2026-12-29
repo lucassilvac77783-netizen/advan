@@ -59,5 +59,5 @@ export function tira(S, id, i) {
 }
 /** tudo que dá para pôr à venda agora */
 export function oferta(S) {
-  const usa = new Set(Object.values(S.veste)); return [...S.armas.filter((a) => a.id !== S.arma).map((a) => ({ k: 'arma', a })), ...Object.entries(S.armaduras).filter(([k]) => !usa.has(k) && ARMADURAS[k]).map(([id, q]) => ({ k: 'peca', id, q })), ...Object.entries(S.mochila).filter(([k, n]) => n > 0 && ITENS[k] && !['missao', 'especial'].includes(ITENS[k].tipo)).map(([id, n]) => ({ k: 'item', id, n }))];
+  const usa = new Set(Object.values(S.veste)); return [...S.armas.filter((a) => a.id !== S.arma).map((a) => ({ k: 'arma', a })), ...Object.entries(S.armaduras).filter(([k]) => !usa.has(k) && ARMADURAS[k] && !ARMADURAS[k].so).map(([id, q]) => ({ k: 'peca', id, q })), ...Object.entries(S.mochila).filter(([k, n]) => n > 0 && ITENS[k] && !['missao', 'especial'].includes(ITENS[k].tipo)).map(([id, n]) => ({ k: 'item', id, n }))];
 }

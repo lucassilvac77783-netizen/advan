@@ -4,14 +4,14 @@ import { CASAS } from './dados.js';
 import { R, dist, damp, clamp } from './util.js';
 
 const TAU = Math.PI * 2, LONGE = 62;
-/** um por casa: região, centro e raio. As duas casas nobres de Valdória dividem o mesmo; os de Karn e Nasskara são do lado de fora do portão, porque lá dentro não se voa */
+/** um por casa: região, centro e raio. laje: em rua calçada, a roda é embutida no piso. As duas casas nobres de Valdória dividem o mesmo; os de Karn e Nasskara são do lado de fora do portão, porque lá dentro não se voa */
 export const POUSOS = [
   { reg: 'barrovelho', casas: ['barro1'], x: 23.1, z: 19, r: 6 }, { reg: 'valdoria', casas: ['nobre1', 'merc1'], x: -64.1, z: -63.4, r: 4.8 }, { reg: 'valdoria', casas: ['oper1'], x: 44.5, z: 94, r: 4.7 }, { reg: 'cinzal', casas: ['cinza1'], x: -21.5, z: -21.9, r: 6 }, { reg: 'marco', casas: ['front1'], x: -21.2, z: 33.7, r: 6 }, { reg: 'porto', casas: ['porto1'], x: -2.8, z: 53, r: 6 },
   { reg: 'naelis', casas: ['naelis1'], x: -21.9, z: -15.9, r: 6 }, { reg: 'ilvaran', casas: ['ilvaran1'], x: 57.1, z: -22.3, r: 6 }, { reg: 'sirelen', casas: ['sirelen1'], x: 34.8, z: 37.9, r: 6 }, { reg: 'lethien', casas: ['lethien1'], x: 70.6, z: .5, r: 6 }, { reg: 'cinzaflor', casas: ['cinzaflor1'], x: -25.6, z: -11.9, r: 6 },
   { reg: 'toldur', casas: ['toldur1'], x: -22.7, z: 37.6, r: 6 }, { reg: 'pico', casas: ['karn1'], x: 11.5, z: 78, r: 5.5 }, { reg: 'brasmund', casas: ['brasmund1'], x: -27.4, z: 53.4, r: 6 }, { reg: 'nevrak', casas: ['nevrak1'], x: -20.8, z: -26.5, r: 6 }, { reg: 'dhurgan', casas: ['dhurgan1'], x: -3.1, z: 26.4, r: 6 },
   { reg: 'ssathra', casas: ['ssathra1'], x: -40.8, z: 39.2, r: 6 }, { reg: 'zharuma', casas: ['zharuma1'], x: -71.2, z: -39.6, r: 6 }, { reg: 'dunas', casas: ['nasskara1'], x: 50.4, z: 25.4, r: 6 }, { reg: 'ishkar', casas: ['ishkar1'], x: 9.4, z: 31.2, r: 6 }, { reg: 'tizzal', casas: ['tizzal1'], x: -13, z: 3.8, r: 6 }, { reg: 'muzzga', casas: ['muzzga1'], x: 61.2, z: 32.6, r: 6 },
   { reg: 'izzara', casas: ['izzara1'], x: 23.2, z: -6.8, r: 6 }, { reg: 'altaneira', casas: ['altaneira1'], x: 7, z: 37.2, r: 6 }, { reg: 'moinho', casas: ['moinho1'], x: 9.8, z: 33, r: 6 }, { reg: 'ruvanel', casas: ['ruvanel1'], x: 67.2, z: 24.8, r: 6 }, { reg: 'ismirel', casas: ['ismirel1'], x: 16.4, z: 44.4, r: 6 }, { reg: 'thalorien', casas: ['thalorien1'], x: -48, z: -14.6, r: 6 },
-  { reg: 'uniao', casas: ['uniao1'], x: 95.5, z: -39.4, r: 6 }, { reg: 'uniao', casas: ['uniao2'], x: -94, z: -41.8, r: 6 }, { reg: 'uniao', casas: ['uniao3'], x: 76.9, z: -98.7, r: 5.2 }, { reg: 'uniao', casas: ['uniao4'], x: -74, z: -97.9, r: 6 },
+  { reg: 'uniao', casas: ['uniao1'], x: 95.5, z: -39.4, r: 6, laje: 1 }, { reg: 'uniao', casas: ['uniao2'], x: -94, z: -41.8, r: 6, laje: 1 }, { reg: 'uniao', casas: ['uniao3'], x: 76.9, z: -98.7, r: 5.2, laje: 1 }, { reg: 'uniao', casas: ['uniao4'], x: -74, z: -97.9, r: 6, laje: 1 },
 ];
 /** a casa onde ficam os seus companheiros */
 export const casaDosPets = (S) => (S.casas[S.lar] ? S.lar : Object.keys(S.casas)[0]);
@@ -20,10 +20,15 @@ export const pousoDe = (casa) => POUSOS.find((p) => p.casas.includes(casa));
 /** chão batido, pedras em volta, feno, cocho e uma placa. Entra na obra da região, antes de nascer o capim */
 export function* erguer(reg) {
   for (const p of POUSOS) {
-    if (p.reg !== reg.id) continue; const n = p.r < 5 ? 4 : 5, casa = reg.casas?.find((c) => p.casas.includes(c.id)) || reg.pontos.inicio, a0 = Math.atan2(casa.x - p.x, casa.z - p.z), em = (a, k) => [p.x + Math.sin(a) * k, p.z + Math.cos(a) * k];
+    if (p.reg !== reg.id) continue; const em = (a, k) => [p.x + Math.sin(a) * k, p.z + Math.cos(a) * k];
     for (const [k, l] of reg.plantas) reg.plantas.set(k, l.filter((q) => dist(q[0], q[1], p.x, p.z) > p.r + .4)); if (reg.nos) reg.nos = reg.nos.filter((q) => dist(q.x, q.z, p.x, p.z) > p.r + 1); yield;
-    reg.pintar('barro', (g) => { g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, k = p.r * (.86 + .05 * Math.sin(a * 3 + p.x) + .03 * Math.sin(a * 7)); g[i ? 'lineTo' : 'moveTo'](...em(a, k)); } g.fill(); }); yield;
-    reg.em(p.x, p.z, 0, (m) => { const y0 = reg.alt(p.x, p.z); for (let i = 0; i < 22; i++) { const a = a0 + .42 + i / 21 * (TAU - .84), k = p.r * .97, x = Math.sin(a) * k, z = Math.cos(a) * k; m.add(pedraG(i % 4), i % 3 ? '#9b949c' : '#857c88', { x, z, y: reg.alt(p.x + x, p.z + z) - y0 + .05, s: .19 + (i * 7 % 5) * .03, ry: i }); } }); yield;
+    if (!p.laje) reg.pintar('barro', (g) => { g.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * TAU, k = p.r * (.86 + .05 * Math.sin(a * 3 + p.x) + .03 * Math.sin(a * 7)); g[i ? 'lineTo' : 'moveTo'](...em(a, k)); } g.fill(); }); yield;
+  }
+  // lê a pintura do chão uma vez só, em faixas: ler tudo de uma vez era um tranco em toda cidade
+  if (POUSOS.some((p) => p.reg === reg.id)) yield* reg.lendo();
+  for (const p of POUSOS) {
+    if (p.reg !== reg.id) continue; const n = p.r < 5 ? 4 : 5, casa = reg.casas?.find((c) => p.casas.includes(c.id)) || reg.pontos.inicio, a0 = Math.atan2(casa.x - p.x, casa.z - p.z), em = (a, k) => [p.x + Math.sin(a) * k, p.z + Math.cos(a) * k];
+    reg.em(p.x, p.z, 0, (m) => { const y0 = reg.alt(p.x, p.z); for (let i = 0; i < 22; i++) { const a = a0 + .42 + i / 21 * (TAU - .84), k = p.r * .97, x = Math.sin(a) * k, z = Math.cos(a) * k; if (p.laje) m.add(cx(), i % 2 ? '#6f6a78' : '#8a7f62', { x, z, y: reg.alt(p.x + x, p.z + z) - y0 - .02, sx: p.r * .235, sy: .12, sz: .5, ry: a }, 0, false); else m.add(pedraG(i % 4), i % 3 ? '#9b949c' : '#857c88', { x, z, y: reg.alt(p.x + x, p.z + z) - y0 + .05, s: .19 + (i * 7 % 5) * .03, ry: i }); } }); yield;
     const cabe = (a, r) => { const [x, z] = em(a, p.r + .35); return !reg.ocupado(x, z, r) && reg.leitura(x, z)[1] < 70 && !(reg.funda(x, z) > 0); }, poe = (as, r, f) => { const a = as.map((q) => a0 + q).find((q) => cabe(q, r)); if (a != null) f(...em(a, p.r + .35), a); };
     poe([.5, -.5, .8, -.8], .3, (x, z, a) => P.placa(reg, x, z, a)); yield; poe([-.55, .95, -1, 1.3], .3, (x, z) => (reg.anao || reg.id === 'dhurgan' ? P.tocha(reg, x, z) : P.poste(reg, x, z))); yield; poe([2.2, 2.6, -2.2, 1.7, -1.7, 3.1], .85, (x, z) => P.feno(reg, x, z)); yield;
     poe([-2.4, -1.9, 3, 2, -2.8, 1.5], .8, (x, z, a) => reg.solida(x, z, a, (m) => { m.add(cxb(), '#7a5a3e', { sx: 1.7, sz: .62, sy: .46 }); m.add(cx(), '#5fa8c4', { y: .47, sx: 1.5, sz: .44, sy: .03 }, 0, false); for (const s of [-1, 1]) m.add(cxb(), '#5f4334', { x: s * .72, sx: .14, sz: .74, sy: .54 }); }, {})); yield;

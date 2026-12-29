@@ -2,6 +2,107 @@
 
 RPG de mundo fixo com expedições, para Android e Windows. Funciona sem internet, e com ela dá para jogar com amigos. Também roda no navegador: https://advan-rpg.netlify.app/ Por lukixinin.
 
+## O que mudou na versão 3.2
+
+- **Mais 124 ícones pintados** (330 ao todo): 52 habilidades, 40 companheiros, 32 de botões e atributos. `ferramentas/icones/fatia31.py` corta cada folha em `arte/icones`; `empacota.py` gera `www/ic`.
+- **Painel do jogo pintado**: medalhão do nível, molduras de vida, mana e chefe, aros dos botões e do minimapa, placas do menu e tábua do aviso. As folhas ficam em `arte/hud_u1.webp` e `arte/hud_u2.webp`; `ferramentas/icones/hud.py` recorta em `www/hud`.
+- **Bússola com os oito lados** (`BUSSOLA` em `src/atlas.js`): o mostrador e as letras giram, e as letras ficam sempre em pé.
+- **Celular em pé**: a tela Personagem e o painel têm arrumação própria para tela estreita.
+- Falas novas em `src/falas_32.js`.
+
+## O que mudou na versão 3.1
+
+- **Tela Personagem** (`src/tela_pessoa.js`): Mochila, Equipamento, Aparência e Personagem viraram uma só. À esquerda, a grade de cinco colunas com filtros; à direita, o boneco 3D que gira ao arrastar, com um lugar para cada peça; embaixo, os atributos. Clicar num lugar mostra só as peças dele.
+- **Deixar sem aparecer**: olhinho em cada peça e botão para a armadura toda. A defesa continua. O cartão da peça também tem "Só a aparência" e "Aparência do conjunto todo".
+- **Janela do menu** em madeira fosca com abas de ícone em cima; doze abas viraram nove. Profissões e Lembranças foram para Fama. Ícones das abas: `ferramentas/icones/abas.py`.
+- **Tinta fosca**: `ferramentas/icones/empacota.py` baixa a saturação e o brilho de todos os ícones.
+- O boneco da janela usa o motor do jogo (`Boneco`): desenha antes da cena e copia para um canvas, sem segundo contexto.
+- Falas novas em `src/falas_31.js`.
+
+## O que mudou na versão 3.0
+
+- **Ícones repintados**: 198 desenhos novos para itens, armas, armaduras, ovos e presentes, fiéis aos modelos 3D. Os aprovados ficam em `arte/icones`; `python3 ferramentas/icones/empacota.py` gera `www/ic`, os da wiki e a lista `src/icones_fotos.js`. `ic()` usa a pintura quando ela existe e o SVG antigo no resto.
+- **Cada metal com o seu desenho**: `icArma` escolhe a imagem da arma pelo tipo e pelo metal (treino, ferro, aço, prata viva, folha-lua, mithril e adamantina).
+- **Desenhos maiores** na mochila, nas lojas, na forja, na troca e na wiki.
+- **Música do menu inicial**: `www/musica/titulo.ogg`, tocada só até o jogo começar (`_menuAbre` e `_menuFecha` em `src/som.js`). As outras continuam feitas na hora.
+- Falas novas em `src/falas_30.js`.
+
+## O que mudou na versão 2.9
+
+- **Metal de fim de jogo pede nível**: adamantina só rende tudo no 85 e mithril no 95, na arma e na armadura (`rende`, `dominaArma` e `dominaPeca` em `src/dados.js`). Abaixo disso valem perto do melhor equipamento comum do nível.
+- **Experiência** (2.9.2): inimigo mais de 10 níveis abaixo rende cada vez menos, até 10%; mais de 5 acima conta como 5, com teto por morte (`xpInimigo`). A barra cresce mais depois do 30 e o companheiro tem teto por morte.
+- **Tinta de escamas** (2.9.1): na aba Pets, dragões e wyverns trocam para outra cor comum da mesma linhagem por moedas e cristais (`pintar` em `src/pets.js`).
+- **Diferença de nível conta**: contra bicho mais de 25 níveis acima, o golpe entra cada vez menos, até 15% (`entra`).
+
+## O que mudou na versão 2.8
+
+- **Níveis mais longos**: a barra (`xpNivel` em `src/dados.js`) cresce mais que a experiência dos bichos, então cada nível custa mais caça que o anterior, até o 100. Um teste em `testes/dados.test.mjs` garante isso.
+- **Roubo de vida com teto**: Runa de Água e peças que curam pelo golpe devolvem no máximo 3% da vida cheia por segundo (`ROUBO_MAX`, `sugar` em `src/jogador.js`).
+- **Cartografia**: Lunor em Naelis e Bragi em Toldur, para toda cidade inicial ter quem venda mapa. O mapa dobrado marca todos no continente, no mapa da cidade e no minimapa (`src/cartografos.js`).
+- Falas novas em `src/falas_28.js`.
+
+## O que mudou na versão 2.7
+
+- **Os quatro dias antes do barco**: centenas de falas novas em `src/falas_espera_mais.js` (rua por dia e por povo, crianças, guardas, balcões, conversas entre moradores, "Falar da viagem", roda de gente e quem se casou com você). O que você já ouviu vai no jogo salvo e só se repete quando a lista acaba (`nova` em `src/espera.js`).
+- **Recomeço**: quem estava no meio da espera volta aos quatro dias, uma vez só (`recomecaEspera` em `src/espera_regras.js`).
+
+## O que mudou na versão 2.6
+
+- **Bichos que bastam**: toda terra aberta tem o suficiente para fechar no mesmo dia o maior contrato da Guilda (`src/bandos.js`), e bando vencido dá lugar a outro em dois minutos, longe dos olhos (`VOLTA_BANDO` em `src/luta.js`).
+- **Ponto amarelo**: fica parado na porta do destino, sem mudar a cada terra; no minimapa, a bolinha pequena mostra a estrada. Se a terra da missão ficou sem bicho, ele leva a outra (`destino` e `_caca` em `src/missoes.js`).
+- **Nascente Seca**: a água e as grades só ficam onde há parede dos dois lados. Na Forja e no Relógio nenhuma peça de parede cai na boca do corredor.
+- **Falas novas** em `src/falas_26.js`.
+
+## O que mudou na versão 2.5
+
+Daqui em diante cada versão arruma uma cidade só. Esta é a **Cidade da União**.
+
+- **Lago**: a água voltou (a serra levantava o fundo; `relevo` em `src/cidade_uniao.js`).
+- **Gente na rua**: quem trava procura outro caminho de onde está, sem pular de lugar, e quem está no banco só levanta quando já sabe para onde ir (`src/gente.js`). Confira com `node testes/ruas_vivas.cjs uniao`. Cada loja sorteia os seus próprios fregueses.
+- **Montanha**: não se sobe mais a parede da serra, nem de lado (`paredao` em `src/mundo.js`), e as pedras são sólidas.
+- **Escadas, pouso e árvores**: a terra não sobra dos lados das escadas, o pouso dos dragões é um anel de laje no chão e nenhuma copa entra em casa.
+- **Paredes**: salão redondo, torre dos lagartos, cachoeiras e grades das casas élficas não se atravessam mais (a torre e as grades valem para todas as cidades).
+- **Câmera e sombra**: mastro fino não puxa a câmera; espremida num beco, ela esconde o herói em vez de entrar na cabeça dele (`src/main.js`). Borda de sombra lisa no jogo todo (`src/toon.js`).
+- **Falas novas** em `src/falas_25.js`.
+
+## O que mudou na versão 2.4
+
+- **Câmera nas portas**: quem sai de uma construção aparece uns passos à frente da porta, e a câmera escolhe o lado sem parede, arco ou beiral na frente (`por` e `_nota` em `src/jogador.js`, `praFora` em `src/main.js`). Encostado numa parede ela olha de cima. A vista de cada porta vem pronta de `src/vistas.js`; refaça com `node ferramentas/vistas.cjs` quando uma cidade ganhar ou mudar de porta. Confira com `node testes/vista.cjs`.
+- **Palácio da União**: as colunas das portas são sólidas, a câmera não passa das paredes do salão e os quadros ficam entre as colunas (`src/palacio_uniao.js`).
+- **Gente nas portas**: ninguém é empurrado contra a parede ao desviar, e quem sai do caminho procura outro (`_cabe` e `_ida` em `src/gente.js`). Confira com `node testes/saida_cupula.cjs`.
+- **Falas novas** em `src/falas_24.js`.
+
+## O que mudou na versão 2.3
+
+- **Cidade da União**: montanha gigante atrás do castelo, ligada à serra; sem o muro do oeste; estradas longe do paredão. A entrada do Coração da Serra fica no chão, ao pé da montanha (`src/entradas_fundas.js`). Entrada nova da Jazida em `src/boca_jazida.js`.
+- **Equilíbrio**: 3 pontos por nível (saves antigos recebem os pontos de volta), adamantina mais forte, inimigos da Jazida mais fortes, menos minério por masmorra.
+- **Encaixe com o chão**: a base de cada peça desce até o terreno (`_enterra` em `src/mundo.js`); pisos e degraus não engolem mais o pé.
+- **Sem tranco nas viagens**: nenhum pedaço grande da montagem de uma cidade ou do Palácio na Nuvem roda de uma vez (`src/passagem.js`, `src/pouso.js`, `src/nuvem.js`). Meça com `node testes/passos.cjs`.
+- **Texturas e paredes que piscavam**: confira com `node testes/tremula.cjs`; encaixes com `node testes/encaixe.cjs`.
+- **Falas novas** em `src/falas_23.js`.
+- **Brasmund**: o trilho suspenso contorna as casas por trás, nenhuma estaca fica na frente de porta (`suspenso` em `src/vilas_anas.js`) e toda forja tem portão.
+- **Esquiva** avança um pouco mais, parado ou correndo (`node testes/dash.cjs`).
+- **A fama corre**: reputação ganha numa cidade se espalha pelas outras (`espalha` em `src/memoria.js`).
+- **Conversa em pleno voo**: o par continua na garupa enquanto você responde (`node testes/voo_papo.cjs`).
+- **Em casa, sem armadura**: só a roupa aparece no corpo; a defesa continua valendo (`armadura` em `src/jogador.js`).
+- **Cada Guilda tem o seu quadro**: bichos, material e masmorras saem das terras em volta da cidade (`TERRENO` e `MORA` em `src/guilda.js`).
+- **Sala e quarto trocados**: o cômodo grande é a sala e o da direita é o quarto. Casa já mobiliada troca os móveis sozinha, uma vez (`trocaQuarto` em `src/planta.js`).
+- `PROTOCOLO` 6: quem joga junto precisa da mesma versão.
+
+## O que mudou na versão 2.2
+
+- **Coração da Serra** (`adamante`, nível 85), ao pé da montanha da Cidade da União: pilares de ímã, três travas e Gorm. Dá esmeralda e adamantina. Conjunto e armas de adamantina em `src/armadura_heroi.js` e `src/dados.js`.
+- **Jazida mais difícil** (`src/luta.js`, `src/masmorras_fundas.js`): só adamantina ou mithril machucam, poção não funciona, guardas protegem quem atira, bonecos miram em quem conjura, veio escuro bebe mana. Hrodmar tem três fases e uma casca que só as bigornas da arena racham.
+- **Quatro dias antes do barco** (`src/espera.js`, contas em `src/espera_regras.js`, falas em `src/falas_espera.js`): falas de cada dia, desconto, fãs que cercam você, conversas com o par. `flags.ilha` guarda o dia do pedido.
+- **Despedida e volta no porto** (`src/partida.js`), cerimônia e estátua na praça da União, crianças brincando de General.
+- **Falas do dia a dia** em `src/falas_22.js`: cada frase de rua precisa da sua resposta em `RESP_22` (o teste cobra).
+- `PROTOCOLO` 5: quem joga junto precisa da mesma versão.
+
+## O que mudou na versão 2.1
+
+- **Palácio na Nuvem secreto**: ele só passa no céu depois que a missão "O ferreiro que cansou do chão" começa, e nenhum ponto do mapa mostra onde está (`src/nuvem.js`, `src/missoes.js`).
+- **Serra da Cidade da União**: larga, com vários picos, rocha exposta e degraus com mato, dos dois lados da cidade e para fora dela (`serraUniao` em `src/terra.js`). As estradas do Ermo e de Ishkar passam no vale entre as duas partes. Paredão não se sobe a pé.
+
 ## O que mudou na versão 2.0.1
 
 - **Site novo**: jogo, wiki, downloads, atualização e o correio do multiplayer (`/api/sala`) moram em advan-rpg.netlify.app. O site antigo só atende quem ainda tem a 1.9.
@@ -35,7 +136,7 @@ RPG de mundo fixo com expedições, para Android e Windows. Funciona sem interne
 
 ## O que mudou na versão 1.8
 
-- **Progressão até o 100**: 4 pontos por nível, até 100 por atributo (`PONTOS_NIVEL`, `NIVEL_MAX`, `AT_MAX`). XP, ovos e itens de masmorra 35% mais difíceis (`xpNivel` e `RARO` em `src/dados.js`, `temOvo` em `src/estado.js`). Quem já jogava recebe os pontos que faltavam (`acertaPontos`).
+- **Progressão até o 100**: 3 pontos por nível, até 100 por atributo (`PONTOS_NIVEL`, `NIVEL_MAX`, `AT_MAX`). XP, ovos e itens de masmorra 35% mais difíceis (`xpNivel` e `RARO` em `src/dados.js`, `temOvo` em `src/estado.js`). Quem já jogava recebe os pontos que faltavam (`acertaPontos`).
 - **Cinco masmorras** (`src/masmorras_fundas.js`, entradas em `src/entradas_fundas.js`, bichos em `src/bichos_novos.js` e `src/bichos_fundos.js`), com chefe, arma e armadura. Testes: `masmorra_lisa.cjs` (quadros, peças que somem, bichos fora do chão), `masmorras_dupla.cjs` (a dois), `flutua.cjs`, `paredes.cjs` e `masmorras.cjs`.
 - **Garupa** (`src/carona.js`): o amigo sobe atrás na montaria e voa junto. Teste: `testes/garupa.cjs`.
 - **Seis companheiros**: panda-vermelho, axolote, mariposa da lua, pinguim, camaleão e fênix.
@@ -126,7 +227,7 @@ RPG de mundo fixo com expedições, para Android e Windows. Funciona sem interne
 - Signe e Torvald entram na lista de quem aceita casar.
 - Dez pets novos, ovo de folha e ovo de pedra, e quatro montarias: cabra, cervo, urso e grifo, que voa. Os pets atacam mais rápido e sempre. Dragões de olhos mais afiados.
 - Casa viva: sente, deite, faça carinho nos pets, que agora andam pela casa toda. Quem mora com você também faz carinho neles e abraça você.
-- Aba Aparência, no Equipamento: o visual de uma peça com os atributos de outra.
+- Aparência, na tela Personagem: o visual de uma peça com os atributos de outra.
 - Muito mais conversa: opção “Conversar”, com perguntas dos dois lados, e respostas que combinam com o que foi dito.
 - Calçamento novo nas cidades.
 - Sem setas no chão. Toda missão mostra um ponto amarelo no mapa.
@@ -174,7 +275,7 @@ RPG de mundo fixo com expedições, para Android e Windows. Funciona sem interne
 - Quatro novos pares: Bruna, Caelum, Zarra e Dr. Edmund. Quem se casa com você segue junto, luta, sobe na garupa e se muda para a sua casa.
 - Nove histórias pessoais, cada uma com uma lembrança permanente.
 - Dragões por elemento e vocação, com golpes supremos e cores raras. Lobo e javali podem virar companheiros, e domador agora é profissão.
-- Casas com cozinha, sala, banheiro e canto dos pets. Dá para cozinhar, tomar banho e pagar a reforma das casas baratas.
+- Casas com sala, quarto, cozinha, banheiro e canto dos pets. Dá para cozinhar, tomar banho e pagar a reforma das casas baratas.
 - Loja própria, com vitrine, preços, fregueses e ajudante.
 - Fama em seis caminhos, com cartas, títulos e estátua na praça. E encomendas malucas.
 - Treino com halteres, saco e barra. O corpo muda aos poucos.

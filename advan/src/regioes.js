@@ -4,6 +4,7 @@ import { toldur, trovao, brasmund, nevrak, dhurgan, ermo } from './vilas_anas.js
 import { ssathra, zharuma, nasskara, ishkar, tizzal, muzzga, izzara, savana, dunas } from './vilas_lagartos.js';
 import { uniao } from './cidade_uniao.js';
 import { ilha } from './ilha.js';
+import { reforca } from './bandos.js';
 import { altaneira, moinho, ruvanel, ismirel, thalorien } from './cidades_novas.js';
 import { naelis, ilvaran, sirelen, lethien, cinzaflor, bosque } from './reino.js';
 import { Regiao, casa, casando, P, rio, ponteNaVia, distLinha, Montador, cx, cxb, trap, cil, esf, ico, pedraG, prisma, mecha, tom, paredao } from './mundo.js';
@@ -18,6 +19,7 @@ import { MATA, CAVERNA, BATALHA, ACAMPAMENTO, TERRAS, VAUS } from './lugares.js'
 import { linhaRio, leito, margem, planalto } from './terra.js';
 import { cinzal, marco, porto } from './cidades.js';
 import { alturaCaminhos, aplaina, assentada, viasEm, norte, brejo, velha, campos } from './terras_livres.js';
+import { MINERIO } from './dados.js';
 export { interiorNpc };
 
 /* Onde cada região fica, o tamanho dela, as saídas e a altura na beira vêm de lugares.js e terra.js: aqui só se faz o miolo.
@@ -206,7 +208,7 @@ export function interior(id, moveis, com = {}) {
     comodo(R, { ...k, l: r.l, p: r.p, janelas: n ? [[r.id === 'banho' ? -r.l * .22 : 0, -r.p / 2, 0]] : [[r.l * (r.lado === 'o' ? -1 : 1) * .5, r.p * .12, r.lado === 'o' ? Math.PI / 2 : -Math.PI / 2]] }, { x: r.x, z: r.z, g: r.g, vaos: v, fina: f, semPorta: true });
     // por cima fica escuro: de um cômodo só se vê o outro pela porta
     r.teto = tampa(r, r, v); r.g.add(r.teto);
-    const p = portaDe(id, r), g = new T.Group(), m = new Montador(), u = new T.Group(); m.dentro({ x: p.x, z: p.z, ry: n ? 0 : Math.PI / 2 }, () => { for (const s of [-1, 1]) m.add(cxb(), c.roda, { x: s * (VAO / 2 - .02), sx: .16, sz: GAP + .12, sy: ALTO_VAO }); m.add(cxb(), c.roda, { y: ALTO_VAO - .06, sx: VAO + .24, sz: GAP + .14, sy: .2 }); m.add(cxb(), tom(c.piso, .8), { y: -.05, sx: VAO, sz: GAP + .04, sy: .062 }, 0, false); }); u.add(m.malha(matCena, { sombra: false })); R.grupo.add(u); R.umbrais.push({ g: u, r });
+    const p = portaDe(id, r), g = new T.Group(), m = new Montador(), u = new T.Group(); m.dentro({ x: p.x, z: p.z, ry: n ? 0 : Math.PI / 2 }, () => { for (const s of [-1, 1]) m.add(cxb(), c.roda, { x: s * (VAO / 2 - .02), sx: .16, sz: GAP + .12, sy: ALTO_VAO }); m.add(cxb(), c.roda, { y: ALTO_VAO - .06, sx: VAO + .24, sz: GAP + .14, sy: .2 }); m.add(cxb(), tom(c.piso, .8), { y: -.05, sx: VAO, sz: GAP + .04, sy: .062 }, 0, false); }); u.add(m.malha(matCena, { sombra: false })); R.grupo.add(u); R.umbrais.push({ g: u, r, x: p.x, z: p.z });
   }
   main.teto = tampa(c, main, vaos); main.g.add(main.teto);
   // onde ainda dá para abrir um cômodo: contorno de giz na parede e o papel do orçamento
@@ -230,9 +232,14 @@ function tampa(c, r, vaos) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(ps, 3)); g.setIndex(ix); return new T.Mesh(g, matTeto);
 }
 /** esconde o cômodo que fica entre a câmera e quem ela olha, e destampa só aquele em que a pessoa está */
-export function verComodos(R, cx0, cz0, x, z) {
-  const aqui = acha(R.comodos, x, z), cruza = (r) => { let a = 0, b = 1; for (const [o, d, c, h] of [[cx0, x - cx0, r.x, r.l / 2 - .15], [cz0, z - cz0, r.z, r.p / 2 - .15]]) { if (Math.abs(d) < 1e-6) { if (Math.abs(o - c) > h) return false; continue; } let p = (c - h - o) / d, q = (c + h - o) / d; if (p > q) [p, q] = [q, p]; a = Math.max(a, p); b = Math.min(b, q); if (a > b) return false; } return true; };
-  for (const r of R.comodos) { r.ve = r === aqui || !cruza(r); r.g.visible = r.ve; if (r.teto) r.teto.visible = r !== aqui; } for (const u of R.umbrais) u.g.visible = u.r.ve && R.comodos[0].ve; return aqui;
+export function verComodos(R, cx0, cz0, x, z, t = null) {
+  // folga: quanto a caixa do cômodo cresce (ou encolhe, se for negativa) na conta
+  const cruza = (r, folga) => { let a = 0, b = 1; for (const [o, d, c, h] of [[cx0, x - cx0, r.x, r.l / 2 + folga], [cz0, z - cz0, r.z, r.p / 2 + folga]]) { if (Math.abs(d) < 1e-6) { if (Math.abs(o - c) > h) return false; continue; } let p = (c - h - o) / d, q = (c + h - o) / d; if (p > q) [p, q] = [q, p]; a = Math.max(a, p); b = Math.min(b, q); if (a > b) return false; } return true; };
+  const dentro = (r) => Math.max(Math.abs(x - r.x) - r.l / 2, Math.abs(z - r.z) - r.p / 2), perto = acha(R.comodos, x, z); const antes = R._aqui; let aqui = antes; if (t == null || !aqui || (perto !== aqui && (dentro(perto) < -.3 || dentro(aqui) > .75))) aqui = perto; R._aqui = aqui;
+  // some na hora em que atrapalha; só volta quando a linha da câmera saiu de perto dele por um tempo. Sem isso a parede piscava com a câmera fora da casa
+  // passando pela porta nada troca: o cômodo sumia dois quadros antes de a pessoa entrar nele
+  const porta = t != null && R.umbrais.find((u) => Math.hypot(u.x - x, u.z - z) < 1.15);
+  for (const r of R.comodos) { if (porta && r !== aqui && (r === porta.r || r === R.comodos[0])) { if (r === antes && cruza(r, -.15)) { r.ve = false; r.some = t; } r.g.visible = r.ve; if (r.teto) r.teto.visible = true; continue; } if (r === aqui) { r.ve = true; r.some = null; } else if (t == null) r.ve = !cruza(r, -.15); else if (cruza(r, r.ve ? -.15 : 1.1)) { r.ve = false; r.some = t; r.quer = null; } else if (!r.ve) { /* só volta se ficar livre por um instante: aparecer e sumir em seguida é piscar */ if (r.quer == null || t < r.quer) r.quer = t; if (t - r.quer > .8 && (r.some == null || t - r.some > .7 || t < r.some)) r.ve = true; } r.g.visible = r.ve; if (r.teto) r.teto.visible = r !== aqui; } for (const u of R.umbrais) u.g.visible = u.r.ve && R.comodos[0].ve; return aqui;
 }
 
 /* ================= EXPEDIÇÕES ================= */
@@ -260,7 +267,7 @@ export function expedicao(tipo, semente, nivel = 1) {
   for (const q of S) { if (q.tipo === 'inicio') continue;
     if (q.tipo === 'luta') { k++; const horda = tipo === 'caverna' && k % 2 === 0, qt = horda ? 4 + 2 * Math.min(5, nivel) : clamp(r.int(1, 3) + Math.floor(k / 3), 1, 5); const c = dentro(q, .3); R.grupos.push({ x: c[0], z: c[1], tipos: Array.from({ length: qt }, (_, i) => (horda ? (i % 5 === 4 ? 'goblin_arco' : i % 7 === 6 ? 'goblin_xama' : 'goblin') : r.de(T1))), horda, raio: q.r * .6, ativa: q.r }); }
     if (q.tipo === 'extra') R.baus.push({ x: q.x, z: q.z, ry: r() * 6 });
-    const rec = { mata: ['erva', 'erva', 'cogumelo', 'flor_lua', 'madeira'], mina: ['cobre', 'ferro', 'ferro', 'carvao', 'gema', 'prata'], caverna: ['ferro', 'carvao', 'cogumelo', 'gema'] }[tipo]; for (let i = 0; i < (q.tipo === 'extra' ? 3 : q.tipo === 'chefe' ? 0 : r.int(1, 3)); i++) { const a = r() * 6.283, x = q.x + Math.sin(a) * q.r * .72, z = q.z + Math.cos(a) * q.r * .72; if (R.sdf(x, z) < -1.4 && !R.ocupado(x, z, .9)) { let t = r.de(rec); if (t === 'prata' && nivel < 3) t = 'ferro'; R.nos.push({ tipo: t, x, z }); } }
+    const rec = { mata: ['erva', 'erva', 'cogumelo', 'flor_lua', 'madeira'], mina: ['cobre', 'ferro', 'ferro', 'carvao', 'gema', 'prata'], caverna: ['ferro', 'carvao', 'cogumelo', 'gema'] }[tipo]; for (let i = 0; i < (q.tipo === 'extra' ? 3 : q.tipo === 'chefe' ? 0 : r.int(1, 3)); i++) { const a = r() * 6.283, x = q.x + Math.sin(a) * q.r * .72, z = q.z + Math.cos(a) * q.r * .72; if (R.sdf(x, z) < -1.4 && !R.ocupado(x, z, .9)) { let t = r.de(rec); if (t === 'prata' && nivel < 3) t = 'ferro'; if (!MINERIO.has(t) || r() < .65) R.nos.push({ tipo: t, x, z }); } }
     if (cav) for (let i = 0; i < (q.tipo === 'chefe' ? 6 : 3); i++) { const a = i / (q.tipo === 'chefe' ? 6 : 3) * 6.283 + .4, x = q.x + Math.sin(a) * (q.r - 2), z = q.z + Math.cos(a) * (q.r - 2); if (R.sdf(x, z) < -.4 && !R.ocupado(x, z, .3) && !R.nos.some((o) => Math.hypot(o.x - x, o.z - z) < 1.2)) P.tocha(R, x, z, 1.9); }
     for (let i = 0; i < 4; i++) { const p = dentro(q, .9); if (R.ocupado(p[0], p[1], 1.6) || R.nos.some((o) => Math.hypot(o.x - p[0], o.z - p[1]) < 2.5) || Math.hypot(p[0] - q.x, p[1] - q.z) < 4) continue; if (cav) { r() < .6 ? R.planta('estalagmite', p[0], p[1], r.entre(.7, 1.1)) : tipo === 'caverna' ? P.caixote(R, p[0], p[1]) : R.planta('pedra', p[0], p[1], r.entre(.7, 1.2)); } else R.planta(r.de(['pedra', 'tronco', 'arbusto', 'arbusto']), p[0], p[1], r.entre(.7, 1.2)); } }
   if (!cav) { R.espalhar('flor', 90, { folga: .5, se: (x, z) => R.sdf(x, z) < -1 }); R.espalhar('cogumelos', 30, { folga: .6, se: (x, z) => R.sdf(x, z) < 0 }); R.espalhar('arbusto', 60, { folga: 1.2, se: (x, z) => { const d = R.sdf(x, z); return d > -2 && d < 1; } }); }
@@ -271,5 +278,6 @@ export function expedicao(tipo, semente, nivel = 1) {
   R.pontos = { inicio: { x: ini.x, z: ini.z, ry: Math.PI }, renasce: { x: ini.x, z: ini.z, ry: Math.PI } }; R.saidas = []; R.gente = []; return R.finalizar();
 }
 /** cada região aberta é montada aos poucos: quem tem pressa pede tudo de uma vez em CRIAR, quem anda pelo mundo gasta um pedaço por quadro em OBRA */
-export const OBRA = { barrovelho, estrada, valdoria, cinzal, marco, porto, norte, brejo, velha, campos, naelis, ilvaran, sirelen, lethien, cinzaflor, bosque, toldur, trovao, brasmund, nevrak, pico, karn, dhurgan, ermo, ssathra, zharuma, nasskara, ishkar, tizzal, muzzga, izzara, savana, dunas, altaneira, uniao, ilha, moinho, ruvanel, ismirel, thalorien };
+const PLANTA = { barrovelho, estrada, valdoria, cinzal, marco, porto, norte, brejo, velha, campos, naelis, ilvaran, sirelen, lethien, cinzaflor, bosque, toldur, trovao, brasmund, nevrak, pico, karn, dhurgan, ermo, ssathra, zharuma, nasskara, ishkar, tizzal, muzzga, izzara, savana, dunas, altaneira, uniao, ilha, moinho, ruvanel, ismirel, thalorien };
+export const OBRA = Object.fromEntries(Object.entries(PLANTA).map(([k, f]) => [k, function* () { return yield* reforca(yield* f()); }]));
 export const CRIAR = Object.fromEntries(Object.entries(OBRA).map(([k, f]) => [k, () => deUmaVez(f())]));

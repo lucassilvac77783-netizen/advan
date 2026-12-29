@@ -12,8 +12,22 @@ test('missões têm dono, lugar e recompensa válida', () => { for (const [k, M]
 test('casamento só com adultos', () => { for (const [id, N] of Object.entries(NPCS)) if (N.romance) assert.ok(!/crian/.test(id) && !(N.ap.altura < .75 && N.ap.raca === 'humano'), id); });
 test('salvar, exportar e trazer de volta', () => { const S = E.novoEstado('Teste', PADRAO()); S.ouro = 321; E.dar(S, 'erva', 4); E.salvar(S); assert.equal(E.carregar().ouro, 321); const volta = E.importar(E.exportar(S)); assert.equal(volta.mochila.erva, 4); assert.equal(volta.nome, 'Teste'); assert.throws(() => { const r = E.importar('{"nada":1}'); if (!r) throw new Error('vazio'); }); });
 test('cair perde só parte do que foi juntado na saída', () => { const S = E.novoEstado('T', PADRAO()); S.ouro = 100; E.dar(S, 'ferro', 10); E.guardarViagem(S); E.dar(S, 'erva', 10, { viagem: true }); const p = E.cair(S); assert.equal(S.ouro, 100); assert.equal(S.mochila.ferro, 10); assert.ok(p.erva >= 2 && p.erva <= 4, JSON.stringify(p)); assert.equal(S.mochila.erva, 10 - p.erva); });
+test('dungeon fraca rende pouco e dungeon forte demais não dá salto de nível', () => {
+  const m = D.INIMIGOS.roi_ferro, g = D.INIMIGOS.gorm; assert.ok(Math.abs(D.xpInimigo(m, 37, 85) - m.xp * D.escala(37).xp * .1) < 1e-6); assert.equal(D.xpInimigo(m, 40, 45), m.xp * D.escala(40).xp);
+  assert.ok(D.xpInimigo(g, 103, 25) <= D.xpNivel(25) * .5); assert.ok(D.xpInimigo(m, 103, 25) <= D.xpNivel(25) * .05); assert.ok(D.xpInimigo(m, 45, 40) === m.xp * D.escala(45).xp);
+});
+test('tinta de escamas: cobra, só dá cor comum e a de nascença volta de graça', async () => { const P = await import('../src/pets.js');
+  const S = { ouro: 700, mochila: { gema: 3 } }, p = { tipo: 'dragao', var: 'fogo', cor: 2, nivel: 1 }; assert.equal(P.pintar(S, p, 4), false); assert.equal(P.pintar(S, p, 0), true); assert.deepEqual([S.ouro, S.mochila.gema, p.cor, p.corN], [100, undefined, 0, 2]);
+  assert.equal(P.pintar(S, p, 1), false); assert.equal(P.pintar(S, p, 2), true); assert.deepEqual([S.ouro, p.cor, p.corN], [100, 2, undefined]); assert.equal(P.coresTinta({ tipo: 'gato', cor: 0 }).length, 0);
+});
+test('metal de fim de jogo só rende tudo no nível dele', () => {
+  const S = E.novoEstado('M', PADRAO()); S.at.forca = 75; S.armas = [{ id: 'a', tipo: 'martelo', tier: D.MITHRIL, q: 3 }, { id: 'b', tipo: 'martelo', tier: 4, q: 3 }]; const atq = (n, a) => { S.nivel = n; S.arma = a; return E.numeros(S).atq; };
+  assert.ok(atq(25, 'a') < atq(25, 'b') * 1.15); assert.ok(Math.abs(atq(95, 'a') / atq(95, 'b') - 11.3 / 4) < .01); for (let n = 2; n <= 100; n++) assert.ok(D.rende(n) >= D.rende(n - 1));
+  assert.equal(D.dominaArma(4, 1), 1); assert.equal(D.dominaPeca('mithril', 95), 1); assert.equal(D.dominaPeca('real', 1), 1); assert.equal(D.entra(50, 25), 1); assert.equal(D.entra(85, 25), .15);
+});
+test('cada nível custa mais bichos que o anterior', () => { let a = 0; for (let n = 5; n < 100; n++) { const q = D.xpNivel(n) / D.escala(n).xp; assert.ok(q > a, `nível ${n}`); a = q; } });
 test('nível sobe e abre habilidade', () => { const S = E.novoEstado('T', PADRAO()); E.darXp(S, 1e5); assert.ok(S.nivel > 5 && Number.isFinite(S.xp)); });
-test('armaduras: peças, receitas, lojas e contas', () => { for (const [k, A] of Object.entries(D.ARMADURAS)) { assert.ok(D.LUGARES[A.lugar] && D.CHAPA[A.conj] && A.def > 0 && A.preco > 0, k); } for (const f of D.FORJA) { if (f.peca) assert.ok(D.ARMADURAS[f.peca], f.id); for (const i of Object.keys(f.custo)) assert.ok(D.ITENS[i], `${f.id}: ${i}`); } for (const e of ['cervo', 'golem_rei', 'rei_goblin', 'corvo']) assert.ok(Object.values(D.ARMADURAS).some((A) => A.chefe === e), e);
+test('armaduras: peças, receitas, lojas e contas', () => { for (const [k, A] of Object.entries(D.ARMADURAS)) { assert.ok(D.LUGARES[A.lugar] && D.CHAPA[A.conj] && (A.so || (A.def > 0 && A.preco > 0)), k); } for (const f of D.FORJA) { if (f.peca) assert.ok(D.ARMADURAS[f.peca], f.id); for (const i of Object.keys(f.custo)) assert.ok(D.ITENS[i], `${f.id}: ${i}`); } for (const e of ['cervo', 'golem_rei', 'rei_goblin', 'corvo']) assert.ok(Object.values(D.ARMADURAS).some((A) => A.chefe === e), e);
   const S = E.novoEstado('T', PADRAO()), a = E.numeros(S); for (const s of Object.keys(D.LUGARES)) assert.equal(E.ganharPeca(S, `${s}_ferro`, 0), 'nova'); const b = E.numeros(S); assert.ok(b.def > a.def + .15 && b.vidaMax > a.vidaMax, 'conjunto de ferro protege'); assert.equal(b.ve.conj, 'ferro'); assert.equal(E.ganharPeca(S, 'elmo_ferro', 0), null); assert.equal(E.ganharPeca(S, 'elmo_ferro', 2), 'melhor'); S.esconde.elmo = true; assert.ok(!E.visArmadura(S).elmo && E.visArmadura(S).peitoral === 'ferro');
   const v = E.novoEstado('V', PADRAO()); v.colete = 2; delete v.armaduras; delete v.veste; const n = E.arrumar(v); assert.equal(n.veste.peitoral, 'peitoral_ferro'); assert.equal(n.colete, 0); });
 test('pets: espécies, ovos, níveis e o cavalo do jogo antigo', async () => {
@@ -86,8 +100,8 @@ test('progressão: o que o guia diz bate com as contas do jogo', async () => {
   n = faz({ vigor: 1 }); perto(n.vidaMax - b.vidaMax, P.vigor.vida, 'vigor'); perto((1 - n.def) / (1 - b.def), 1 - P.vigor.def, 'vigor na defesa');
   n = faz({ agil: 1 }); perto(n.vel / b.vel - 1, P.agil.vel, 'passo'); perto(b.tempo / n.tempo - 1, P.agil.vatq, 'ritmo'); perto(n.crit - b.crit, P.agil.crit, 'crítico');
   n = faz({}, { nivel: 2 }); perto(n.vidaMax - b.vidaMax, G.NIVEL_DA.vida, 'vida por nível'); perto(n.manaMax - b.manaMax, G.NIVEL_DA.mana, 'mana por nível'); perto(n.atq / b.atq - 1, G.NIVEL_DA.dano, 'dano por nível');
-  n = faz({}, { musc: 100 }); perto(n.atq / b.atq - 1, .06, 'treino no dano'); assert.ok(Math.abs(n.vidaMax / b.vidaMax - 1.08) < .01); { const S = E.novoEstado('N', PADRAO()); E.darXp(S, D.xpNivel(1)); assert.equal(S.nivel, 2); assert.equal(S.pontos, 2 * G.NIVEL_DA.pontos); E.darXp(S, 1e9); assert.equal(S.nivel, D.NIVEL_MAX); assert.equal(S.pontos, 4 * D.AT_MAX, 'no topo dá para encher os quatro'); E.darXp(S, 1e9); assert.equal(S.nivel, D.NIVEL_MAX);
-    const V = E.novoEstado('V', PADRAO()); V.nivel = 70; V.pontos = 3; V.at.forca = 130; V.at.agil = 5; E.acertaPontos(V); assert.deepEqual([V.at.forca, V.pontos], [100, 175]); E.acertaPontos(V); assert.equal(V.pontos, 175); let com = 0; for (let i = 0; i < 4000; i++) com += E.temOvo('estrada', i % 40, i); assert.ok(Math.abs(com / 4000 - D.RARO) < .06, `ninhos com ovo: ${com / 4000}`); }
+  n = faz({}, { musc: 100 }); perto(n.atq / b.atq - 1, .06, 'treino no dano'); assert.ok(Math.abs(n.vidaMax / b.vidaMax - 1.08) < .01); { const S = E.novoEstado('N', PADRAO()); E.darXp(S, D.xpNivel(1)); assert.equal(S.nivel, 2); assert.equal(S.pontos, 2 * G.NIVEL_DA.pontos); E.darXp(S, 1e9); assert.equal(S.nivel, D.NIVEL_MAX); assert.equal(S.pontos, 3 * D.AT_MAX, 'no topo dá para encher três dos quatro'); E.darXp(S, 1e9); assert.equal(S.nivel, D.NIVEL_MAX);
+    const V = E.novoEstado('V', PADRAO()); V.nivel = 70; V.pontos = 3; V.at.forca = 130; V.at.agil = 5; E.acertaPontos(V); assert.deepEqual([V.at.forca, V.pontos], [100, 105]); E.acertaPontos(V); assert.equal(V.pontos, 105); let com = 0; for (let i = 0; i < 4000; i++) com += E.temOvo('estrada', i % 40, i); assert.ok(Math.abs(com / 4000 - D.RARO) < .06, `ninhos com ovo: ${com / 4000}`); }
   for (const t of G.TEMAS) { assert.ok(IC[t.ic], t.ic); assert.ok(!/undefined|NaN|null/.test(t.nome + t.txt + t.l.join(' ')), t.k); }
   for (let nivel = 1; nivel <= 60; nivel++) { const S = E.novoEstado('A', PADRAO()); S.nivel = nivel; if (nivel > 2) { S.estilo = 'interna'; S.elem = 'fogo'; S.armas = [{ id: 'a', tipo: 'espada', tier: 0, q: 0 }]; S.arma = 'a'; } S.pontos = nivel % 3; const l = G.agora(S); assert.ok(l.length && l.length <= 4); for (const q of l) { assert.ok(IC[q.ic], q.ic); assert.ok(!/undefined|NaN/.test(q.nome + q.txt), q.txt); } assert.ok(G.masmorraAgora(S).nivel <= Math.max(2, nivel + 1)); }
 });
@@ -109,7 +123,7 @@ test('cada morador, loja, casa e missão tem um nome interno só dele', async ()
   assert.deepEqual(ruim, []); assert.ok(Object.keys(donos).length > 300);
 });
 test('cada chefe larga uma arma e uma peça só dele, e a arma aparece em tudo', async () => { const { IC } = await import('../src/icones.js');
-  const chefes = Object.keys(D.INIMIGOS).filter((k) => D.INIMIGOS[k].chefe && D.NOMES_REI[k]); assert.equal(Object.keys(D.LENDARIAS).length, 22); const S = E.novoEstado('A', PADRAO()); S.nivel = 30;
+  const chefes = Object.keys(D.INIMIGOS).filter((k) => D.INIMIGOS[k].chefe && D.NOMES_REI[k]); assert.equal(Object.keys(D.LENDARIAS).length, 23); const S = E.novoEstado('A', PADRAO()); S.nivel = 30;
   for (const k of new Set([...chefes, ...Object.values(D.LENDARIAS).map((l) => l.chefe)])) { const a = D.ARMA_DO_CHEFE[k]; if (!D.INIMIGOS[k]?.chefe) assert.fail(k); assert.ok(a, `${k} sem arma`); assert.equal(Object.values(D.ARMADURAS).filter((p) => p.chefe === k).length, 1, `${k} sem peça`); }
   for (const [k, L] of Object.entries(D.LENDARIAS)) { assert.ok(IC[k], k); const w = E.novaArma(L.tipo, 3, 1, null, k), c = E.novaArma(L.tipo, 3, 1); S.armas = [w, c]; S.arma = c.id; const b = E.numeros(S); S.arma = w.id; const n = E.numeros(S); assert.ok(n.atq > b.atq * 1.1, k); assert.ok(E.nomeArma(w).startsWith(L.nome)); assert.ok(E.precoArma(w) > E.precoArma(c)); for (const f in L.f) assert.ok(L.f[f] > 0); }
 });
@@ -122,3 +136,20 @@ test('troca: só exige moedas quando um lado vale muito mais, e nada some nem se
 });
 
 test('toda arma de chefe tem desenho', async () => { const { ARMA_CHEFE } = await import('../src/armas_chefe.js'); for (const k of Object.keys(D.LENDARIAS)) assert.equal(typeof ARMA_CHEFE[k], 'function', k + ' travaria ao ser equipada'); });
+
+test('a fama corre: o bem feito numa cidade cresce um pouco nas outras, com teto e sem passar por cima do rancor', async () => {
+  const M = await import('../src/memoria.js'), S = E.novoEstado('A', PADRAO()); M.mudaRep(S, 'valdoria', 8); assert.deepEqual(M.espalha(S, 'valdoria', 8), []);
+  assert.equal(M.rep(S, 'valdoria'), 8); assert.equal(M.rep(S, 'cinzal'), 2); assert.equal(M.rep(S, 'naelis'), 1); assert.equal(M.rep(S, 'ilvaran'), 0); M.espalha(S, 'valdoria', -50); assert.equal(M.rep(S, 'cinzal'), 2);
+  let novas = []; for (let i = 0; i < 60; i++) novas.push(...M.espalha(S, 'valdoria', 8)); assert.equal(new Set(novas).size, novas.length); assert.ok(novas.includes('cinzal') && novas.includes('naelis')); assert.equal(M.rep(S, 'cinzal'), M.TETO_NOTICIA); assert.equal(M.rep(S, 'ilvaran'), 0); assert.ok(M.TETO_NOTICIA < 35);
+  S.rep.cinzal = 60; M.espalha(S, 'valdoria', 8); assert.equal(M.rep(S, 'cinzal'), 60); for (const c of Object.keys(M.CIDADES)) assert.ok(M.reinoDe(c)); assert.match(M.correu(['cinzal', 'porto']), /Cinzal e Porto Bruma/);
+});
+
+test('cada Guilda pede bichos, material e masmorras das terras dela', async () => {
+  const { TERRENO, MORA, contratosDoDia } = await import('../src/guilda.js'), { RONDA, NASCE, BOCAS } = await import('../src/lugares.js'), { INIMIGOS } = await import('../src/dados.js');
+  for (const k in MORA) for (const t of MORA[k]) assert.ok(INIMIGOS[t], `${k}: ${t}`);
+  for (const cid in TERRENO) for (const nivel of [1, 5, 12, 30, 70, 100]) for (let dia = 1; dia < 15; dia++) {
+    const l = contratosDoDia({ dia, nivel, contratos: {} }, cid); assert.equal(l.length, 3, `${cid} ${nivel}`); assert.equal(new Set(l.map((q) => q.id)).size, 3);
+    for (const q of l) { assert.ok(!/undefined|NaN/.test(JSON.stringify(q)));
+      if (q.t === 'matar') { const terra = MORA[q.reg] ? BOCAS[q.reg]?.[0] || { mata: 'estrada', caverna: 'estrada', mina: 'cinzal' }[q.reg] : q.reg; assert.ok(TERRENO[cid].includes(terra), `${cid} manda caçar em ${q.reg}`); assert.ok((MORA[q.reg] || []).includes(q.alvo) || RONDA[q.alvo]?.includes(q.reg)); if (cid === 'ilvaran') assert.ok(!/goblin|bandido|ladrao/.test(q.alvo)); }
+      if (q.t === 'entregar') assert.ok(q.alvo === 'couro' || [cid, ...TERRENO[cid]].some((r) => NASCE[q.alvo].includes(r))); } }
+});

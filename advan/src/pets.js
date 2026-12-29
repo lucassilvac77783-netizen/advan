@@ -49,7 +49,7 @@ export const OVOS = {
   ovo_dragao: { meta: 2400, espera: true, chance: { dragao: 40, terrestre: 34, wyvern: 26 } },
 };
 /** ovo de onde você está: a mata élfica dá ovo de folha, a serra dos anões dá ovo de pedra */
-const ELFOS = ['naelis', 'ilvaran', 'sirelen', 'lethien', 'cinzaflor', 'bosque', 'raizes', 'luar', 'breu'], ANOES = ['toldur', 'pico', 'karn', 'brasmund', 'nevrak', 'dhurgan', 'trovao', 'ermo', 'forja', 'poco', 'geleira', 'relogio', 'ilha', 'jazida'], ELFOS_N = ['ruvanel', 'ismirel', 'thalorien'], LAGARTOS = ['ssathra', 'zharuma', 'nasskara', 'ishkar', 'tizzal', 'muzzga', 'izzara', 'savana', 'dunas', 'nascente', 'tumba', 'trono'];
+const ELFOS = ['naelis', 'ilvaran', 'sirelen', 'lethien', 'cinzaflor', 'bosque', 'raizes', 'luar', 'breu'], ANOES = ['toldur', 'pico', 'karn', 'brasmund', 'nevrak', 'dhurgan', 'trovao', 'ermo', 'forja', 'poco', 'geleira', 'relogio', 'adamante', 'ilha', 'jazida'], ELFOS_N = ['ruvanel', 'ismirel', 'thalorien'], LAGARTOS = ['ssathra', 'zharuma', 'nasskara', 'ishkar', 'tizzal', 'muzzga', 'izzara', 'savana', 'dunas', 'nascente', 'tumba', 'trono'];
 export const ovoDaqui = (id) => (ELFOS.includes(id) || ELFOS_N.includes(id) ? 'ovo_folha' : ANOES.includes(id) ? 'ovo_pedra' : LAGARTOS.includes(id) ? 'ovo_areia' : 'ovo_raro');
 /** comida: quanto ensina. Até três por dia */
 export const COMIDA = { petisco: 34, couro: 0, torta: 26, peixe: 24, pao: 12, cogumelo: 8 }; delete COMIDA.couro;
@@ -62,6 +62,15 @@ export const corpoPet = (p) => (p.var ? `${p.tipo}_${p.var}` : p.tipo);
 export const ultPet = (p) => (p && p.nivel >= NIVEL_ULT && especie(p).ult) || null;
 /** 0 comum, 1 rara, 2 lendária */
 export const raridadePet = (p) => { const w = especie(p).cores[p.cor]?.[2] ?? 10; return w < 1 ? 2 : w < 5 ? 1 : 0; };
+/** tinta de escamas: dragões trocam para outra cor comum da mesma linhagem. A cor de nascença fica guardada em corN e voltar para ela é de graça */
+export const TINTA = { ouro: 600, gema: 3 };
+export const coresTinta = (p) => (LINHAGENS[p.tipo] ? especie(p).cores.map((c, i) => [i, c[0]]).filter(([i]) => i === p.cor || i === p.corN || (especie(p).cores[i][2] ?? 10) >= 5) : []);
+export const nasceuCom = (p) => p.corN ?? p.cor;
+export function pintar(S, p, i) {
+  if (i === p.cor || !coresTinta(p).some(([q]) => q === i)) return false; const volta = i === nasceuCom(p);
+  if (!volta) { if (S.ouro < TINTA.ouro || !((S.mochila.gema || 0) >= TINTA.gema)) return false; S.ouro -= TINTA.ouro; S.mochila.gema -= TINTA.gema; if (!S.mochila.gema) delete S.mochila.gema; }
+  p.corN = nasceuCom(p); p.cor = i; if (volta) delete p.corN; return true;
+}
 export const RARIDADE = ['comum', 'rara', 'lendária'];
 /** sorteia por peso: [[valor, peso], ...] */
 const pesa = (l, sorte = Math.random) => { let v = sorte() * l.reduce((s, q) => s + q[1], 0); for (const [k, n] of l) if ((v -= n) < 0) return k; return l[0][0]; };

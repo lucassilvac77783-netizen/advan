@@ -2,6 +2,7 @@
 import { ESPECIES, CAUDA } from './especies.js';
 import * as T from 'three';
 import { LENDARIAS } from './dados.js';
+import { porBaixo } from './armadura_heroi.js';
 import { ARMA_CHEFE } from './armas_chefe.js';
 import { Montador, cx, cxb, trap, cil, esf, ico, tor, torno, mecha, livre, corLin, lados, comMenos, soSeVisto } from './geo.js';
 import { matPessoa, matCena, criarContorno } from './toon.js';
@@ -9,7 +10,7 @@ import { texturaRosto, EXPRESSOES } from './rosto.js';
 import { cabelo, barba, volume, COBRE, HX, HY, HZ, CY, FORMA } from './cabelo.js';
 import { medidas, mangaNova } from './corpo.js';
 /** peças de cabeça que deixam o cabelo à mostra */
-const ABERTO = new Set(['cervo', 'elfica']);
+const ABERTO = new Set(['cervo', 'elfica', 'adamantina', 'partida']);
 import { elmo, peitoral, bracos, grevas, cabeloSobElmo } from './armadura.js';
 export { CABELOS, BARBAS, MECHADOS } from './cabelo.js';
 
@@ -286,7 +287,7 @@ export function* pessoaAosPoucos(ap0, op = {}) {
 }
 function* fazPessoa(ap0, { detalhe = 256, repete = false, leve = false } = {}) {
   const ap = { ...PADRAO(), ...ap0 }; ap.lagarto = ap.raca === 'lagarto'; const nv = ap.corpo === 2 && !ap.escala && ap.raca !== 'goblin' ? medidas(ap) : null; FORMA.queixo = nv ? nv.c.queixo : .3; if (nv) { ap.pescoco = nv.pescoco; ap.traco = nv.novo; } const [om, me] = PORTES[ap.porte] || PORTES.medio;
-  const x = nv ? { ...nv, bu: bustoDe(ap) } : { pf: perfil(ap), om, memb: me * (ap.silhueta === 'curva' ? .9 : 1), ombro: (ap.silhueta === 'curva' ? .165 : .188) * (.4 + .6 * om), quad: .082 * (.5 + .5 * om) + (ap.silhueta === 'curva' ? .004 : 0), bu: bustoDe(ap) }, ar = ap.armadura || {};
+  const x = nv ? { ...nv, bu: bustoDe(ap) } : { pf: perfil(ap), om, memb: me * (ap.silhueta === 'curva' ? .9 : 1), ombro: (ap.silhueta === 'curva' ? .165 : .188) * (.4 + .6 * om), quad: .082 * (.5 + .5 * om) + (ap.silhueta === 'curva' ? .004 : 0), bu: bustoDe(ap) }, ar = ap.armadura || {}; porBaixo(ap, ar);
   const chv = repete ? JSON.stringify(ap) + leve : null, ja = chv && REPETE.get(chv), m = new Montador({ ossos: true }), temCh = !['nenhum', 'oculos'].includes(ap.chapeu[0]) || (ar.elmo && !ABERTO.has(ar.elmo));
   if (!ja) { cabeca(m, ap); pele(m, x, ap); yield; calca(m, x, ap); sapato(m, x, ap); yield; camisa(m, x, ap); maos(m, x, ap); yield; casaco(m, x, ap); capa(m, x, ap); yield; if (!ap.lagarto) { if (ar.elmo && !ABERTO.has(ar.elmo)) cabeloSobElmo(m, ap, O, CY, esc); else cabelo(m, ap, temCh, O, esc); barba(m, ap, O); } yield; if (!ar.elmo) chapeu(m, ap); oculos(m, ap); if (ap.coroa) coroa(m); const U = { espessa, raioEm, casca, painel: (...a) => livre(painel(...a)), volume }; if (ar.elmo) elmo(m, ap, ar.elmo, O, CY, U); if (ar.peitoral) peitoral(m, x, ar.peitoral, O, U); if (ar.bracos) bracos(m, x, ar.bracos, O); if (ar.grevas) grevas(m, x, ar.grevas, O); if (x.bu) busto(m, x); yield; }
   // esqueleto
@@ -317,7 +318,7 @@ function* fazPessoa(ap0, { detalhe = 256, repete = false, leve = false } = {}) {
 }
 
 /* ---------- armas e ferramentas ---------- */
-const NIVEL = { 0: ['#9a7350', '#6d4a32'], 1: ['#a9a7b0', '#5b4030'], 2: ['#d5dbe6', '#7a2f2a'], 3: ['#f0f4ff', '#3a3560'], 4: ['#dff2ff', '#2f5a4c'], 5: ['#eef7ff', '#24386e'] };
+const NIVEL = { 0: ['#9a7350', '#6d4a32'], 1: ['#a9a7b0', '#5b4030'], 2: ['#d5dbe6', '#7a2f2a'], 3: ['#f0f4ff', '#3a3560'], 4: ['#dff2ff', '#2f5a4c'], 5: ['#eef7ff', '#24386e'], 6: ['#22222f', '#17161f'] };
 /** o que só a arma do Ferreiro Divino tem: asas de prata na guarda, veio aceso no metal e esmeraldas do gelo */
 function mithrilNa(A, tipo, me, or, br) {
   const P = '#a9d0ee', asa = (y, w, h, e = .02) => { for (const s of [-1, 1]) for (const k of [0, 1, 2]) A(mecha([[s * .03, y, 0], [s * w * (.62 - k * .13), y + h * (.16 + k * .2), 0], [s * w * (1 - k * .2), y + h * (.62 + k * .22), 0]], e * 1.7, e, { ponta: .08 }), k % 2 ? P : me, {}); }, gema = (x, y, z, s) => { A(ico(0), br, { x, y, z, sx: s * .8, sy: s * 1.3, sz: s * .8 }, false); };
@@ -325,9 +326,20 @@ function mithrilNa(A, tipo, me, or, br) {
   if (tipo === 'martelo') { for (const s of [-1, 1]) { A(mecha([[s * .2, 1.04, 0], [s * .46, 1.2, 0], [s * .5, 1.46, 0]], .06, .05, { ponta: .06 }), me, {}); A(mecha([[s * .2, .64, 0], [s * .4, .56, 0], [s * .46, .38, 0]], .045, .04, { ponta: .06 }), P, {}); gema(s * .36, .84, 0, .1); } A(cil(0, 1, 6), P, { y: 1.02, sx: .09, sz: .09, sy: .32 }); A(cx(), P, { y: .84, sx: .5, sy: .07, sz: .4 }, false); }
   if (tipo === 'cajado') { asa(.8, .3, .4, .024); A(tor(.1, 6, 20), P, { y: .93, s: .17 }); for (let i = 0; i < 4; i++) A(tor(.3, 5, 12), i % 2 ? or : P, { y: -.3 + i * .26, rx: Math.PI / 2, s: .03 }); gema(0, .93, 0, .13); for (const s of [-1, 1]) gema(s * .17, .93, 0, .034); }
 }
+/** adamantina: metal preto com fio de prata, moldura de ouro e o cristal azul rachando por dentro */
+function adamantinaNa(A, tipo, me, or, br) {
+  const P2 = '#34344c', FIO = '#cfd8f0', LUZ = '#c4e2ff', M = (p, w, e, cor, o = {}) => A(mecha(p, w, e, { ponta: .05, ...o }), cor, {}), gema = (x, y, z, s, rz = 0) => { A(ico(0), or, { x, y, z: z * .8, rz, sx: s * .86, sy: s * 1.45, sz: s * .42 }); A(ico(0), br, { x, y, z, rz, sx: s * .6, sy: s * 1.1, sz: s * .46 }, false); };
+  if (tipo === 'espada') {
+    for (const s of [-1, 1]) { M([[s * .02, .16, 0], [s * .06, .34, 0], [s * .053, .74, 0], [s * .012, 1.12, 0], [0, 1.3, 0]], .058, .018, me, { barriga: .1, seg: 16 }); M([[s * .055, .2, 0], [s * .108, .36, 0], [s * .096, .74, 0], [s * .036, 1.14, 0], [0, 1.34, 0]], .009, .012, FIO, { ponta: .3, barriga: 0, seg: 16 }); M([[s * .034, .18, 0], [s * .05, .42, 0], [s * .03, .66, 0], [0, .78, 0]], .009, .026, or, { ponta: .2, barriga: 0, seg: 12 });
+      M([[s * .02, .1, 0], [s * .13, .13, 0], [s * .2, .24, 0]], .034, .03, or, { ponta: 0, barriga: .4 }); M([[s * .03, .09, 0], [s * .12, .06, 0], [s * .17, -.02, 0]], .022, .024, or, { ponta: 0 }); gema(0, .135, s * .036, .042); }
+    M([[0, .24, 0], [.014, .4, 0], [-.012, .54, 0], [.012, .7, 0], [-.006, .86, 0], [0, 1.02, 0]], .013, .03, br, { barriga: 0, seg: 16 }); M([[0, .3, 0], [.01, .42, 0], [-.008, .54, 0], [0, .64, 0]], .005, .034, LUZ, { barriga: 0 }); gema(0, -.13, 0, .034);
+  }
+  if (tipo === 'martelo') { for (const s of [-1, 1]) { A(trap(.72, .72), P2, { x: s * .3, y: .84, rz: -s * Math.PI / 2, sx: .5, sy: .16, sz: .46 }); A(tor(.1, 4, 4), or, { x: s * .3, y: .84, ry: Math.PI / 2, rx: 0, sx: .28, sy: .3, sz: .16 }); M([[s * .3, 1.02, 0], [s * .42, 1.18, 0], [s * .38, 1.38, 0]], .05, .04, or, { ponta: 0 }); M([[s * .3, .66, 0], [s * .4, .54, 0], [s * .36, .4, 0]], .04, .034, or, { ponta: 0 }); gema(0, .84, s * .24, .1); A(ico(0), br, { x: s * .47, y: .84, sx: .05, sy: .1, sz: .1 }, false); } M([[0, 1.0, 0], [0, 1.2, 0], [0, 1.42, 0]], .055, .045, or, { ponta: 0 }); }
+  if (tipo === 'cajado') { for (const s of [-1, 1]) { M([[s * .02, .7, 0], [s * .16, .84, 0], [s * .17, 1.06, 0], [s * .04, 1.24, 0]], .034, .026, me, { ponta: 0, barriga: .3, seg: 14 }); M([[s * .03, .72, 0], [s * .19, .85, 0], [s * .2, 1.08, 0], [s * .05, 1.28, 0]], .012, .032, or, { ponta: .1, barriga: 0, seg: 14 }); M([[s * .1, .78, 0], [s * .24, .82, 0], [s * .3, .96, 0]], .028, .022, or, { ponta: 0 }); } A(ico(0), br, { y: .97, sx: .075, sy: .15, sz: .075 }, false); A(ico(0), LUZ, { x: -.012, y: 1.0, z: .05, sx: .028, sy: .07, sz: .03 }, false); for (let i = 0; i < 4; i++) A(tor(.3, 5, 12), or, { y: -.3 + i * .26, rx: Math.PI / 2, s: .031 }); gema(0, .66, .02, .04); }
+}
 export function criarArma(tipo, nivel = 0, runa = null, lenda = null) {
   const ld = lenda && Object.hasOwn(LENDARIAS, lenda) && LENDARIAS[lenda].tipo === tipo ? LENDARIAS[lenda] : null;
-  const m = new Montador(), [me, cb] = ld ? ld.cores : NIVEL[nivel] || NIVEL[0], or = ld ? ld.cores[2] : '#d9b25a', br = runa || (ld ? ld.cores[3] : nivel > 4 ? '#58e0a0' : nivel >= 3 ? '#8fd6ff' : null), mi = !ld && nivel > 4;
+  const m = new Montador(), [me, cb] = ld ? ld.cores : NIVEL[nivel] || NIVEL[0], or = ld ? ld.cores[2] : '#d9b25a', br = runa || (ld ? ld.cores[3] : nivel === 6 ? '#4f95ff' : nivel > 4 ? '#58e0a0' : nivel >= 3 ? '#8fd6ff' : null), mi = !ld && nivel === 5, ad = !ld && nivel === 6;
   const A = (g, c, o, l) => m.add(g, c, o, 0, l);
   // a manopla não se segura: veste o punho. O braço sobe em +y, os nós dos dedos ficam embaixo e a fileira deles corre em z
   if (tipo === 'manopla') {
@@ -337,6 +349,7 @@ export function criarArma(tipo, nivel = 0, runa = null, lenda = null) {
     for (const q of [-1.5, -.5, .5, 1.5]) A(nivel > 2 ? cil(.35, 1, 6) : esf(8, 6), F, { y: (nivel > 2 ? -.095 : -.1) * k, z: .002 + q * .04 * k, sx: (nivel ? .021 : .018) * k, sz: .021 * k, sy: (nivel > 2 ? .045 : .021) * k, rx: nivel > 2 ? Math.PI : 0 });
     if (nivel > 1) for (const q of [-1, 1]) { A(cxb(), F, { x: q * .078 * k, y: -.045 * k, sx: .016, sy: .07, sz: .085 * k }); A(cxb(), B, { x: q * .09 * k, y: .075, sx: .02, sy: .1, sz: .09, rz: -q * .12 }); }
     if (ld) ARMA_CHEFE[lenda](A, me, cb, or, br, k); else if (nivel > 3) for (const q of [-1, 0, 1]) A(mecha([[0, -.09, q * .054], [0, -.18, q * .06], [0, -.26, q * .054 + .024]], .024, .018, { ponta: .12 }), me, {}); // só as de folha-lua e as de mithril têm garras
+    if (ad) for (const q of [-1, 1]) for (const [y, h, w] of [[.02, .16, .028], [.09, .12, .022]]) { A(mecha([[q * .07, y - .04, 0], [q * .125, y + h * .3, -.03], [q * .14, y + h, -.09]], w, .02, { ponta: 0, barriga: .4 }), y > .05 ? or : me, {}); if (y < .05) { A(ico(0), or, { x: q * .09, y: -.02, sx: .02, sy: .05, sz: .036 }); A(ico(0), br, { x: q * .102, y: -.02, sx: .018, sy: .036, sz: .024 }, false); } }
     if (mi) for (const q of [-1, 1]) { for (const w of [0, 1]) A(mecha([[q * .07, .02, 0], [q * .13, .1 + w * .03, -.05 - w * .04], [q * .15, .24 + w * .05, -.12 - w * .06]], .03, .018, { ponta: .06 }), w ? '#a9d0ee' : me, {}); A(ico(0), br, { x: q * .1, y: -.05, s: .04 }, false); }
     if (br) for (const q of [-1, 1]) A(esf(8, 6), br, { x: q * .094 * k, y: -.006, s: .026 }, false);
   }
@@ -344,7 +357,7 @@ export function criarArma(tipo, nivel = 0, runa = null, lenda = null) {
   m.dentro({ rx: Math.PI / 2 }, () => {
     if (ld) { if (tipo !== 'manopla') ARMA_CHEFE[lenda](A, me, cb, or, br, 1 + nivel * .03); return; }
     if (tipo === 'espada') { A(cil(1, 1, 8), cb, { y: -.09, sx: .017, sz: .017, sy: .19 }); A(esf(8, 6), or, { y: -.1, s: .028 }); A(cx(), or, { y: .11, sx: .19 + nivel * .02, sy: .03, sz: .045 }); A(trap(.86, .8), me, { y: .12, sx: .062 + nivel * .006, sy: .62 + nivel * .07, sz: .02 }); A(trap(.02, .3), me, { y: .74 + nivel * .07, sx: .053 + nivel * .005, sy: .11, sz: .016 }); A(cx(), br || '#ffffff', { y: .42, sx: .014, sy: .5 + nivel * .06, sz: .024 }, false); }
-    if (mi) mithrilNa(A, tipo, me, or, br);
+    if (ad) adamantinaNa(A, tipo, me, or, br); if (mi) mithrilNa(A, tipo, me, or, br);
     if (tipo === 'martelo') { const k = 1 + nivel * .05, w = .54 * k, h = .32 * k, t = .3 * k; A(cil(1, 1, 8), cb, { y: -.34, sx: .024, sz: .024, sy: 1.16 }); A(cil(1.15, 1, 8), or, { y: -.37, sx: .032, sz: .032, sy: .06 }); for (const y of [-.24, -.12, 0, .12]) A(cil(1, 1, 8), esc(cb, .7), { y, sx: .028, sz: .028, sy: .05 }, false); A(cx(), me, { y: .84, sx: w, sy: h, sz: t }); for (const s of [-1, 1]) A(cx(), nivel ? or : esc(me, .8), { y: .84, x: s * w * .43, sx: .075, sy: h * 1.16, sz: t * 1.16 }); A(cx(), nivel ? or : esc(me, .7), { y: .84, sx: .1, sy: h * 1.1, sz: t * 1.1 }, false); if (br) for (const s of [-1, 1]) A(esf(8, 6), br, { y: .84, z: s * t * .56, s: .065 }); }
     if (tipo === 'cajado') { A(cil(.9, 1.1, 8), cb, { y: -.55, sx: .021, sz: .021, sy: 1.35 }); for (const s of [-1, 1]) A(mecha([[0, .74, 0], [s * .12, .86, 0], [s * .07, 1.0, 0]], .024, .022, { ponta: .3 }), nivel ? or : cb, {}); A(ico(nivel > 1 ? 1 : 0), br || ['#9fe0c8', '#8fc7ff', '#ffb86a', '#d7a4ff'][nivel], { y: .93, s: .068 + nivel * .01 }); }
     if (tipo === 'adaga') { A(cil(1, 1, 8), cb, { y: -.06, sx: .016, sz: .016, sy: .13 }); A(cx(), or, { y: .08, sx: .1, sy: .022, sz: .035 }); A(trap(.1, .5), me, { y: .085, sx: .05, sy: .3, sz: .018 }); }

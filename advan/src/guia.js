@@ -13,7 +13,7 @@ export class Guia {
   }
   atualizar(dt) {
     const J = this.J, j = J.jog, reg = J.reg, modo = J.conf.guia || 'forte', d = J.destinoAtual, on = !!d && J.jogando && modo !== 'nao' && !J.cinema && !J.trocando && !J.modoCriar && !J.editando, D = d ? dist(d.x, d.z, j.x, j.z) : 0;
-    this.a = damp(this.a, on ? 1 : 0, 5, dt); this.g.visible = this.a > .02; if (!this.g.visible) return; if (d) this.d = d; const e = this.d; if (!e) return;
+    this.a = damp(this.a, on ? 1 : 0, 5, dt); this.g.visible = this.a > .02; if (!this.g.visible) return; if (d) this.d = d; let e = this.d; if (!e) return; /* longe demais para a luz aparecer: ela fica no horizonte, na mesma direção */ if (e.longe) { const k = Math.min(1, 260 / (dist(e.x, e.z, j.x, j.z) || 1)); e = { x: j.x + (e.x - j.x) * k, z: j.z + (e.z - j.z) * k, y: j.y - 6 }; }
     const forte = modo === 'forte' ? 1 : .5, y = e.y ?? reg.pisar(e.x, e.z, reg.altos ? 1e9 : undefined), alto = reg.interno ? 2.6 : reg.caverna ? 9 : 46, larg = clamp(dist(e.x, e.z, J.cam.c.position.x, J.cam.c.position.z) * .011, .5, 3.4) * (reg.interno ? .55 : 1), perto = clamp((D - 1.2) / 5, .25, 1); this.u.a.value = this.a * perto * forte;
     this.farol.forEach((m, k) => { m.position.set(e.x, y, e.z); m.scale.set(larg * (k ? .3 : 1), alto * (k ? .86 : 1), larg * (k ? .3 : 1)); }); this.anel.forEach((m, k) => { const t = (tempo.value * .55 + k * .5) % 1; m.position.set(e.x, y + .06, e.z); m.scale.setScalar(lerp(.35, 1.5, t)); m.material.opacity = (1 - t) * this.a * forte * .95; });
   }

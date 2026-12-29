@@ -15,7 +15,7 @@ export const maeDe = (el) => VARIANTES[el]?.mae || el;
 /** a forma da partícula de cada elemento */
 export const FORMA_EL = { terra: 2, fogo: 0, agua: 4, vento: 3, magma: 2, explosao: 1, sol: 1 };
 
-export const RAMOS = { ataque: { nome: 'Ataque', ic: 'espada' }, controle: { nome: 'Controle', ic: 'eco' }, corpo: { nome: 'Corpo', ic: 'escudo' } };
+export const RAMOS = { ataque: { nome: 'Ataque', ic: 'espada' }, controle: { nome: 'Controle', ic: 'hb_corrente' }, corpo: { nome: 'Corpo', ic: 'escudo' } };
 export const NIVEL_SUP = 40, GASTO_SUP = 5, MAX = 3, NIVEIS_VAGA = [1, 1, 1, 10, 20];
 /** quem ajuda a recomeçar a árvore: os mestres e quem despertou a sua mana */
 export const RECOMECA = ['zulmira', 'nimuel', 'skapti', 'haldor', 'runa'];

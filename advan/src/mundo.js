@@ -9,7 +9,7 @@ import { tom } from './pessoa.js';
 
 const CEL = 8, PED = 48, PEDP = 32; // célula da colisão, pedaço de construção e pedaço de mato
 import { SOSSEGO, TERRAS, SAIDAS, foraDe, terraEm, maisPertoDe } from './lugares.js';
-import { ALEM, cascaDe, hMundo, nevado, ehAnao, ehLagarto } from './terra.js';
+import { ALEM, cascaDe, hMundo, nevado, ehAnao, ehLagarto, serraUniao } from './terra.js';
 import { NOVAS, plantaNova } from './arvores_novas.js';
 import { lote } from './mata.js';
 const folhas = []; // rascunhos da busca de caminho, para reaproveitar
@@ -63,7 +63,7 @@ export class Regiao {
   }
   /** região do mundo aberto: o tamanho, o lugar e as saídas vêm da tabela, e o relevo dela chega à beira na altura do mundo, a mesma que a vizinha usa */
   _assenta() {
-    const t = (this.terra = TERRAS[this.id]), f = this.altura, b = (this.beira ??= 26); this.tam = [t.l, t.p]; this.desl = [t.x, t.z]; this.alem = ALEM; this.borda ??= 5; this.saidas = SAIDAS[this.id].map((s) => ({ ...s })); this.fuligem = t.sujo; this.anao = ehAnao(t); this.lagarto = ehLagarto(t); if (t.sub) return;
+    const t = (this.terra = TERRAS[this.id]), f = this.altura, b = (this.beira ??= 26); this.tam = [t.l, t.p]; this.desl = [t.x, t.z]; this.alem = ALEM; this.borda ??= 5; this.saidas = SAIDAS[this.id].map((s) => ({ ...s })); this.fuligem = t.sujo; this.anao = ehAnao(t); this.lagarto = ehLagarto(t); this.serra = this.id === 'uniao'; if (t.sub) return;
     this.altura = (x, z) => { const q = Math.min(t.l / 2 - Math.abs(x), t.p / 2 - Math.abs(z)); if (q >= b) return f(x, z); const m = hMundo(x + t.x, z + t.z); return q <= 0 ? m : lerp(m, f(x, z), suave(0, b, q)); };
   }
   /** o relevo é uma malha: a altura sai dos mesmos triângulos que aparecem na tela */
@@ -130,7 +130,17 @@ export class Regiao {
   leitura(x, z) { if (!this._px) deUmaVez(this.lendo()); const c = this._lw ? { width: this._lw, height: this._lh } : this.ctl, i = clamp(Math.round((x / this.tam[0] + .5) * c.width), 0, c.width - 1), j = clamp(Math.round((z / this.tam[1] + .5) * c.height), 0, c.height - 1), k = (j * c.width + i) * 4; return [this._px[k], this._px[k + 1], this._px[k + 2]]; }
   m(x, z) { const k = `${Math.floor(x / PED)},${Math.floor(z / PED)}`; let p = this.pedacos.get(k); if (!p) this.pedacos.set(k, (p = new Montador())); return p; }
   /** desenha com origem em (x, chão, z) virado para ry */
-  em(x, z, ry, f, y = null) { this.m(x, z).dentro({ x, y: y ?? this.alt(x, z), z, ry }, f); }
+  em(x, z, ry, f, y = null) { const m = this.m(x, z), g = y ?? this.alt(x, z), v0 = m.v, l = m.pecas; m.pecas = []; m.dentro({ x, y: g, z, ry }, f); const p = m.pecas; m.pecas = l; if (y == null) this._enterra(m, v0, p, g); }
+  /** no morro, a base reta ficava no ar do lado de baixo: ela desce até entrar na terra. Só vale para peça de pé reto (roda e bola não esticam) e nunca puxa uma face virada para cima */
+  _enterra(m, v0, pecas, g) {
+    const { pos, nor } = m; let a = v0 * 3; for (const v of pecas) {
+      const b = v * 3; let lo = 1e9, x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, u0 = 1e9, u1 = -1e9, w0 = 1e9, w1 = -1e9; for (let i = a; i < b; i += 3) if (pos[i + 1] < lo) lo = pos[i + 1];
+      if (lo < g + .07 && lo > g - 1.6) {
+        for (let i = a; i < b; i += 3) { const x = pos[i], z = pos[i + 2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; if (pos[i + 1] < lo + .03) { if (x < u0) u0 = x; if (x > u1) u1 = x; if (z < w0) w0 = z; if (z > w1) w1 = z; } }
+        if (Math.max(u1 - u0, w1 - w0) > .45 * Math.max(x1 - x0, z1 - z0)) for (let i = a; i < b; i += 3) { const y = pos[i + 1]; if (y > lo + .03 || nor[i + 1] > .3) continue; const h = this.alt(pos[i], pos[i + 2]) - .1; if (y > h) pos[i + 1] = Math.max(h, y - 2.6); }
+      } a = b;
+    }
+  }
   /** desenha e cria o bloqueio do tamanho exato do que foi desenhado. partes: um bloqueio por peça */
   solida(x, z, ry, f, op) { return deUmaVez(this.solidando(x, z, ry, f, op)); }
   *solidando(x, z, ry, f, { partes = false, h = null, y = null, folga = .02, ...x2 } = {}) {
@@ -150,6 +160,10 @@ export class Regiao {
   /** degrau ou estrado: dá para subir em cima */
   degrau(x, z, l, p, ry, y) { const hx = l / 2, hz = p / 2, c = Math.cos(ry), s = Math.sin(ry), ex = Math.abs(c) * hx + Math.abs(s) * hz + .1, ez = Math.abs(s) * hx + Math.abs(c) * hz + .1; return this._poe({ x, z, hx, hz, c, s, cx: true, piso: y }, x - ex, z - ez, x + ex, z + ez, this.gradeP); }
   _poe(s, x0, z0, x1, z1, grade = this.grade) { if (grade === this.grade) this.solidos.push(s); for (let i = Math.floor(x0 / CEL); i <= Math.floor(x1 / CEL); i++) for (let j = Math.floor(z0 / CEL); j <= Math.floor(z1 / CEL); j++) { const k = i * 4096 + j; let l = grade.get(k); if (!l) grade.set(k, (l = [])); l.push(s); } return s; }
+  /** chão de pedra por cima do relevo, reto ou em rampa: ya na ponta de trás (-z), yb na da frente. Usado onde a pedra que aparece não segue o relevo */
+  tampo(x, z, l, p, ry, ya, yb = ya) { const s = this.degrau(x, z, l, p, ry, Math.max(ya, yb)); s.alto = true; if (ya !== yb) s.em = (X, Z) => { const t = clamp(((X - x) * s.s + (Z - z) * s.c) / p + .5, 0, 1); return ya + (yb - ya) * t; }; return s; }
+  /** o mesmo, redondo */
+  tampoR(x, z, r, y) { return this._poe({ x, z, r, piso: y, alto: true }, x - r - .1, z - r - .1, x + r + .1, z + r + .1, this.gradeP); }
   circulo(x, z, r, h = 3) { return this._poe({ x, z, r, h }, x - r, z - r, x + r, z + r); }
   caixa(x, z, l, p, ry = 0, h = 6) { const hx = l / 2, hz = p / 2, c = Math.cos(ry), s = Math.sin(ry), ex = Math.abs(c) * hx + Math.abs(s) * hz, ez = Math.abs(s) * hx + Math.abs(c) * hz; return this._poe({ x, z, hx, hz, c, s, h, cx: true }, x - ex, z - ez, x + ex, z + ez); }
   /** empurra um círculo para fora dos sólidos e para dentro da área permitida. y: altura do pé de quem anda; seco: não entra no rio */
@@ -187,10 +201,13 @@ export class Regiao {
       let [u, v] = this.empurrar(ax + dx / n, az + dz / n, raio, op); if (op.voo != null) { ax = u; az = v; continue; } const e = this.enterrado(u, v, raio, y); if (e > .05 && e > this.enterrado(ax, az, raio, y) - .001) { u = ax; v = az; } // vão mais estreito que o corpo
       if (y != null) { const p = this.naPonte(u, v); if (p && y < p.y - .6 && this.alt(u, v) > p.y - 1.68) { u = ax; v = az; } } // sem altura para passar embaixo da ponte
       if (this.altos) { const q0 = this._baixo(ax, az, y), mau = (a, b) => { const q = this._baixo(a, b, y); return (q > 0 && q >= q0) || (this.falesia && Math.abs(this.pisar(a, b, y) - y) > .4) || (op.chao && !this.falesia && this.pisar(a, b, y) > this.alt(a, b) + .55 && !this.naPonte(a, b)); }; if (mau(u, v)) { if (!mau(u, az)) v = az; else if (!mau(ax, v)) u = ax; else { u = ax; v = az; } } op.y = y = this.pisar(u, v, y); }
-      if (this.anao && !this.falesia) { const m = (a, b) => this.alt(a, b) - this.alt(ax, az) > .24 && !this.naPonte(a, b); if (m(u, v)) { if (!m(u, az)) v = az; else if (!m(ax, v)) u = ax; else { u = ax; v = az; } } } // paredão de montanha não se sobe a pé
+      if ((this.anao || this.serra) && !this.falesia && this.paredao(ax, az, u, v)) { if (!this.paredao(ax, az, u, az)) v = az; else if (!this.paredao(ax, az, ax, v)) u = ax; else { u = ax; v = az; } }
       ax = u; az = v; }
     return [ax, az];
   }
+  /** paredão de montanha não se sobe a pé: mede a ladeira 40 cm à frente, para dar no mesmo em tela lenta ou rápida */
+  paredao(ax, az, a, b) { if (!this.anao && !(this.serra && (Math.abs(ax) > 90 || az < -160))) return false; const p = a - ax, q = b - az, l = Math.hypot(p, q); if (l < 1e-5) return false; const x = ax + p / l * .4, z = az + q / l * .4, dh = this.alt(x, z) - this.alt(ax, az);
+    if (this.anao) return dh > .68 && !this.naPonte(a, b); return dh > .06 && Math.hypot(this.alt(x + .4, z) - this.alt(x - .4, z), this.alt(x, z + .4) - this.alt(x, z - .4)) > .88 && serraUniao(x + this.desl[0], z + this.desl[1]) > .3 && !this.naPonte(a, b); } // na União vale a ladeira do morro, e não a do passo: de lado também não se sobe
   /** um portão abriu ou uma ponte mudou: os caminhos guardados não valem mais */
   esquece() { this._sobe = this._chaoB = null; this._pisa = new Map(); this._cam = new Map(); }
   /** caminho a pé de p até q desviando de tudo (A* numa grade de meio metro), já alisado */
@@ -237,9 +254,11 @@ export class Regiao {
   }
   /** área livre feita de círculos e corredores (expedições): negativo = dentro */
   sdf(x, z) { let d = 1e9; for (const f of this.formas) { let q; if (f.b) { const dx = f.b[0] - f.a[0], dz = f.b[1] - f.a[1], t = clamp(((x - f.a[0]) * dx + (z - f.a[1]) * dz) / (dx * dx + dz * dz), 0, 1); q = Math.hypot(x - f.a[0] - dx * t, z - f.a[1] - dz * t) - f.r; } else q = Math.hypot(x - f.x, z - f.z) - f.r; if (q < d) d = q; } return d + (fbm(x * .16, z * .16) - .5) * 2.4; }
-  bate(x, z, y) { const l = this.grade.get(Math.floor(x / CEL) * 4096 + Math.floor(z / CEL)); if (l) for (const s of l) { if (s.off || s.fino || s.h < 1.6 || y > (s.y1 ?? this.alt(s.x, s.z) + s.h) || y < (s.y0 ?? -1e9)) continue; if (fora(s, x, z) < (s.cx ? .15 : .05)) return true; } return this.formas && this.caverna ? this.sdf(x, z) > .9 : false; }
+  /** o quanto dá para afastar a câmera dentro de um salão sem passar das paredes, de 0 a 1 */
+  ateParede(x0, z0, x1, z1) { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / .15) || 1; for (let i = 1; i <= n; i++) { const x = lerp(x0, x1, i / n), z = lerp(z0, z1, i / n); for (const s of this.grade.get(Math.floor(x / CEL) * 4096 + Math.floor(z / CEL)) || []) if (s.parede && !s.off && fora(s, x, z) < .3) return (i - 1) / n; } return 1; }
+  bate(x, z, y, cam = false) { const l = this.grade.get(Math.floor(x / CEL) * 4096 + Math.floor(z / CEL)); if (l) for (const s of l) { if (s.off || s.fino || (cam && s.r < .34) /* poste e mastro não empurram a câmera */ || s.h < 1.6 || y > (s.y1 ?? this.alt(s.x, s.z) + s.h) || y < (s.y0 ?? -1e9)) continue; if (fora(s, x, z) < (s.cx ? .15 : .05)) return true; } return this.formas && this.caverna ? this.sdf(x, z) > .9 : false; }
   /** quanto da linha entre dois pontos está livre (0..1): usado pela câmera e pelos tiros */
-  livreAte(x0, y0, z0, x1, y1, z1, passo = .35, cam = false) { const d = Math.hypot(x1 - x0, y1 - y0, z1 - z0), n = Math.ceil(d / passo), tt = cam && this.tetos ? this.tetos.filter((q) => Math.abs(q.x - x0) < 13 && Math.abs(q.z - z0) < 13) : null; for (let i = 1; i <= n; i++) { const t = i / n; if (tt?.length) { const x = lerp(x0, x1, t), y = lerp(y0, y1, t), z = lerp(z0, z1, t); for (const q of tt) { const a = x - q.x, b = z - q.z; if (Math.abs(y - q.y) < q.hy + .22 && Math.abs(a * q.c - b * q.s) < q.hx + .22 && Math.abs(a * q.s + b * q.c) < q.hz + .22) return (i - 1) / n; } } if (this.bate(lerp(x0, x1, t), lerp(z0, z1, t), lerp(y0, y1, t))) return (i - 1) / n; } return 1; }
+  livreAte(x0, y0, z0, x1, y1, z1, passo = .35, cam = false) { const d = Math.hypot(x1 - x0, y1 - y0, z1 - z0), n = Math.ceil(d / passo), tt = cam && this.tetos ? this.tetos.filter((q) => Math.abs(q.x - x0) < 13 && Math.abs(q.z - z0) < 13) : null; for (let i = 1; i <= n; i++) { const t = i / n; if (tt?.length) { const x = lerp(x0, x1, t), y = lerp(y0, y1, t), z = lerp(z0, z1, t); for (const q of tt) { const a = x - q.x, b = z - q.z; if (Math.abs(y - q.y) < q.hy + .22 && Math.abs(a * q.c - b * q.s) < q.hx + .22 && Math.abs(a * q.s + b * q.c) < q.hz + .22) return (i - 1) / n; } } if (this.bate(lerp(x0, x1, t), lerp(z0, z1, t), lerp(y0, y1, t), cam)) return (i - 1) / n; } return 1; }
   /** cobertura fina (toldo, telheiro): não barra ninguém, mas a câmera não entra nela */
   teto(x, z, ry, y, hx, hz, hy = .35) { (this.tetos ||= []).push({ x, z, y: this.alt(x, z) + y, hx, hz, hy, c: Math.cos(ry), s: Math.sin(ry) }); }
   planta(tipo, x, z, e = 1, ry = null) {
@@ -385,7 +404,7 @@ function _modelo(tipo, longe) {
   else if (tipo === 'arbusto') { copa(0, .42, 0, .62, .8); copa(.45, .32, .1, .44, .8); copa(-.38, .3, .18, .46, .8); }
   else if (tipo === 'sebe') { for (const [x, y, z, q] of [[.22, .5, 0, .74], [-.5, .4, .06, .58]]) b.add(ico(1), (X, Y) => corLin(Y > .4 ? '#ffffff' : Y > -.3 ? '#c9cfc0' : '#98a49a'), { x, y, z, sx: q, sy: q * .95, sz: q, ry: r() * 6 }); }
   else if (tipo === 'pedra') { a.add(pedraG(1), '#a39da2', { y: .28, sx: .85, sy: .6, sz: .72 }); a.add(pedraG(2), '#928b94', { x: .65, y: .12, z: .3, s: .34 }); }
-  else if (tipo === 'rocha') { a.add(pedraG(3), '#8f8791', { y: .8, sx: 1.9, sy: 1.7, sz: 1.7 }); a.add(pedraG(4), '#a29aa2', { x: 1.1, y: .4, z: .7, s: .95 }); a.add(pedraG(5), '#7f7784', { x: -1.2, y: .4, z: .4, s: .9 }); }
+  else if (tipo === 'rocha') { a.add(pedraG(3), '#8f8791', { y: .8, sx: 1.9, sy: 1.7, sz: 1.7 }); a.add(pedraG(4), '#a29aa2', { x: 1.1, y: .4, z: .7, s: .95 }); a.add(pedraG(5), '#7f7784', { x: -1.2, y: .4, z: .4, s: .9 }); if (!longe) for (let i = 0; i < 9; i++) { const t = i * .7 + (i % 3) * .13, q = 1.75 + (i % 4) * .16; a.add(pedraG(1 + i % 5), ['#8a8288', '#9c949a', '#7a727c'][i % 3], { x: Math.sin(t) * q, y: .02, z: Math.cos(t) * q * .9, ry: i, sx: .3 - (i % 3) * .06, sy: .2 - (i % 3) * .04, sz: .26 - (i % 3) * .05 }, 0, false); } } // lascas ao pé, para a pedra nascer do chão
   else if (tipo === 'parede') { a.add(pedraG(3), '#6f6677', { y: 1.5, sx: 2.3, sy: 3.3, sz: 2.0 }); a.add(pedraG(6), '#83798a', { x: .9, y: .9, z: 1.0, sx: 1.3, sy: 1.8, sz: 1.1 }); a.add(pedraG(5), '#5f5768', { x: -1.1, y: 2.6, z: .3, sx: 1.4, sy: 2.4, sz: 1.3 }); }
   else if (tipo === 'estalagmite') { for (const [x, z, h, s] of [[0, 0, 2.1, .42], [.5, .2, 1.2, .3], [-.35, .35, .85, .24]]) a.add(mecha([[x, -.1, z], [x + .03, h * .5, z], [x, h, z]], s, s, { barriga: -.25, lados: 7 }), '#8d8292'); }
   else if (tipo === 'flor') { sc = true; for (let i = 0; i < 5; i++) { const x = Math.sin(i * 2.4) * .28, z = Math.cos(i * 2.4) * .28, h = .26 + (i % 3) * .07; a.add(cil(.6, 1, 4), '#6f8a4c', { x, z, sx: .012, sz: .012, sy: h }, 0, false); a.add(ico(0), ['#f4d35e', '#f7f1e3', '#d98aa8'][i % 3], { x, z, y: h, sx: .06, sy: .04, sz: .06 }); } }

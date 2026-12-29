@@ -6,8 +6,18 @@ import { PESSOAL_14, FIOS_14 } from './falas_14.js';
 import { PESSOAL_17, FIOS_17 } from './falas_17.js';
 import { PESSOAL_18, FIOS_18 } from './falas_18.js';
 import { PESSOAL_19, FIOS_19 } from './falas_19.js';
+import { PESSOAL_22, FIOS_22 } from './falas_22.js';
+import { PESSOAL_23, FIOS_23 } from './falas_23.js';
+import { PESSOAL_24 } from './falas_24.js';
+import { PESSOAL_25 } from './falas_25.js';
+import { PESSOAL_26 } from './falas_26.js';
+import { PESSOAL_28 } from './falas_28.js';
+import { PESSOAL_29 } from './falas_29.js';
+import { PESSOAL_30 } from './falas_30.js';
+import { PESSOAL_31 } from './falas_31.js';
+import { PESSOAL_32 } from './falas_32.js';
 export const FIOS = [
-  ...FIOS_14, ...FIOS_17, ...FIOS_18, ...FIOS_19,
+  ...FIOS_14, ...FIOS_17, ...FIOS_18, ...FIOS_19, ...FIOS_22, ...FIOS_23,
   { c: '*', t: 'Você, que anda por aí: é verdade que o mar é salgado?', r: [
     { t: 'É, sim. Muito.|Muito quanto? De sopa ou de lágrima?', r: ['De lágrima.|Tanta gente chorando no mesmo lugar... Vou levar um pano quando for.', 'De sopa.|Então falta só o macarrão! Que desperdício de panela!'] },
     { t: 'Nunca provei.|Nem eu. Vamos combinar: quem for primeiro traz um copo.', r: ['Combinado.|Um copo pequeno. Não quero assustar as plantas.'] },
@@ -270,6 +280,10 @@ export const PESSOAL = {
     'Você já errou um remédio?|Defina "errar". O paciente queria sarar da tosse. Ele parou de tossir. Agora canta.|E canta bem?>Terrivelmente. Mas com os pulmões ótimos. Eu considero uma vitória.|Quem prova antes?>Eu. Por isso às segundas o meu cabelo é de outra cor.',
     'Quando você deixa de ser júnior?|Quando o sênior se aposentar. Ele tem setecentos anos e faz ginástica.|E você tem paciência?>Tenho cento e trinta anos de paciência e uma lista de chás para ele descansar.|Você é um bom curandeiro.>Diga isso por escrito. Eu ponho na parede, do lado da mancha.',
   ],
+  lunor: [
+    'Você ensinou a Lírien?|A segurar a pena. A coragem de atravessar a ponte ela já trouxe de casa.|Tem saudade dela?>Ela me manda um mapa por mês. No canto tem sempre uma casinha com fumaça. É ela dizendo que está bem.|E o que você manda de volta?>O mesmo mapa. Corrigido.',
+    'Por que um gato no mapa?|Ele andou na tinta fresca. Quatro patas entre Naelis e Ilvaran. Um viajante seguiu as patas e chegou antes de todo mundo.|O gato sabia o caminho?>O gato sabia onde tinha peixe. É quase a mesma coisa.|Quero esse.>Esse não vendo. Ele assina comigo.',
+  ],
   brisena: [
     'Qual é a fofoca de hoje?|Dizem que alguém atravessou a ponte só para ver o pôr do sol. Um humano! Sem vender nada!|Pode ter sido eu.>Então a fofoca está sentada na minha frente! Coma! De graça! Mas conte como foi!|E é verdade?>É fofoca, meu bem. A verdade chega na quinta, sempre atrasada e mais sem graça.',
     'Como você cozinha numa casa que balança?|No ritmo. Eu mexo para cá, o vento mexe para lá. A sopa nem sabe quem ganhou.|Já caiu alguma panela?>Uma. No guarda. Ele diz que foi o melhor ensopado que já o atingiu.|E quando venta forte?>Faço salada.',
@@ -393,6 +407,10 @@ export const PESSOAL = {
   borgrun: [
     'Como você perdeu os dedos?|Um para uma roda e outro para uma aposta sobre a roda.|E o cunhado?>Foi junto na segunda aposta. Ele está bem. Mora em Brasmund. É que eu PERDI ele. No jogo.|E ainda aposta?>Só com o que cresce de novo. Barba, unha e dívida.',
     'Que trabalho paga mais?|O que eu falo olhando para o lado.|E o que você está olhando?>O lado. Tem um poço no Ermo. Quem voltou não quis falar do fundo. Pagaram para ele não falar.|Prefiro o simples.>Rato. Sempre tem rato. Rato é o amigo fiel da Guilda.',
+  ],
+  bragi: [
+    'É verdade que você andou a serra toda?|Toda. Levei quatro anos, três pares de botas e uma cabra. A cabra não foi convidada.|E o que achou lá?>Neve, pedra e um banco. Um banco de madeira, no pico. Ninguém sabe quem levou. Eu sentei.|Você marcou o banco?>É a maior marca do mapa. Tem gente que não precisa de ouro, precisa de banco.',
+    'Você e a Edda não se entendem?|Entendemos! Ela diz que a montanha é a tampa. Eu digo que o túnel é o porão. Estamos falando da mesma casa.|Quem desenha melhor?>Ela. Mas o meu mapa tem céu.|Céu não serve para achar caminho.>Diga isso às estrelas. Elas trabalham de graça.',
   ],
   edda: [
     'Como se mapeia no escuro?|Com o pé, com o ouvido e com medo. O medo mede muito bem distância até a beirada.|E se você se perde?>Fico parada até lembrar quantos passos dei. Uma vez fiquei dois dias. Eram quarenta e um.|Você discute com a Lírien?>Por carta! Ela diz que o rio é uma linha. Eu digo que é um buraco cheio! Estamos as duas adorando.',
@@ -735,4 +753,4 @@ export const PERGUNTAS = {
   ] },
 };
 
-for (const l of [PESSOAL_14, PESSOAL_17, PESSOAL_18, PESSOAL_19]) for (const [k, t] of Object.entries(l)) (PESSOAL[k] ||= []).push(t);
+for (const l of [PESSOAL_14, PESSOAL_17, PESSOAL_18, PESSOAL_19, PESSOAL_22, PESSOAL_23, PESSOAL_24, PESSOAL_25, PESSOAL_26, PESSOAL_28, PESSOAL_29, PESSOAL_30, PESSOAL_31, PESSOAL_32]) for (const [k, t] of Object.entries(l)) (PESSOAL[k] ||= []).push(t);

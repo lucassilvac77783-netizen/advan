@@ -7,7 +7,7 @@ const sol = new T.DirectionalLight('#fff2dc', 2.5); sol.position.set(-3, 5, 5); 
 const c = new T.PerspectiveCamera(24, 1500 / 820, .1, 100);
 window.mostrar = (lista, { d = 9, y = .95, giro = .25 } = {}) => {
   for (const o of [...s.children]) if (o.isGroup) s.remove(o);
-  lista.forEach((l, i) => { const p = criarPessoa({ ...PADRAO(), ...l.ap }, { detalhe: 384 }); p.raiz.position.x = (i - (lista.length - 1) / 2) * (l.passo || 1.05); p.raiz.rotation.y = l.ry ?? giro; if (l.arma) p.maoD.add(criarArma(...l.arma)); for (let k = 0; k < 60; k++) posar(p, { nome: l.pose || 'parado', t: l.t ?? 1 }, .05, l.vel || 0, 1); p.expressao(l.ex || 'normal'); s.add(p.raiz); });
+  lista.forEach((l, i) => { const p = criarPessoa({ ...PADRAO(), ...l.ap }, { detalhe: 384 }); p.raiz.position.x = (i - (lista.length - 1) / 2) * (l.passo || 1.05); p.raiz.rotation.y = l.ry ?? giro; if (l.arma) { const q = criarArma(...l.arma); q.rotation.x = l.pulso || 0; p.maoD.add(q); } for (let k = 0; k < 60; k++) posar(p, { nome: l.pose || 'parado', t: l.t ?? 1 }, .05, l.vel || 0, 1); p.expressao(l.ex || 'normal'); s.add(p.raiz); });
   c.position.set(0, y + .25, d); c.lookAt(0, y, 0); r.render(s, c); return r.info.render;
 };
 document.title = 'ok';

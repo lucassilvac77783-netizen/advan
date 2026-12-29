@@ -4,6 +4,7 @@ import { MECHADOS_LONGOS } from './cabelos_novos.js';
 import * as T from 'three';
 import { CHAPA } from './dados.js';
 import { ELMO_CHEFE, PEITO_CHEFE, BRACO_CHEFE, GREVA_CHEFE } from './armadura_chefes.js';
+import { elmoHeroi, peitoHeroi, bracoHeroi, grevaHeroi } from './armadura_heroi.js';
 import { cx, cxb, cil, esf, ico, tor, trap, mecha, livre, lados } from './geo.js';
 
 const LADOS = [['E', 1], ['D', -1]];
@@ -18,6 +19,8 @@ function concha(U, t0, t1, abre) { return livre(U.espessa(new T.SphereGeometry(1
 export function elmo(m, ap, k, O, CY, U) {
   const [c, d, e, br] = CHAPA[k], v = Math.min(.03, U.volume(ap) * .6); m.dentro({ y: CY, s: 1 + v }, () => {
     const A = (g, cor, o, l) => m.add(g, cor, o, O.cabeca, l), rx = .254, rz = .262;
+    if (k === 'adamantina') { elmoHeroi(A); return; }
+    if (k === 'partida') { A(tor(.07, 6, 26), e, { y: .12, z: -.004, rx: Math.PI / 2, sx: .25, sy: .256, sz: .2 }); ELMO_CHEFE.partida(A, c, d, e, br); return; }
     if (k === 'cervo' || k === 'golem' || k === 'goblin') {
       A(tor(.16, 7, 24), c, { y: .105, z: -.004, rx: Math.PI / 2 + .1, sx: .232, sy: .24, sz: .2 }); A(ico(1), br || e, { y: .118, z: .243, s: .034 });
       for (const s of [-1, 1]) { A(mecha([[s * .13, .16, -.01], [s * .23, .3, -.04], [s * .2, .46, -.02], [s * .29, .58, .02]], .03, .028, { ponta: .3, seg: 9, barriga: 0 }), c, {}); A(mecha([[s * .222, .3, -.035], [s * .32, .37, .03], [s * .34, .47, .07]], .021, .02, { ponta: .3, barriga: 0 }), c, {}); A(mecha([[s * .205, .44, -.02], [s * .12, .52, .03], [s * .11, .6, .06]], .018, .017, { ponta: .3, barriga: 0 }), c, {}); for (const [x, y, z, r] of [[.2, .13, .13, .7], [.225, .12, .02, 1.5], [.16, .15, .19, .3]]) A(esf(8, 6), d, { x: s * x, y, z, ry: s * r, rz: s * -.5, sx: .05, sy: .02, sz: .03 }); }
@@ -67,7 +70,7 @@ export function peitoral(m, x, k, O, U) {
   else { A(mecha([[0, 1.2, zf(1.2) - .006], [0, 1.08, zf(1.08) + .002], [0, .91, zf(.91)]], .016, .014, { ponta: 1, barriga: 0, seg: 8 }), k === 'real' ? e : d, {}); if (k === 'ferro') for (const s of [-1, 1]) for (const y of [1.17, 1.05, .94]) A(esf(6, 4), d, { x: s * .085 * x.om, y, z: zf(y) * .84 + .004, s: .012 }, false);
     if (k === 'aco' || k === 'corvo') { for (const s of [-1, 1]) A(mecha([[s * .015, 1.05, zf(1.05) + .004], [s * .075, 1.12, zf(1.12) * .95 + .004], [s * .13, 1.19, zf(1.19) * .72 + .004]], .012, .009, { ponta: 1, barriga: 0, seg: 8 }), d, {}); A(ico(0), e, { y: 1.05, z: zf(1.05) + .012, sx: .026, sy: .036, sz: .016 }); }
     if (k === 'real') { for (const s of [-1, 1]) A(mecha([[s * .012, 1.08, zf(1.08) + .008], [s * .05, 1.13, zf(1.13) + .006], [s * .03, 1.17, zf(1.17) + .006]], .014, .01, { ponta: .3, seg: 7 }), e, {}); A(cil(1, 1, 14), e, { y: 1.07, z: zf(1.07) - .002, rx: Math.PI / 2, sx: .036, sz: .036, sy: .016 }); A(esf(8, 6), d, { y: 1.07, z: zf(1.07) + .014, s: .018 }, false); m.add(U.painel(x, .6, .885, .42, .052), d, {}, O.quadril); m.add(cx(), e, { y: .615, z: zf(.8, .052) + .075, sx: .135, sy: .022, sz: .014 }, O.quadril); } }
-  PEITO_CHEFE[k]?.(A, c, d, e, br, zf, x.om);
+  if (k === 'adamantina') { peitoHeroi(m, x, O, U, zf); return; } PEITO_CHEFE[k]?.(A, c, d, e, br, zf, x.om);
   A(cx(), d, { y: 1.07, z: -zf(1.07) - .002, sx: .035, sy: .24, sz: .012 });
 }
 
@@ -87,7 +90,7 @@ export function bracos(m, x, k, O) {
     if (k === 'goblin') for (const [dx, dz, i] of [[.4, 0, 1], [.15, .55, .8], [.15, -.55, .8]]) m.add(cil(0, 1, 6), '#e6dcc0', { x: X + s * r * (.45 + dx * .5), y: 1.245, z: dz * r * 1.1, rz: s * -(.5 + dx), rx: dz * .9, sx: .021, sz: .021, sy: .09 * i }, b);
     if (k === 'corvo') for (let i = 0; i < 3; i++) m.add(mecha([[X + s * .03, 1.27 - i * .03, .02 - i * .04], [X + s * .1, 1.29 - i * .04, -.03 - i * .05], [X + s * .15, 1.24 - i * .05, -.1 - i * .05]], .034, .012, { ponta: .15 }), i % 2 ? d : c, {}, b);
     if (k === 'real') m.add(esf(8, 6), e, { x: X + s * r * .95, y: 1.225, sx: .016, sy: .024, sz: .024 }, b, false);
-    BRACO_CHEFE[k]?.((g2, cor, o, l2) => m.add(g2, cor, o, b, l2), (g2, cor, o, l2) => m.add(g2, cor, o, a, l2), X, s, r, q, c, d, e, br);
+    if (k === 'adamantina') bracoHeroi((g2, cor, o, l2) => m.add(g2, cor, o, b, l2), (g2, cor, o, l2) => m.add(g2, cor, o, a, l2), X, s, r, q); BRACO_CHEFE[k]?.((g2, cor, o, l2) => m.add(g2, cor, o, b, l2), (g2, cor, o, l2) => m.add(g2, cor, o, a, l2), X, s, r, q, c, d, e, br);
     // braçal
     m.add(cil(1.12, .96, 12), c, { x: X, y: .79, sx: q + .018, sz: q + .02, sy: .15 }, a); for (const y of [.79, .925]) m.add(cil(1, 1, 12), k === 'real' ? e : d, { x: X, y, sx: (q + .022) * (y > .9 ? 1.1 : .98), sz: (q + .024) * (y > .9 ? 1.1 : .98), sy: .018 }, a);
     m.add(cx(), k === 'golem' ? br : d, { x: X + s * (q + .022), y: .865, sx: .012, sy: .09, sz: .03 }, a, false); if (k !== 'couro') m.add(esf(10, 7), c, { x: X, y: .966, z: -.008, sx: q + .018, sy: .042, sz: q + .02 }, a);
@@ -106,7 +109,7 @@ export function grevas(m, x, k, O) {
     if (k === 'runica') for (const y of [.2, .27, .335]) m.add(cx(), br, { x: X + s * q * 1.04, y, z: .01, sx: .012, sy: .035, sz: .02 }, p, false);
     if (k === 'ana') { m.add(trap(.8, .8), c, { x: X, y: .15, z: .012, sx: q * 2.5, sy: .2, sz: q * 2.5 }, p); m.add(cx(), br, { x: X, y: .27, z: q * 1.2, rz: .78, sx: .035, sy: .035, sz: .03 }, p, false); m.add(cx(), e, { x: X, y: .16, z: .012, sx: q * 2.6, sy: .024, sz: q * 2.6 }, p); }
     if (k === 'noturna') for (const y of [.17, .23, .29]) m.add(cil(1, 1, 12), e, { x: X, y, z: .002, sx: q * (.94 + y * .55), sz: q * (1 + y * .55), sy: .014 }, p, false);
-    GREVA_CHEFE[k]?.((g2, cor, o, l2) => m.add(g2, cor, o, p, l2), X, s, q, c, d, e, br);
+    if (k === 'adamantina') grevaHeroi((g2, cor, o, l2) => m.add(g2, cor, o, p, l2), X, s, q); GREVA_CHEFE[k]?.((g2, cor, o, l2) => m.add(g2, cor, o, p, l2), X, s, q, c, d, e, br);
     if (k === 'corvo') for (let i = 0; i < 3; i++) m.add(mecha([[X + s * q, .2 + i * .035, -.02], [X + s * (q + .05), .25 + i * .05, -.09], [X + s * (q + .04), .28 + i * .06, -.19]], .026, .01, { ponta: .12 }), i % 2 ? d : c, {}, p);
   }
 }

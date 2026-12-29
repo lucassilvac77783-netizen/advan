@@ -2,7 +2,7 @@
 // O correio (servidor/sala.mjs) só serve para um achar o outro pelo código.
 const CORREIO = () => window.ADVAN_SALA || 'https://advan-rpg.netlify.app/api/sala';
 const GELO = [{ urls: ['stun:stun.cloudflare.com:3478', 'stun:stun.l.google.com:19302'] }];
-export const VAGAS = 3, PROTOCOLO = 4; const MAX = 16e3;
+export const VAGAS = 3, PROTOCOLO = 6; const MAX = 16e3;
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 export const ERROS = { codigo: 'Esse código não existe ou já venceu. Peça outro.', cheio: 'Esse mundo está cheio agora.', sumiu: 'O código está certo, mas ninguém respondeu. Seu amigo precisa estar com o jogo aberto na tela, e com vaga no mundo.', internet: 'Sem resposta. Veja a sua internet e tente de novo.', ligar: 'As duas redes não se acharam. Tente outro Wi-Fi ou os dados do celular.', versao: 'As versões do jogo são diferentes. Atualizem os dois.' };
 const falha = (k) => Object.assign(new Error(ERROS[k] || ERROS.internet), { k });

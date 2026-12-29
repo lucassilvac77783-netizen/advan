@@ -1,7 +1,7 @@
 // A loja do jogador por dentro: a vitrine montada com as peças de verdade, quem entra para comprar, quem atende e a tela de cuidar dela.
 import { R, dist, sorte } from './util.js';
 import { h, esc } from './ui.js';
-import { ic } from './icones.js';
+import { ic, icArma } from './icones.js';
 import { ITENS, ARMAS, ARMADURAS, QUALI, RUNAS } from './dados.js';
 import { NPCS } from './gente_dados.js';
 import { PREDIOS, expor } from './lojas.js';
@@ -63,7 +63,7 @@ export class MinhaLoja {
   }
 
   /* ---------- telas ---------- */
-  figura(v, t = 40) { return ic(v.k === 'arma' ? v.a.tipo : v.id, t); }
+  figura(v, t = 48) { return ic(v.k === 'arma' ? icArma(v.a) : v.id, t); }
   sobre(v) { if (v.k === 'item') return `Você tem ${v.n}`; const q = v.k === 'arma' ? v.a.q : v.q; return QUALI[q].nome + (v.k === 'arma' && v.a.runa ? `, ${RUNAS[v.a.runa].nome.toLowerCase()}` : ''); }
   raro(v) { const q = v.k === 'arma' ? v.a.q : v.q; return q ? 'raro' + q : ''; }
   async escolhe(i) {

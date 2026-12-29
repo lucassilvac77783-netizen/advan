@@ -8,7 +8,7 @@ import { PREDIOS, DENTRO } from '../../src/lojas.js';
 import { MOVEIS } from '../../src/moveis.js';
 import { PLANTAS } from '../../src/regioes.js';
 import { ROUPAS } from '../../src/pessoa.js';
-import { IC } from '../../src/icones.js';
+import { IC, fotoDe } from '../../src/icones.js';
 import { PETS, OVOS, COMIDA, COME_DIA } from '../../src/pets.js';
 import { LINHAGENS, NIVEL_ULT } from '../../src/linhagens.js';
 import { COMODOS } from '../../src/planta.js';
@@ -52,7 +52,7 @@ const divina = D.FORJA_DIVINA.map((f) => ({ arma: f.arma, tier: f.tier, peca: f.
 const habs = Object.fromEntries(Object.entries(D.HABS).map(([e, o]) => [e, Object.fromEntries(Object.entries(o).map(([l, q]) => [l, q.map((h) => ({ nome: h.nome, desc: h.desc, custo: h.custo, cd: h.cd }))]))]));
 const arvore = { estilos: Object.fromEntries(Object.entries(A.ARVORES).map(([e, o]) => [e, Object.fromEntries(Object.entries(o).map(([l, q]) => [l, q.map((h) => ({ id: h.id, ramo: h.ramo, fila: h.fila, nome: h.nome, desc: h.desc, custo: h.custo, cd: h.cd, passiva: !!h.passiva, nivel: h.nivel || 0, max: h.max, pede: h.pede }))]))])), ramos: Object.fromEntries(Object.entries(A.RAMOS).map(([k, r]) => [k, r.nome])), variantes: A.VARIANTES, vagas: A.NIVEIS_VAGA, nivelVar: A.NIVEL_VAR, gastoVar: A.GASTO_VAR, nivelSup: A.NIVEL_SUP, gastoSup: A.GASTO_SUP, max: A.MAX, forca: A.FORCA, rapido: A.RAPIDO, recomeca: A.RECOMECA, preco: [A.precoRecomeco({ nivel: 10 }), A.precoRecomeco({ nivel: 30 })] }, melhores = JSON.parse(readFileSync(new URL('./melhores.json', import.meta.url)));
 const pets = Object.fromEntries(Object.entries(PETS).map(([k, p]) => [k, { nome: p.nome, desc: p.desc, f: p.f, monta: p.monta || 0, voa: !!p.voa, luta: p.luta || null, cores: p.cores.map((c) => c[0]), ovos: Object.entries(OVOS).filter(([, o]) => o.chance[k]).map(([o, q]) => [o, q.chance[k] / Object.values(q.chance).reduce((a, b) => a + b, 0)]) }]));
-const usados = {}; for (const k of [...TEMAS.map((t) => t.ic), ...Object.keys(itens), ...Object.keys(armas), ...Object.keys(D.ARMADURAS), ...Object.keys(D.LENDARIAS), 'picareta', 'ouro', 'coracao', 'casa', 'bau', 'fogo', 'agua', 'terra', 'vento']) if (IC[k]) usados[k] = IC[k];
+const usados = {}; for (const k of [...TEMAS.map((t) => t.ic), ...Object.keys(itens), ...Object.keys(armas), ...Object.keys(D.ARMADURAS), ...Object.keys(D.LENDARIAS), ...Object.keys(armas).flatMap((a) => D.TIERS.map((_, i) => `${a}_${i}`)), 'picareta', 'ouro', 'coracao', 'casa', 'bau', 'fogo', 'agua', 'terra', 'vento']) if (fotoDe(k)) usados[k] = `<image href="img/ic-${fotoDe(k)}.webp" width="24" height="24"/>`; else if (IC[k]) usados[k] = IC[k];
 const profs = Object.values(D.PROFS).map((p) => ({ nome: p.nome, como: p.como, b1: p.bonus(1), b5: p.bonus(5) }));
 const linhagens = Object.fromEntries(Object.entries(LINHAGENS).map(([t, l]) => [t, Object.entries(l).map(([k, q]) => ({ k, nome: q.nome, desc: q.desc, ult: { nome: q.ult.nome, desc: q.ult.desc, cd: q.ult.cd } }))]));
 const fama = Object.values(CAMINHOS).map((c) => ({ nome: c.nome, como: c.como, titulos: c.titulos.slice(1) }));

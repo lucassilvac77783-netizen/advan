@@ -153,7 +153,7 @@ export class Montador {
       if (vira) this.idx.push(a, d, b); else this.idx.push(a, b, d);
       if (contorno) { if (vira) this.idxC.push(a, d, b); else this.idxC.push(a, b, d); }
     }
-    this.v += g.q; this.marca?.push(this.idx.length); return this;
+    this.v += g.q; this.marca?.push(this.idx.length); this.pecas?.push(this.v); return this;
   }
   get vazio() { return this.v === 0; }
   /** devolve { corpo, linha }: duas geometrias que dividem os mesmos vértices */

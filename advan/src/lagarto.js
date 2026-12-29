@@ -17,19 +17,20 @@ const matRocha = (() => { let M; return () => { if (M) return M; M = new T.MeshT
     vec3 c = mix(vec3(.50,.155,.075), vec3(.66,.27,.125), h); c = mix(c, vec3(.76,.40,.21), step(.8,h)); c *= 1.-.16*step(.86,fr+n3*.25); c *= 1.+.1*(1.-step(.16,fr+n3*.2)); c *= .95+.12*step(.5,texture2D(uRu,vec2(vW.x+vW.z,vW.y*.35)*.045).r);
     float mr = step(uMar.x+n2*.5,vW.y)*step(vW.y,uMar.y+n3*.5); c = mix(c, vec3(.83,.66,.42), mr*.9); c *= 1.-.12*(1.-step(uMar.x+n2*.5,vW.y)); diffuseColor.rgb *= c;`); }; M.customProgramCacheKey = () => 'rochaL'; return M; }; })();
 /** malha de rocha a partir de uma função (u, v) -> [x, y, z] */
-export function folhaRocha(R, nu, nv, f, { fecha = false, vira = false, sombra = true } = {}) {
-  const p = [], ix = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) p.push(...f(fecha && i === nu ? 0 : i / nu, j / nv));
+export const folhaRocha = (...a) => deUmaVez(folhaCrescendo(...a));
+export function* folhaCrescendo(R, nu, nv, f, { fecha = false, vira = false, sombra = true } = {}) {
+  const p = [], ix = []; for (let j = 0; j <= nv; j++) { if (nu * j % 900 < nu) yield; for (let i = 0; i <= nu; i++) p.push(...f(fecha && i === nu ? 0 : i / nu, j / nv)); }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; if (vira) ix.push(a, b, c, b, d, c); else ix.push(a, c, b, b, c, d); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); const s = g.toNonIndexed(); s.computeVertexNormals(); g.computeVertexNormals();
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix); yield; const s = g.toNonIndexed(); yield; s.computeVertexNormals(); yield; g.computeVertexNormals(); yield;
   // metade lisa, metade facetada: a pedra fica com quina sem virar um cristal
-  const N = s.attributes.normal, q = g.attributes.normal; for (let i = 0; i < ix.length; i++) { const k = ix[i], v = [N.getX(i) + q.getX(k) * 1.6, N.getY(i) + q.getY(k) * 1.6, N.getZ(i) + q.getZ(k) * 1.6], l = Math.hypot(...v) || 1; N.setXYZ(i, v[0] / l, v[1] / l, v[2] / l); }
+  const N = s.attributes.normal, q = g.attributes.normal; for (let i = 0; i < ix.length; i++) { if (i % 9000 === 8999) yield; const k = ix[i], v = [N.getX(i) + q.getX(k) * 1.6, N.getY(i) + q.getY(k) * 1.6, N.getZ(i) + q.getZ(k) * 1.6], l = Math.hypot(...v) || 1; N.setXYZ(i, v[0] / l, v[1] / l, v[2] / l); }
   const M = new T.Mesh(s, matRocha()); M.castShadow = sombra; M.receiveShadow = true; R.grupo.add(M); return M;
 }
 /** degraus de erosão: a parede avança e recua em camadas */
 const degrau = (y, k) => { const f = y / 3.1 + k, i = Math.floor(f), t = f - i; return (Math.abs(S(i * 12.9)) * 1.7 - .8) * (1 - suave(.82, 1, t)) + (Math.abs(S((i + 1) * 12.9)) * 1.7 - .8) * suave(.82, 1, t); };
 /** o cânion em volta; raio(a) dá a distância da parede, alto(a) a altura e cai(a) quanto o alto avança por cima de quem anda */
-export function canion(R, { raio, alto, cai, n = 190, nv = 26 }) {
-  folhaRocha(R, n, nv, (u, v) => { const a = u * TAU, H = alto(a), y = -3 + v * (H + 3), x0 = S(a), z0 = C(a), r = raio(a) + fbm(x0 * 5 + 9, z0 * 5 + y * .02) * 13 - 6 + degrau(y, fbm(x0 * 2 + 4, z0 * 2) * 1.5) + (fbm(x0 * 16 + y * .06, z0 * 16) - .5) * 5 - cai(a) * suave(.42, .95, v) + v * 3; return [x0 * r, y, z0 * r]; }, { fecha: true, sombra: false });
+export function* canion(R, { raio, alto, cai, n = 190, nv = 26 }) {
+  yield* folhaCrescendo(R, n, nv, (u, v) => { const a = u * TAU, H = alto(a), y = -3 + v * (H + 3), x0 = S(a), z0 = C(a), r = raio(a) + fbm(x0 * 5 + 9, z0 * 5 + y * .02) * 13 - 6 + degrau(y, fbm(x0 * 2 + 4, z0 * 2) * 1.5) + (fbm(x0 * 16 + y * .06, z0 * 16) - .5) * 5 - cai(a) * suave(.42, .95, v) + v * 3; return [x0 * r, y, z0 * r]; }, { fecha: true, sombra: false });
 }
 /** ponte natural: um tubo de pedra que segue os pontos [x, y, z, raio] */
 export function arco(R, pts, { nu = 18, nv = 54, chato = .72 } = {}) {
@@ -39,6 +40,11 @@ export function arco(R, pts, { nu = 18, nv = 54, chato = .72 } = {}) {
 /** mesa de pedra com o topo mais largo que o pé */
 export function mesa(R, x, z, rx, rz, h, { beira = 1.18, pe = 1.1 } = {}) {
   const y0 = R.alt(x, z) - 1.4; folhaRocha(R, 34, 12, (u, v) => { const a = u * TAU, t = Math.min(1, v / .84), tampa = v > .84 ? 1 - (v - .84) / .16 : 1, k = (lerp(pe, .86, suave(0, .5, t)) + (beira - .86) * suave(.5, .92, t)) * tampa * (1 + (fbm(S(a) * 1.7 + x, C(a) * 1.7 + z + t * .5) - .5) * .5), y = y0 + t * (h + 1.4) + (tampa < 1 ? .1 : 0), e = degrau(y, .3) * .3 * tampa; return [x + S(a) * (rx * k + e), y, z + C(a) * (rz * k + e)]; }, { fecha: true, vira: true }); R.circulo(x, z, Math.max(rx, rz), h);
+  // pé do paredão: saia de areia e pedra caída, para a rocha nascer do chão em vez de acabar num corte reto
+  const q = Math.abs(S(x * 12.9 + z * 78.2)) * 9, L = 30, saia = guardada('saiaL', () => { const g = new T.CylinderGeometry(.2, 1, 1, 9, 1, true); g.translate(0, .5, 0); return g.toNonIndexed(); }), sorte = (i) => { const v = S(i * 91.7 + q) * 4375.5; return v - Math.floor(v); };
+  for (let i = 0; i < L; i++) { const a = (i + sorte(i) * .7) / L * TAU, k = pe * (1 + sorte(i + 40) * .1), X = x + S(a) * rx * k, Z = z + C(a) * rz * k, w = 1.5 + sorte(i + 80) * 1.9, Y = R.alt(X, Z), m = R.m(X, Z);
+    m.add(saia, ['#e2b374', '#dba968', '#e8bc80'][i % 3], { x: X, y: Y - .95, z: Z, ry: a, sx: w * 1.5, sz: w * 1.05, sy: 1.25 + sorte(i + 9) * .7 }, 0, false);
+    const n = 1 + Math.floor(sorte(i + 120) * 3.4); for (let j = 0; j < n; j++) { const e = sorte(i * 7 + j), b = a + (sorte(i + j * 31) - .5) * .28, u = pe * 1.06 + (j ? .5 + e * 2.2 : .1) / Math.max(rx, rz) * 1.6, px = x + S(b) * rx * u, pz = z + C(b) * rz * u, t = j ? .22 + e * .4 : .7 + e * .8; if (R.dvia && R.dvia(px, pz) < 3) continue; R.m(px, pz).add(pedraG(1 + (i + j) % 6), PEDRAS[(i + j) % 4], { x: px, y: R.alt(px, pz) + t * .12, z: pz, ry: e * 6, sx: t * 1.15, sy: t * .8, sz: t }, 0, t > .5); if (t > .7) R.circulo(px, pz, t * .8, t); } }
 }
 
 /* ---------- barro ---------- */
@@ -113,7 +119,7 @@ export function ssathraAmostra() {
   const R = new Regiao({ id: 'ssathra0', nome: 'Ssathra', tam: [190, 200], altura, seguro: true, musica: 'vila', grama: '#efcf92', capim: 0, borda: 6, aguaY: -.55, nevoa: [58, 240] }); R.saidas = []; const r = R.r;
   { const n = 40, ps = [O[0], -.55, O[1]], ix = [], pts = []; for (let i = 0; i < n; i++) pts.push(i); rio(R, [[O[0] - O[2] - 5, O[1]], [O[0] - 8, O[1]], [O[0] + 8, O[1]], [O[0] + O[2] + 5, O[1]]], O[3] * 2 + 8, -.55, '#1f9c78'); }
   const vaoA = (a, m, l) => Math.exp(-(((Math.atan2(S(a - m), C(a - m))) / l) ** 2)); // a: 0 = sul (perto da câmera), π = norte
-  canion(R, { raio: (a) => 56 + 8 * Math.abs(C(a)) + 40 * vaoA(a, 2.55, .42), alto: (a) => 42 + 12 * vaoA(a, 3.8, .6) - 25 * vaoA(a, 2.6, .5) + 4 * S(a * 3), cai: (a) => 21 * vaoA(a, 3.75, .55) + 7 * vaoA(a, 1.5, .4) });
+  deUmaVez(canion(R, { raio: (a) => 56 + 8 * Math.abs(C(a)) + 40 * vaoA(a, 2.55, .42), alto: (a) => 42 + 12 * vaoA(a, 3.8, .6) - 25 * vaoA(a, 2.6, .5) + 4 * S(a * 3), cai: (a) => 21 * vaoA(a, 3.75, .55) + 7 * vaoA(a, 1.5, .4) }));
   arco(R, [[-52, 40, -40, 11], [-30, 37, -36, 8.5], [-6, 34.5, -29, 7.2], [16, 30, -24, 6.6], [33, 20, -22, 7], [40, 8, -21, 8.4], [42, -4, -20, 11]]);
   arco(R, [[74, 36, -46, 10], [60, 31, -49, 7], [44, 26, -56, 6], [34, 12, -62, 7], [31, -4, -64, 9]], { nv: 36 });
   palacio(R, -14, -33, .16); mesa(R, 17, -34, 10, 8, 8.6, { beira: 1.22 }); mesa(R, 41, -21, 9.5, 8.5, 4.4); mesa(R, -42, 6, 7, 10, 6); mesa(R, 50, 36, 9, 8, 7);
@@ -132,7 +138,7 @@ export function ssathraAmostra() {
   { const m = R.m(-24, -6), y = R.alt(-24, -6); pano(m, [-33, y + 7.2, -13], [-19, y + 7.6, -18.5], [-13.6, y + 5.6, -11], [-27, y + 5.2, -1], COR.turquesa, '#f2e2c0', 1.1); for (const [x, z, h] of [[-13.6, -11, 5.7], [-27, -1, 5.3], [-19, -18.5, 7.7]]) { m.add(cil(.8, 1, 7), COR.tronco, { x, y: R.alt(x, z) - .3, z, sx: .11, sz: .11, sy: y + h - R.alt(x, z) + .3 }); R.circulo(x, z, .16, 3); } P.bandeirolas(m, -13.6, y + 5.5, -11, -5, y + 9.4, -26, [COR.turquesa, COR.ouro, COR.carmim, '#f2e2c0']); P.bandeirolas(m, -13.6, y + 5.5, -11, 3, y + 3.8, -21.2, [COR.ouro, COR.turquesa, '#f2e2c0', COR.carmim]); }
   for (const [x, z, s] of [[-17.6, -6.6, 1.1], [-17.1, -5.8, .8], [-29, 10.6, 1.2], [-28.2, 11.4, .9], [2, -20.2, 1], [-7.6, -23.6, 1.7], [-18.6, -25.4, 1.7], [-26.4, -12.6, 1]]) jarro(R, x, z, s, r() < .5 ? '#b5623f' : '#d98a52');
   // pedra de tomar sol, com tapete
-  for (const [x, z, a, c1, c2] of [[2.2, 2.2, .3, COR.carmim, COR.ouro], [-.6, 13.2, -.5, COR.turquesa, '#f2e2c0']]) R.em(x, z, a, (m) => { (R.assentos ||= []).push({ tipo: 'laje', x, z, ry: a, l: 1.6 }); m.add(torno('lajeL', [[0, 0], [1, 0], [1.04, .12], [.98, .24], [0, .24]], 11), '#d08a58', { y: -.08, sx: 2.7, sz: 1.9, sy: 1.5 }); m.add(cx(), c1, { y: .3, sx: 1.9, sy: .035, sz: 1.15 }, 0, false); for (const s of [-.75, 0, .75]) m.add(cx(), c2, { x: s, y: .305, sx: .16, sy: .04, sz: 1.15 }, 0, false); });
+  for (const [x, z, a, c1, c2] of [[2.2, 2.2, .3, COR.carmim, COR.ouro], [-.6, 13.2, -.5, COR.turquesa, '#f2e2c0']]) R.tampo(x, z, 4.6, 3, a, R.alt(x, z) + .28) && R.em(x, z, a, (m) => { (R.assentos ||= []).push({ tipo: 'laje', x, z, ry: a, l: 1.6 }); m.add(torno('lajeL', [[0, 0], [1, 0], [1.04, .12], [.98, .24], [0, .24]], 11), '#d08a58', { y: -.08, sx: 2.7, sz: 1.9, sy: 1.5 }); m.add(cx(), c1, { y: .3, sx: 1.9, sy: .035, sz: 1.15 }, 0, false); for (const s of [-.75, 0, .75]) m.add(cx(), c2, { x: s, y: .305, sx: .16, sy: .04, sz: 1.15 }, 0, false); });
   camelo(R, -6.5, 18.6, 2.75); camelo(R, 6.6, 7.4, 1.35, { cor: '#d3a16c', sela: COR.turquesa }); camelo(R, 9.4, 21.4, -.6, { cor: '#b57a48' });
   for (const [x, z, q, o] of [[-13, -20, 4, .12], [-4, -13, 2.4, .1]]) facho(R, x, z, q, 40, -.42, .5, o);
   R.tinge = (A, hora) => { R.matChao.userData.u.uCG.value.set('#e9c391'); const k = suave(6, 8, hora) * (1 - suave(18.2, 19.4, hora)); if (!k) return; const c = new T.Color(), q = (a, h, f) => a.lerp(c.set(h), k * f); q(A.sol.color, '#ffdca0', .6); q(A.amb.color, '#ffdcb4', .6); q(A.amb.groundColor, '#c98a62', .7); q(A.ceu.u.baixo.value, '#ffe2a8', .7); q(A.cena.fog.color, '#f3bd80', .85); A.sol.intensity *= 1.15; };
@@ -141,10 +147,10 @@ export function ssathraAmostra() {
 
 /* ---------- as outras construções do reino ---------- */
 /** a muralha natural de Ssathra: um anel de pedra que se vê por dentro e por fora, aberto só nos portões [ângulo, meia largura em radianos]. a: 0 = sul, π = norte */
-export function cratera(R, { raio, alto, cai, portoes = [], grosso = 20, n = 210 }) {
+export function* cratera(R, { raio, alto, cai, portoes = [], grosso = 20, n = 210 }) {
   const fecha = (a) => portoes.reduce((k, [g, w]) => Math.max(k, 1 - suave(w, w * 1.75, Math.abs(Math.atan2(S(a - g), C(a - g))))), 0), H = (a) => lerp(alto(a), -7, fecha(a));
   const dentro = (a, y, v) => { const x0 = S(a), z0 = C(a); return raio(a) + fbm(x0 * 5 + 9, z0 * 5 + y * .02) * 13 - 6 + degrau(y, fbm(x0 * 2 + 4, z0 * 2) * 1.5) + (fbm(x0 * 16 + y * .06, z0 * 16) - .5) * 5 - cai(a) * suave(.42, .95, v) + v * 3; }, fora = (a, t) => dentro(a, 2, 0) + grosso * (.55 + .45 * t) * (.8 + .5 * fbm(S(a) * 7 + 2, C(a) * 7)) + degrau(H(a) * (1 - t), .4);
-  folhaRocha(R, n, 38, (u, w) => { const a = u * TAU, h = H(a), x0 = S(a), z0 = C(a); if (w <= .62) { const v = w / .62, y = -4 + v * (h + 4), r = dentro(a, y, v); return [x0 * r, y, z0 * r]; } const t = (w - .62) / .38, y = t < .2 ? h + S(t / .2 * Math.PI) * 1.2 : lerp(h, -6, (t - .2) / .8), r = t < .2 ? lerp(dentro(a, h, 1), fora(a, 0), t / .2) : fora(a, (t - .2) / .8); return [x0 * r, y, z0 * r]; }, { fecha: true, sombra: false });
+  yield* folhaCrescendo(R, n, 38, (u, w) => { const a = u * TAU, h = H(a), x0 = S(a), z0 = C(a); if (w <= .62) { const v = w / .62, y = -4 + v * (h + 4), r = dentro(a, y, v); return [x0 * r, y, z0 * r]; } const t = (w - .62) / .38, y = t < .2 ? h + S(t / .2 * Math.PI) * 1.2 : lerp(h, -6, (t - .2) / .8), r = t < .2 ? lerp(dentro(a, h, 1), fora(a, 0), t / .2) : fora(a, (t - .2) / .8); return [x0 * r, y, z0 * r]; }, { fecha: true, sombra: false });
   for (let a = 0; a < TAU; a += .062) { if (H(a) < 3) continue; const r0 = Math.min(dentro(a, 1.4, .03), dentro(a, 2.4, .05)) + .1, r1 = fora(a, .92), m = (r0 + r1) / 2; Object.assign(R.caixa(S(a) * m, C(a) * m, m * .068, r1 - r0, a, H(a)), { rocha: 1 }).semContato = true; }
   return { dentro: (a) => dentro(a, 1.4, .03), H };
 }
@@ -158,7 +164,7 @@ export function torreL(R, { x, z, ry = 0, l = 6, h = 9, cor = '#e0bb84', cupula 
     for (let k = 1; k < andares; k++) { const t = k / andares, Y = h * t, d = meia(t + .08); for (const [sx, sz, q] of [[0, 1, 0], [1, 0, Math.PI / 2], [-1, 0, -Math.PI / 2], [0, -1, Math.PI]]) for (const s of [-1, 0, 1]) m.dentro({ x: sx * (d + .02), z: sz * (d + .02), ry: q }, () => vao(m, s * l * .22, Y, 0, .4, .8, { moldura: c2 })); m.add(cxb(), c2, { y: Y - .5, sx: l * lerp(1.08, .9, t), sz: l * lerp(1.08, .9, t), sy: .16 }); }
   }, y);
   if (R.janelas) R.janelas.dentro({ x, y, z, ry }, (q) => { for (let k = 1; k < andares; k++) { const t = k / andares, d = meia(t + .08) + .13; for (const s of [-1, 0, 1]) { q.add(cx(), '#ffffff', { x: s * l * .22, y: h * t + .46, z: d, sx: .32, sy: .8, sz: .03 }, 0, false); q.add(cx(), '#ffffff', { x: d, y: h * t + .46, z: s * l * .22, sx: .03, sy: .8, sz: .32 }, 0, false); } } });
-  R.caixa(x, z, l * 1.02, l * 1.02, ry, h).topo = h + 1; const q = l / 2 + 1.1; return { x, y, z, ry, l, p: l + .7, frente: [x + S(ry) * q, z + C(ry) * q], base: new T.Matrix4().makeRotationY(ry).setPosition(x, y, z), andares: 2, est: '', yL: 3.15 };
+  R.caixa(x, z, l * 1.08, l * 1.08, ry, h).topo = h + 1; const q = l / 2 + 1.1; return { x, y, z, ry, l, p: l + .7, frente: [x + S(ry) * q, z + C(ry) * q], base: new T.Matrix4().makeRotationY(ry).setPosition(x, y, z), andares: 2, est: '', yL: 3.15 };
 }
 /** salão de mercado: arcos em volta, telhado de telha azul em duas águas. Passa-se por baixo */
 export function salao(R, { x, z, ry = 0, l = 16, p = 9, h = 4.6, cor = '#e8c793', telha = '#2f9a94' }) {
@@ -171,7 +177,7 @@ export function salao(R, { x, z, ry = 0, l = 16, p = 9, h = 4.6, cor = '#e8c793'
 export function oca(R, { x, z, y = null, ry = 0, r = 3, h = 2.5, palha = '#b98f4e', cor = '#c9a86a', porta = COR.carmim, faixa = COR.turquesa }) {
   const chao = y == null; y ??= R.alt(x, z); R.em(x, z, ry, (m) => { const n = Math.round(r * 9); if (chao) m.add(cil(1, 1.05, 18), '#a08058', { y: -1, sx: r * 1.12, sz: r * 1.12, sy: 1.1 }); for (let i = 0; i < n; i++) { const a = i / n * TAU; if (Math.abs(Math.atan2(S(a), C(a))) < .62 / r) continue; m.add(cil(1, 1, 5), i % 3 ? cor : '#b3905a', { x: S(a) * r, z: C(a) * r, sx: r * 3.3 / n, sz: r * 3.3 / n, sy: h }, 0, i % 3 === 0); } for (const [Y, k] of [[.7, 1.02], [h - .4, 1.02]]) m.add(tor(.03, 4, 28), Y < 1 ? '#7a5a38' : faixa, { y: Y, rx: Math.PI / 2, sx: r * k, sy: r * k, sz: 3 }, 0, false);
     for (let i = 0; i < 4; i++) m.add(cil(.02 + (i < 3 ? .5 : 0), 1, 18), i % 2 ? palha : '#a57d40', { y: h - .35 + i * r * .26, sx: r * (1.42 - i * .3), sz: r * (1.42 - i * .3), sy: r * .36 }); m.add(cil(.4, 1, 7), '#7a5a38', { y: h + r * 1.02, sx: .16, sz: .16, sy: .7 });
-    m.add(cxb(), '#4a3226', { z: r * .97, sx: 1.05, sy: 1.95, sz: .2 }, 0, false); for (const s of [-1, 1]) m.add(cil(.9, 1, 7), porta, { x: s * .62, z: r * 1.01, sx: .1, sz: .1, sy: 2.05 }); m.add(cx(), porta, { y: 2.02, z: r * 1.01, sx: 1.5, sy: .16, sz: .2 }); }, y);
+    m.add(cxb(), '#4a3226', { z: r * .97, sx: 1.05, sy: 1.95, sz: .2 }, 0, false); for (const s of [-1, 1]) m.add(cil(.9, 1, 7), porta, { x: s * .62, z: r * 1.01, sx: .1, sz: .1, sy: 2.05 }); m.add(cx(), porta, { y: 2.02, z: r * 1.01, sx: 1.5, sy: .16, sz: .2 }); }, chao ? null : y);
   R.luz(x + S(ry) * (r + .3), y + 1.7, z + C(ry) * (r + .3), '#ffb45a', 2.6, 0); const q = R.circulo(x, z, r + .05, h + r); if (!chao) Object.assign(q, { y0: y - .6, b0: y }); else R.degrau(x, z, r * 1.5, r * 1.5, 0, y); const d = r + .95; return { x, y, z, ry, l: 3.4, p: r * 2 + .5, frente: [x + S(ry) * d, z + C(ry) * d], base: new T.Matrix4().makeRotationY(ry).setPosition(x, y, z), andares: 2, est: '', yL: 2.42 };
 }
 /** casa de pedra negra da costa: paredes de lava, teto redondo caiado e boia na parede */

@@ -2,7 +2,7 @@
 // Cada região desenha o miolo do seu retângulo. Daqui sai o resto, a "casca": a terra de fora, que é de quem estiver mais perto,
 // e a mata que ocupa o lugar de uma cidade enquanto ela está longe demais para ser desenhada.
 import * as T from 'three';
-import { TERRAS, SOLO, TODO_SOLO, ABERTAS, PASSAGENS, foraDe } from './lugares.js';
+import { TERRAS, SOLO, TODO_SOLO, ABERTAS, PASSAGENS, VIAS, foraDe } from './lugares.js';
 import { matChao, matAgua } from './toon.js';
 import { matriz } from './geo.js';
 import { distLinha } from './mundo.js';
@@ -70,6 +70,21 @@ export const degrauAnao = (x, z) => (x < 330 ? 0 : 7 * suave(330, 400, x) * suav
 const PICOS = [[633, 56, 128, 50, 1.42], [574, 8, 92, 46, 1.25], [694, 2, 100, 52, 1.2], [662, 46, 66, 32, 1.2], [598, 50, 60, 30, 1.2], [640, -4, 104, 54, 1.15], [604, 74, 34, 26, 1.1], [664, 74, 38, 27, 1.1]];
 /** a altura da montanha, ou -99 onde ela não chega */
 export const macico = (x, z) => { if (x < 515 || x > 770 || z < -70 || z > 122) return -99; let h = -99; for (const [a, b, H, L, e] of PICOS) { const dx = x - a, dz = z - b, w = Math.atan2(dx, dz), q = Math.hypot(dx, dz) * (1 + .1 * Math.sin(w * 5 + a) + .05 * Math.sin(w * 11 + b)); if (q < L) h = Math.max(h, H * (1 - q / L) ** e * (.86 + .3 * fbm(x * .09 + a, z * .09))); } return h; };
+/** a serra que abraça a Cidade da União, medida do meio da cidade: [x, z, altura, raio]. As duas estradas passam no vale entre a parte de dentro e a de fora */
+const PICOS_U = [[152, -140, 78, 68], [160, -104, 70, 58], [153, -72, 56, 52], [162, -40, 40, 46], [170, -8, 22, 40], [112, -176, 58, 54], [-154, -138, 80, 68], [-160, -102, 74, 58], [-153, -72, 58, 44], [-112, -176, 52, 54], [258, -132, 56, 80], [310, -92, 64, 96], [254, -62, 44, 64], [290, -14, 40, 74], [252, 32, 22, 48], [372, -60, 44, 80], [-256, -150, 62, 78], [-300, -166, 58, 76], [-346, -146, 38, 66], [-228, -134, 34, 46]];
+let viaU = null;
+/** a montanha gigante encostada nas costas do palácio: [x, z, altura, meia largura]. Sobe quase em pé dos dois lados e emenda na serra */
+const COLOSSO = [[30, -193, 226, 66], [-40, -191, 158, 50], [76, -190, 150, 48], [-84, -188, 122, 44], [108, -186, 104, 42], [-126, -180, 92, 40], [136, -178, 86, 38]];
+let trilhoU = null;
+export function serraUniao(x, z) {
+  const u = TERRAS.uniao, a = x - u.x, b = z - u.z, m = Math.abs(a); if (m > 420 || b < -222 || b > 80 || (m < 88 && b > -160)) return 0;
+  // a cidade corta a serra num paredão; as terras vizinhas e as estradas ficam livres
+  const l0 = lerp(142, 126.5, suave(-14, -34, b)), corte = Math.max(suave(l0, l0 + lerp(15, 5, suave(-30, -62, b)), m), suave(92.6, 98, m) * suave(-109, -115, b), suave(-161.5, -167, b)); if (!corte) return 0;
+  viaU ||= VIAS.filter((v) => v.serra).map((v) => distLinha(v.pts)); trilhoU ||= distLinha(VIAS.find((v) => v.trilho).pts); let s = 0, c = 0;
+  for (const [p, q, H, L] of PICOS_U) { const dx = a - p, dz = b - q, w = Math.atan2(dx, dz), d = Math.hypot(dx, dz) * (1 + .13 * Math.sin(w * 4 + p) + .07 * Math.sin(w * 9 + q)); if (d < L) { const k = 1 - d / L; s += (H * k ** 1.02 * (.72 + .5 * fbm(x * .06 + p, z * .06))) ** 3; } }
+  for (const [p, q, H, L] of COLOSSO) { const dx = (a - p) / L, dz = (b - q) / (b < q ? 27 : 37), w = Math.atan2(dx, dz), d = Math.hypot(dx, dz) * (1 + .1 * Math.sin(w * 5 + p) + .05 * Math.sin(w * 11 + q)); if (d < 1) c += (H * (1 - d) ** .94 * (.76 + .42 * fbm(x * .07 + p, z * .07))) ** 3; }
+  if (!s && !c) return 0; const o = outra(u, x, z), via = Math.min(...viaU.map((f) => f(x, z))), h = Math.cbrt(s * suave(2, 42, o) ** 3 + c * suave(1, 8, o) ** 3) * corte * suave(13, 40, via) * suave(4, 9.5, trilhoU(x, z)), n = h / 11 + fbm(x * .02, z * .02) * 1.4, f = n - Math.floor(n); return h + (suave(.45, 1, f) - f) * 11 * .55 * suave(4, 16, h); // degraus de pedra, onde o mato pega
+}
 /** o chão do mundo antes de rio, estrada e morro de horizonte: ondas baixas, e os morros grandes em volta da Estrada Real */
 export const planalto = (x, z) => { const s = x > 330 && z > 700 ? suave(330, 450, x) * suave(700, 800, z) : 0, o = (Z) => (fbm(x * .03, Z * .03) - .32) * (8 + 6 * suave(310, 380, Z)); if (s) return lerp(o(z), o(z - SUL), s); const real = suave(-585, -520, x) * (1 - suave(-165, -95, x)) * suave(28, 84, Math.abs(z - 2)) * (1 - suave(220, 330, Math.abs(z - 2))); return lerp((fbm(x * .03, z * .03) - .32) * (8 + 6 * suave(310, 380, z)), real ? morros(x, z) : 0, real); };
 /** a altura do mundo fora das cidades, na conta exata */
@@ -78,7 +93,7 @@ function bruta(x, z) {
   for (const id in RIOS) { const q = linhaRio(id)(x, z), R = RIOS[id]; r = Math.min(r, q - R.margem); vale = Math.min(vale, suave(...R.vale, q)); fundo = Math.max(fundo, leito(id, q)); }
   const m = praia(x, z); let k = clamp(D / 170, 0, 1); k *= k * (3 - 2 * k) * clamp((r - 3) / 26, 0, 1) * suave(6, 90, m);
   let h = planalto(x, z) * vale * suave(4, 60, m); for (const p of PASSAGENS) h *= suave(5, 28, Math.hypot(x - p.x, z - p.z));
-  const an = anao(x, z); h += serra(x, z) * vale + k * (10 + 34 * fbm(x * .011 + 3, z * .011)) * (1 + an * (.5 + .9 * Math.abs(Math.sin(x * .021 + 2 * Math.sin(z * .017))))) - fundo; if (an) { h += degrauAnao(x, z); h = Math.max(h, macico(x, z)); } return naPraia(m, h + dunas(x, z) * suave(20, 60, m));
+  const an = anao(x, z); h += serra(x, z) * vale + k * (10 + 34 * fbm(x * .011 + 3, z * .011)) * (1 + an * (.5 + .9 * Math.abs(Math.sin(x * .021 + 2 * Math.sin(z * .017))))) - fundo; if (an) { h += degrauAnao(x, z); h = Math.max(h, macico(x, z)); } h = Math.max(h, serraUniao(x, z)); return naPraia(m, h + dunas(x, z) * suave(20, 60, m));
 }
 /** a grade do mundo: linhas em toda beira de região, mais finas onde passa rio. A malha que aparece e a altura onde o pé pisa saem dela */
 let G = null;
@@ -133,7 +148,7 @@ export function* cascaDe(id) {
   for (let j = Math.floor((t.z - t.p / 2 - ARVORES) / TA); j * TA < t.z + t.p / 2 + ARVORES; j++) for (let i = Math.floor((t.x - t.l / 2 - ARVORES) / TA); i * TA < t.x + t.l / 2 + ARVORES; i++) {
     if (++n % 5 === 0) yield; const mx = (i + .5) * TA, mz = (j + .5) * TA, dm = foraDe(t, mx, mz); if (dm > ARVORES + 23 || outra(t, mx, mz) < dm - 46) continue; const r = sorte(mistura(i, j)); for (let k = 0; k < 19; k++) {
       const x = (i + r()) * TA, z = (j + r()) * TA, s = r(), q = r(), e = 1.1 + r() * .9, ry = r() * 6.28, u = r(), d = foraDe(t, x, z); if (d > ARVORES || (d > 0 && d < 3) || !minha(t, x, z, d)) continue; if (s > (d < 0 ? .72 : 2356 * d ** -.41 / (760 + 8 * d)) || (u < .7 && fbm(x * .02, z * .02) < .4) || !enxuto(x, z, 3)) continue;
-      const an = anao(x, z), novo = mataDe(x, z, q); if (novo === null || (an > .5 && (q > .52 || hMundo(x, z) > 30))) continue; const tipo = novo || (nevado(x, z, hMundo(x, z)) ? 'nevado' : an > .5 || q < .72 ? 'pinheiro' : q < .89 ? 'carvalho' : 'bolota'); if (d < 0) poe(lom, tipo, x, z, e, ry); else if (d > ALEM + 5) poe(lof, tipo, x, z, e, ry); else if (d < ALEM - 21) { poe(lon, tipo, x, z, e * .85, ry); C.solidas.push([tipo, x - t.x, z - t.z, e * .85, ry]); }
+      const an = anao(x, z), novo = mataDe(x, z, q); if (novo === null || (an > .5 && (q > .52 || hMundo(x, z) > 30)) || (serraUniao(x, z) > 3 && Math.hypot(hMundo(x + 2, z) - hMundo(x - 2, z), hMundo(x, z + 2) - hMundo(x, z - 2)) > 3)) continue; const tipo = novo || (nevado(x, z, hMundo(x, z)) ? 'nevado' : an > .5 || q < .72 ? 'pinheiro' : q < .89 ? 'carvalho' : 'bolota'); if (d < 0) poe(lom, tipo, x, z, e, ry); else if (d > ALEM + 5) poe(lof, tipo, x, z, e, ry); else if (d < ALEM - 21) { poe(lon, tipo, x, z, e * .85, ry); C.solidas.push([tipo, x - t.x, z - t.z, e * .85, ry]); }
     }
   }
   for (const [L, fora, dest] of [[lon, false, C.lotesF], [lof, true, C.lotesF], [lom, true, C.lotesM]]) for (const [tipo, l] of Object.entries(L)) { const por = new Map(), lado = fora ? 48 : 32; for (const p of l) { const k = `${Math.floor(p[0] / lado)},${Math.floor(p[1] / lado)}`; if (!por.has(k)) por.set(k, []); por.get(k).push(p); } for (const [, lp] of por) { const m = new Float32Array(lp.length * 16); lp.forEach((p, k) => matriz({ x: p[0], y: hMundo(p[0] + t.x, p[1] + t.z) - (tipo === 'rocha' ? .3 : .2), z: p[1], ry: p[3], s: p[2] }, M4).toArray(m, k * 16)); dest.push(lote(tipo, m, Math.max(...lp.map((p) => p[2])), fora)); if (dest.length % 6 === 0) yield; } }

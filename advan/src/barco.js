@@ -37,7 +37,7 @@ export class Barco {
   /** o píer que está ao alcance */
   perto() { const J = this.J, j = J.jog, b = J.reg.barco; return b && this.solta && dist(j.x, j.z, b.lugar[0], b.lugar[1]) < 13 ? b : null; }
   get saida() { return this.perto() ? (this._atraca ||= { texto: 'Atracar', ic: 'pata', acao: 'garupa', faz: () => this.atraca() }) : null; }
-  atraca() { const J = this.J, j = J.jog, p = J.reg.pontos.barco; if (!p) return; this.sai(); j.x = p.x; j.z = p.z; j.y = J.reg.pisar(p.x, p.z, 4); j.hc = null; j.dh = 0; j.vx = j.vz = 0; j.guardada = null; j.segurar(!!J.reg.seguro); j._poe(); J.monta.espera = .4; J.som.toca('madeira', .9); J.fx.solta(j.x, MAR + .2, j.z, ['#dff2f4', '#a9cdd4'], 16, { vel: 2.4, sobe: 3, forma: 4, tam: .16, vida: .6 }); J.grava(); }
+  atraca() { const J = this.J, j = J.jog, p = J.reg.pontos.barco; if (!p) return; this.sai(); j.x = p.x; j.z = p.z; j.y = J.reg.pisar(p.x, p.z, 4); j.hc = null; j.dh = 0; j.vx = j.vz = 0; j.guardada = null; j.segurar(!!J.reg.seguro); j._poe(); J.monta.espera = .4; J.som.toca('madeira', .9); J.fx.solta(j.x, MAR + .2, j.z, ['#dff2f4', '#a9cdd4'], 16, { vel: 2.4, sobe: 3, forma: 4, tam: .16, vida: .6 }); J.grava(); J.partida.voltou(); }
   sai() { this.em = false; this.v = 0; if (this.g) this.g.visible = false; delete this.J.S.flags.noBarco; this.J.inter = null; }
   /** o casco cabe aqui? fundo bastante, sem píer, navio nem pedra */
   _cabe(x, z, ry) { const R = this.J.reg; for (const k of [3.6, 0, -3.4]) { const X = x + S(ry) * k, Z = z + C(ry) * k; if (R.alt(X, Z) > MAR - .75 || R.naPonte(X, Z) || R.enterrado(X, Z, 1.25, MAR) > .05) return false; } return true; }

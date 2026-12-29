@@ -1,15 +1,18 @@
 // Missões: o texto de cada uma e o motor que acompanha os passos.
+import { falta } from './espera_regras.js';
 import { tem, tirar, dar, amizade, gostar } from './estado.js';
 import { fato, CIDADES } from './memoria.js';
 import { LUGAR } from './rotina.js';
 import { EXPED, ITENS, INIMIGOS, NIVEL_REGIAO, LOJAS, CASAS, xpRec } from './dados.js';
 import { NPCS } from './gente_dados.js';
 import { PREDIOS } from './lojas.js';
-import { ENTRADAS, CAMINHO, BATALHA, NASCE, RONDA, COVIL, TERRAS, regiaoPerto } from './lugares.js';
+import { noite, temBicho } from './bandos.js';
+import { CIDADE_MAPA } from './mapa_dados.js';
+import { vistoDe, ENTRADAS, CAMINHO, BATALHA, NASCE, RONDA, COVIL, TERRAS, regiaoPerto } from './lugares.js';
 import { HISTORIAS, LUGARES_H } from './historias.js';
 import { DONS } from './dons.js';
 import { degrau, podeAtender } from './fama.js';
-import { plural, andamento } from './guilda.js';
+import { plural, andamento, postoPerto } from './guilda.js';
 import { MISSOES_C } from './gente_cidades.js';
 import { MISSOES_E } from './gente_elfos.js';
 import { MISSOES_L } from './missoes_lagartos.js';
@@ -66,7 +69,7 @@ export class Missoes {
   constructor(J) { this.J = J; }
   get S() { return this.J.S; }
   get tudo() { return MISSOES; }
-  passo(id) { const m = this.S.missoes[id]; return m ? MISSOES[id].passos[m.p] : null; }
+  passo(id) { const S = this.S, m = S.missoes[id], p = m ? MISSOES[id].passos[m.p] : null, n = p?.alvo === 'ilha' ? falta(S) : 0; return n ? { ...p, txt: `O barco sai ${n > 1 ? `em ${n} dias` : 'amanhã'}. Despeça-se com calma` } : p; }
   ativas() { return Object.keys(this.S.missoes).filter((k) => MISSOES[k]); }
   /** missões que esta pessoa pode oferecer agora */
   ofertas(npc) { return Object.entries(MISSOES).filter(([k, m]) => m.quem === npc && !m.auto && !this.S.missoes[k] && !this.S.feitas[k] && m.req(this.S)).map(([k]) => k); }
@@ -97,14 +100,15 @@ export class Missoes {
     const sai = reg.expedicao && reg.inter.find((q) => q.acao === 'sairExpedicao'), noPe = (o) => o && { x: o.x, z: o.z };
     // juntar sem lugar marcado: o que estiver aqui, senão a terra mais perto que tem; pão e doce saem de um balcão
     if (p.t === 'coletar' && (!alt || p.id === 'pao')) { const temAqui = reg.nos?.some((n, i) => n.tipo === p.id && J.noPronto(i)) || (J.achados || []).some((q) => q.id === p.id); if (!temAqui) { if (NASCE[p.id]) { const o = regiaoPerto(aqui, NASCE[p.id].filter((r) => r !== reg.id)); p = { ...p, onde: o }; } else { const v = Object.keys(LUGAR).filter((n) => LOJAS[n]?.vende?.includes(p.id) && NPCS[n] && TERRAS[LUGAR[n]] && (!alt || LUGAR[n] === alt)), m = regiaoPerto(aqui, v.map((n) => LUGAR[n])); p = { t: 'falar', com: v.find((n) => LUGAR[n] === m) }; } } else p = { ...p, onde: reg.id }; }
+    if (p.t === 'matar' && (!p.onde || TERRAS[p.onde]) && p.alvo.some((t) => RONDA[t])) p = { ...p, onde: this._caca(p, aqui) };
     if (p.t === 'matar' && !p.onde) p = { ...p, onde: reg.expedicao && (reg.grupos || []).some((g) => g.tipos.some((t) => p.alvo.includes(t)) && !(g.volta > S.dia)) ? reg.id : !RONDA[p.alvo[0]] ? COVIL[p.alvo[0]] : regiaoPerto(aqui, RONDA[p.alvo[0]].filter((r) => r !== reg.id || (reg.grupos || []).some((g) => g.tipos.some((t) => p.alvo.includes(t)) && !(g.volta > S.dia)))) };
     if (p.ev === 'chocar' || p.ev === 'nasceu') p = { t: 'falar', com: 'otavio' };
     if (p.ev === 'movel') { if (reg.id === 'casa') return { x: 0, z: 0 }; const l = Object.keys(S.casas), k = S.lar && S.casas[S.lar] ? S.lar : l.find((c) => CASAS[c]?.lugar === aqui) || l[0]; if (!k) p = { t: 'falar', com: 'judite' }; else { const c = reg.casas?.find((q) => q.id === k); if (c) { const i = reg.inter.find((q) => q.acao === 'entrarCasa' && q.alvo === k); return noPe(i || c); } p = { ...p, onde: CASAS[k].lugar }; } }
-    if (p.alvo === 'nuvem' || p.com === 'divino') { const t = J.treno.alvoMapa(); if (t) return t; if (p.alvo === 'nuvem') p = { ...p, onde: 'pico', ev: null }; }
+    if ((p.alvo === 'nuvem' || p.com === 'divino') && !J.treno.aqui) return null; // a nuvem se acha olhando para o céu: nenhum ponto diz onde ela está
     if (p.ev === 'ler' && p.onde === reg.id) return noPe(reg.inter.find((q) => q.acao === 'ler' && q.alvo === p.alvo)); if (p.ev === 'chegar' && p.onde === reg.id) return noPe(reg.pontos.inicio || reg.pontos.renasce);
-    const saida = () => { const i = reg.inter.find((q) => q.acao === 'sairLoja' || q.acao === 'sairCasa'); return i ? { x: i.x, z: i.z, fora: true } : null; }; let onde = p.onde, x = p.t === 'marca' ? p.x : null, z = p.t === 'marca' ? p.z : null; if (p.t === 'falar') { const lugar = J.gente.ondeMora(p.com); if (!lugar) return null; [onde, x, z] = lugar; } else if (p.t === 'matar' && p.alvo[0] === 'corvo') { x = BATALHA[0]; z = BATALHA[1] + 3; } if (ENTRADAS[onde] && reg.id !== onde) [onde, x, z] = ENTRADAS[onde]; if (sai && onde !== reg.id) return { x: sai.x, z: sai.z, fora: true }; const ac = p.ev && { pocao: 'caldeirao', forjaBoa: 'forja', coroa: 'forja', armaGanso: 'forja', lagartixa: 'lagartixa', farol: 'farol', runa: 'runas', banca: 'banca', plantar: 'plantar', anel: 'anel', escavar: 'escavar' }[p.ev]; if (reg.interno && onde !== reg.id) { const i = ac && reg.inter.find((q) => q.acao === ac); return i ? { x: i.x, z: i.z } : saida(); } if (onde !== reg.id) { const mar = (onde === 'ilha') !== (reg.id === 'ilha'); if (mar && reg.pontos.barco) return { x: reg.pontos.barco.x, z: reg.pontos.barco.z, fora: true }; const c = CAMINHO[reg.id]?.[onde === 'ilha' ? 'porto' : onde]; return c ? { x: c[0], z: c[1], fora: true } : null; }
+    const saida = () => { const i = reg.inter.find((q) => q.acao === 'sairLoja' || q.acao === 'sairCasa'); return i ? { x: i.x, z: i.z, fora: true } : null; }; let onde = p.onde, x = p.t === 'marca' ? p.x : null, z = p.t === 'marca' ? p.z : null; if (p.t === 'falar') { const lugar = J.gente.ondeMora(p.com); if (!lugar) return null; [onde, x, z] = lugar; } else if (p.t === 'matar' && p.alvo[0] === 'corvo') { x = BATALHA[0]; z = BATALHA[1] + 3; } if (ENTRADAS[onde] && reg.id !== onde) [onde, x, z] = ENTRADAS[onde]; if (sai && onde !== reg.id) return { x: sai.x, z: sai.z, fora: true }; const ac = p.ev && { pocao: 'caldeirao', forjaBoa: 'forja', coroa: 'forja', armaGanso: 'forja', lagartixa: 'lagartixa', farol: 'farol', runa: 'runas', banca: 'banca', plantar: 'plantar', anel: 'anel', escavar: 'escavar', quadro: 'quadro' }[p.ev]; if (reg.interno && onde !== reg.id) { const i = ac && reg.inter.find((q) => q.acao === ac); return i ? { x: i.x, z: i.z } : saida(); } if (onde !== reg.id) { const mar = (onde === 'ilha') !== (reg.id === 'ilha'); if (mar && reg.pontos.barco) return { x: reg.pontos.barco.x, z: reg.pontos.barco.z, fora: true }; const c = CAMINHO[reg.id]?.[onde === 'ilha' ? 'porto' : onde]; if (!c || mar || reg.terra?.sub || !TERRAS[onde]) return c ? { x: c[0], z: c[1], fora: true } : null; const q = x == null ? CIDADE_MAPA[onde]?.i || [0, 0] : [x, z], w = vistoDe(reg.id, onde, ...q); return { x: w[0], z: w[1], fora: true, longe: true, via: c }; }
     if (x == null && p.t === 'coletar') { let m = 1e9; reg.nos?.forEach((n, i) => { if (n.tipo !== p.id || !J.noPronto(i)) return; const d = Math.hypot(n.x - J.jog.x, n.z - J.jog.z); if (d < m) { m = d; x = n.x; z = n.z; } }); if (x == null) for (const q of J.achados || []) if (q.id === p.id) { const d = Math.hypot(q.x - J.jog.x, q.z - J.jog.z); if (d < m) { m = d; x = q.x; z = q.z; } } }
-    if (x == null && (p.t === 'matar' || p.id === 'aco_novo' || p.id === 'couro' || p.id === 'presa')) { const al = p.t === 'matar' ? p.alvo : p.id === 'couro' || p.id === 'presa' ? ['javali', 'lobo'] : ['goblin']; let m = 1e9; for (const g of reg.grupos || []) { if (!g.tipos.some((t) => al.includes(t)) || g.volta > this.S.dia) continue; const d = Math.hypot(g.x - J.jog.x, g.z - J.jog.z); if (d < m) { m = d; x = g.x; z = g.z; } } if (reg.chefe && al.includes(reg.chefe.tipo)) { x = reg.chefe.x; z = reg.chefe.z; } }
+    if (x == null && (p.t === 'matar' || p.id === 'aco_novo' || p.id === 'couro' || p.id === 'presa')) { const al = p.t === 'matar' ? p.alvo : p.id === 'couro' || p.id === 'presa' ? ['javali', 'lobo'] : ['goblin']; let m = 1e9; for (const g of reg.grupos || []) { if (!g.tipos.some((t) => al.includes(t)) || g.volta > this.S.dia || (g.noite && !noite(this.S.hora))) continue; const d = Math.hypot(g.x - J.jog.x, g.z - J.jog.z); if (d < m) { m = d; x = g.x; z = g.z; } } if (reg.chefe && al.includes(reg.chefe.tipo)) { x = reg.chefe.x; z = reg.chefe.z; } }
     if (x == null && p.ev === 'habilidade' && reg.id === 'barrovelho') return reg.salvo(J.jog.x, J.jog.z) ? { x: 52, z: -5 } : null; if (x == null && p.ev === 'habilidade') { const g = (reg.grupos || []).filter((q) => !(q.volta > this.S.dia)).sort((a, b) => Math.hypot(a.x - J.jog.x, a.z - J.jog.z) - Math.hypot(b.x - J.jog.x, b.z - J.jog.z))[0] || reg.pontos.renasce; return { x: g.x, z: g.z }; } if (x == null && p.ev === 'historia') { const i = LUGARES_H[reg.id]?.find((q) => q.alvo === p.alvo); if (i) { x = i.x; z = i.z; } } else if (x == null && p.ev) { if (p.ev === 'marco') { const i = reg.inter.find((q) => q.acao === 'marco' && !this.S.flags[q.alvo]); if (i) { x = i.x; z = i.z; } } else { const i = ac && (reg.inter.find((q) => q.acao === ac && (!q.se || q.se())) || reg.portas?.find((q) => PREDIOS[q.id].tem?.includes(ac))); if (i) { x = i.x; z = i.z; } if (p.ev === 'lagartixa') { const q = reg.portas?.find((w) => w.id === 'maison'); if (q) { x = q.x; z = q.z; } } if (p.ev === 'gato' && reg.gato) { x = reg.gato.x; z = reg.gato.z; } } }
     return x == null ? null : { x, z };
   }
@@ -131,8 +135,16 @@ export class Missoes {
   _perto(l) { l = l.filter((n) => NPCS[n] && TERRAS[LUGAR[n]]); if (!l.length) return null; const m = regiaoPerto(TERRAS[this.J.reg.id] ? this.J.reg.id : this.S.regiao, l.map((n) => LUGAR[n])); return { t: 'falar', com: l.find((n) => LUGAR[n] === m) || l[0] }; }
   /** juntar um material: na natureza, se nasce; senão, em quem vende */
   _junta(id, n) { return NASCE[id] ? { t: 'coletar', id, n } : this._perto(Object.keys(LUGAR).filter((q) => LOJAS[q]?.vende?.includes(id))); }
+  /** hoje já não sobrou nenhum desses bichos aqui: o ponto aponta para outra terra */
+  _limpo(c) { const R = this.J.reg; return R.id === c.reg && !(R.grupos || []).some((g) => g.tipos.includes(c.alvo) && !(g.volta > this.S.dia)); }
+  /** onde caçar: aqui, se ainda há bicho; senão a terra que a missão pede; se ela já ficou vazia hoje, a outra mais perto que tem. O abate vale em qualquer lugar */
+  _caca(p, aqui) {
+    const J = this.J, reg = J.reg, V = (this.vazias ||= {}), k = (r) => `${this.S.dia}${r}${p.alvo}`; if (temBicho(reg, p.alvo, this.S)) { delete V[k(reg.id)]; return reg.id; }
+    if (TERRAS[reg.id]) V[k(reg.id)] = J.tempo + 420; const vaga = (r) => r !== reg.id && !(V[k(r)] > J.tempo); if (p.onde && vaga(p.onde)) return p.onde;
+    const l = [...new Set(p.alvo.flatMap((t) => RONDA[t] || []))].filter((r) => r !== reg.id), v = l.filter(vaga); return regiaoPerto(aqui, v.length ? v : l) || p.onde;
+  }
   /** o contrato como se fosse um passo de missão */
-  _contrato(c) { const S = this.S, quadro = () => this._perto(['nicia', 'baltazar']); if (c.t === 'entregar' && c.feito < c.n) return (S.mochila[c.alvo] || 0) < c.n ? this._junta(c.alvo, c.n) : quadro(); if (c.feito >= c.n) return quadro(); return c.t === 'matar' ? { t: 'matar', alvo: [c.alvo], n: c.n } : { t: 'fazer', ev: 'chefe', onde: c.alvo }; }
+  _contrato(c) { const S = this.S, aqui = TERRAS[this.J.reg.id] ? this.J.reg.id : this.J.exp?.volta?.regiao || S.regiao, quadro = () => ({ t: 'fazer', ev: 'quadro', onde: postoPerto(aqui) }); if (c.t === 'entregar' && c.feito < c.n) return (S.mochila[c.alvo] || 0) < c.n ? this._junta(c.alvo, c.n) : quadro(); if (c.feito >= c.n) return quadro(); return c.t === 'matar' ? { t: 'matar', alvo: [c.alvo], n: c.n, ...(c.reg && !this._limpo(c) ? { onde: c.reg } : {}) } : { t: 'fazer', ev: 'chefe', onde: c.alvo }; }
   /** desfaz o passo de juntar se a pessoa gastou o material antes de entregar */
   conferir() { for (const id of this.ativas()) { const p = this.passo(id), m = this.S.missoes[id]; if (p?.t === 'falar' && p.tira && m.p > 0) { const a = MISSOES[id].passos[m.p - 1]; if (a?.t === 'coletar' && (this.S.mochila[a.id] || 0) < a.n) m.p--; } } }
 }

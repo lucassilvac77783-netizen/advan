@@ -54,3 +54,28 @@ BRACO_CHEFE.hrodmar = (A, B, X, s, r, q, c, d, e, br) => {
   A(cx(), c, { x: X + s * .035, y: 1.265, rz: -s * .22, sx: r * 1.9, sy: .085, sz: r * 1.9 }); A(cx(), e, { x: X + s * .03, y: 1.216, rz: -s * .22, sx: r * 2, sy: .018, sz: r * 2.05 }); A(mecha([[X + s * r * .8, 1.26, 0], [X + s * r * 1.6, 1.28, 0], [X + s * r * 2.2, 1.35, 0]], .085, .085, { ponta: .03, barriga: 0, seg: 8, lados: 8 }), c, {}); for (const z of [-.045, 0, .045]) A(cx(), br, { x: X + s * .045, y: 1.31, z, rx: z * 9, rz: -s * .22, sx: .07, sy: .008, sz: .01 }, false);
   for (const y of [.8, .925]) B(tor(.24, 5, 14), e, { x: X, y, rx: Math.PI / 2, s: q + .016 }); B(cx(), c, { x: X + s * (q + .018), y: .862, sx: .028, sy: .1, sz: .085 }); for (const [y, h] of [[.88, .05], [.845, .03]]) B(cx(), br, { x: X + s * (q + .035), y, rx: h * 12, sx: .006, sy: h, sz: .01 }, false);
 };
+
+/** a barriga dele: a boca aberta no peito, com os dentes por fora */
+PEITO_CHEFE.gorm = (A, c, d, e, br, zf, om) => {
+  A(esf(16, 10), '#160a10', { y: 1.05, z: zf(1.05) - .008, sx: .115 * om, sy: .072, sz: .035 }); A(esf(8, 6), br, { y: 1.045, z: zf(1.05) + .018, sx: .05, sy: .024, sz: .012 }, false); for (const k of LS) A(mecha([[-.14 * om, 1.05, zf(1.05) * .7], [-.07, 1.05 + k * .075, zf(1.05) + .014], [.07, 1.05 + k * .075, zf(1.05) + .014], [.14 * om, 1.05, zf(1.05) * .7]], .03, .026, { ponta: .8, barriga: 0, seg: 12, lados: 7 }), d, {});
+  for (let i = 0; i < 7; i++) { const a = (i - 3) / 3, z = zf(1.05) + .026 - a * a * .03; for (const k of LS) A(cil(.05, 1, 5), (i + (k > 0 ? 1 : 0)) % 2 ? '#f0dcd8' : e, { x: a * .092 * om, y: 1.05 + k * (.066 - Math.abs(a) * .026), z, rx: k > 0 ? Math.PI : 0, sx: .013, sz: .013, sy: .045 - Math.abs(a) * .014 }); }
+  for (const s of LS) for (const [u, h] of [[0, .13], [.05, .09]]) A(cil(.06, 1, 5), u ? br : e, { x: s * (.13 * om + u), y: 1.23 - u * .5, z: -.04, rz: -s * (.4 + u * 6), rx: -.3, sx: .03, sz: .03, sy: h });
+};
+
+/* ---------- os presentes do porto: uma peça de cada reino, no mesmo azul ---------- */
+ELMO_CHEFE.partida = (A, c, d, e, br) => { // elfos: tiara de folhas com a gota no meio da testa
+  for (const s of LS) for (let i = 0; i < 5; i++) { const a = s * (.3 + i * .36), x = Math.sin(a) * .245, z = Math.cos(a) * .25; A(mecha([[x, .15, z], [x * 1.08, .22 - i * .008, z * 1.05], [x * 1.04 + s * .015, .31 - i * .025, z * .98 - .02]], .03, .009, { ponta: .05, barriga: .6 }), i % 2 ? d : e, {}); }
+  A(mecha([[-.1, .15, .235], [0, .19, .262], [.1, .15, .235]], .016, .014, { ponta: .5 }), e, {}); A(ico(0), br, { y: .215, z: .262, sx: .026, sy: .046, sz: .02 }, false); A(esf(8, 6), br, { y: .12, z: .272, sx: .011, sy: .018, sz: .01 }, false);
+};
+PEITO_CHEFE.partida = (A, c, d, e, br, zf, om) => { // humanos: gola de pele, broche das duas coroas e o manto caindo atrás
+  for (let i = 0; i < 13; i++) { const a = (i - 6) * .42, x = Math.sin(a + Math.PI) * .185 * om, z = Math.cos(a + Math.PI) * .13; A(esf(8, 6), i % 3 === 1 ? '#5a4a52' : d, { x, y: 1.255 - Math.max(0, z) * .35, z: z + .005, sx: .056, sy: .046, sz: .052 }); }
+  for (const x of [-.12, -.06, 0, .06, .12]) A(mecha([[x * om, 1.24, -.13], [x * 1.25 * om, .95, -.2 - Math.abs(x) * -.2], [x * 1.55 * om, .5, -.24 - (Math.abs(x) > .08 ? 0 : .02)]], .062, .018, { ponta: .95, barriga: .1, seg: 9 }), x ? c : '#2a3c76', {}); A(cx(), e, { y: .5, z: -.25, sx: .4 * om, sy: .025, sz: .03 });
+  for (const s of LS) { A(cil(1, 1, 12), e, { x: s * .055, y: 1.16, z: zf(1.16) + .004, rx: Math.PI / 2, sx: .032, sz: .032, sy: .014 }); A(ico(0), s > 0 ? br : '#d84a5e', { x: s * .055, y: 1.16, z: zf(1.16) + .022, s: .016 }, false); } A(mecha([[-.05, 1.15, zf(1.15) + .014], [0, 1.115, zf(1.11) + .018], [.05, 1.15, zf(1.15) + .014]], .007, .007, { ponta: 1, barriga: 0 }), e, {});
+};
+BRACO_CHEFE.partida = (A, B, X, s, r, q, c, d, e, br) => { // anões: braceletes largos, com nó gravado, e pele no ombro
+  for (let i = 0; i < 6; i++) { const a = i * 1.047; A(esf(8, 6), i % 2 ? d : '#e0d0b8', { x: X + s * .02 + Math.sin(a) * r * .7, y: 1.25, z: Math.cos(a) * r * .8, sx: .04, sy: .034, sz: .04 }); }
+  B(cil(1.02, 1, 14), e, { x: X, y: .8, sx: q + .022, sz: q + .024, sy: .13 }); for (const y of [.812, .918]) B(tor(.2, 5, 14), c, { x: X, y, rx: Math.PI / 2, s: q + .026 }); for (const [y, a] of [[.866, .7], [.866, -.7]]) B(cx(), c, { x: X + s * (q + .024), y, rx: a, sx: .01, sy: .075, sz: .014 }); B(ico(0), br, { x: X + s * (q + .034), y: .866, s: .016 }, false);
+};
+GREVA_CHEFE.partida = (A, X, s, q, c, d, e, br) => { // lagartos: bota de viagem com pano enrolado e uma pena
+  for (let i = 0; i < 4; i++) A(tor(.26, 5, 16), i % 2 ? c : d, { x: X, y: .2 + i * .055, z: .004, rx: Math.PI / 2 + (i % 2 ? .14 : -.12), s: q * 1.16 }); A(tor(.3, 5, 16), e, { x: X, y: .43, z: .002, rx: Math.PI / 2, s: q * 1.24 }); A(ico(0), br, { x: X, y: .43, z: q * 1.36, s: .02 }, false); A(mecha([[X + s * q * 1.1, .42, 0], [X + s * (q + .06), .5, -.03], [X + s * (q + .05), .6, -.08]], .024, .006, { ponta: .05, barriga: .6 }), '#d84a5e', {});
+};

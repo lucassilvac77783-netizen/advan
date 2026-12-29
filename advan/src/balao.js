@@ -1,7 +1,7 @@
 // Balões de fala na rua. O jogo não para. Só uma pessoa fala com você por vez.
 import { NPCS } from './gente_dados.js';
 import * as F from './falas.js';
-import { CIDADES, cidadeDe, fama, fato, memoria, mudaRep, primeiroNome, racaDe, rep, troca } from './memoria.js';
+import { CIDADES, cidadeDe, correu, espalha, fama, fato, memoria, mudaRep, primeiroNome, racaDe, rep, troca } from './memoria.js';
 import { gostar } from './estado.js';
 import { tomDe } from './gente.js';
 import { PORTA_MARCO } from './gente_cidades.js';
@@ -14,6 +14,7 @@ import { PAR } from './falas_par.js';
 import { semRepetir as de } from './memfala.js';
 import { RESPOSTAS, DEPOIS_DO_PAPO, DO_PAR, SAUDACAO, PARA_FRASE, PARA_PERGUNTA } from './falas_par_resposta.js';
 import { FIOS } from './falas_conversa.js';
+import { RESP_VIAGEM } from './falas_espera_mais.js';
 import { R, dist, clamp } from './util.js';
 
 const RIXA = { ...RANCOR_E, ...RANCOR_A, ...RANCOR_L };
@@ -23,7 +24,7 @@ export const saudar = (t, hora) => t.replace(/(^|[.!?] )(Bom dia|Boa tarde|Boa n
 const naHora = (l, hora) => { const q = l.filter((t) => typeof t !== 'string' || !(/\b[Bb]om dia\b|esta manhã/.test(t) && !(hora >= 5 && hora < 12)) && !(/\b[Bb]oa noite\b/.test(t) && hora >= 5 && hora < 18.5) && !(/\b[Bb]oa tarde\b/.test(t) && !(hora >= 12 && hora < 18.5))); return q.length ? q : l; };
 /** o par de falas que combina com o que foi dito. par: quem ama você, sit: em que situação falou */
 export function respostaDe(t, par, sit) {
-  if (RESPOSTAS[t]) return RESPOSTAS[t]; if (/^(Bom dia|Boa tarde|Boa noite|Oi|Olá|Ei)\b.{0,12}!$/.test(t)) return de(SAUDACAO); const D = par && DO_PAR[par], fixo = /^(ferido|ganhou|luta|tchau|volta|mimo|abraco|senta)$/.test(sit);
+  if (RESPOSTAS[t]) return RESPOSTAS[t]; if (sit === 'viagem') return de(RESP_VIAGEM); if (/^(Bom dia|Boa tarde|Boa noite|Oi|Olá|Ei)\b.{0,12}!$/.test(t)) return de(SAUDACAO); const D = par && DO_PAR[par], fixo = /^(ferido|ganhou|luta|tchau|volta|mimo|abraco|senta)$/.test(sit);
   if (D) return de(fixo ? D[sit] : /\?$/.test(t) ? D.q : D[sit] || D.lugar); return de(/\?$/.test(t) ? PARA_PERGUNTA : PARA_FRASE);
 }
 const h = (s) => { const d = document.createElement('div'); d.innerHTML = s; return d.firstElementChild; };
@@ -56,6 +57,8 @@ export class Baloes {
     l.forEach((q, n) => { const o = h(`<button>${J.ent.toque ? '' : `<span class="tecla">${n + 1}</span>`}<span></span></button>`); o.lastChild.textContent = troca(J, (q.t || q).split('|')[0]); o.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); pega(n); }); el.append(o); }); J.ui.hud.append(el);
     this.resp = { el, t: ESPERA, dur: ESPERA, f: () => pega(0), fim: () => { larga(); b.t = Math.min(b.t, .4); }, g, ops: pega, larga };
   }
+  /** tem conversa com você acontecendo agora? Nessa hora, no ar, a tecla de número não pode virar golpe: isso derrubava você da montaria */
+  conversando() { return !!this.resp || !!this.J.parceiro?.g?.falando || this.l.some((q) => q.quem === this.J.jog || this._aceita(q)); }
   /** 1, 2 e 3 escolhem a saída enquanto ela está na tela */
   pega(n) { const r = this.resp; if (!r?.ops) return false; r.ops(n); return true; }
   limpar() { this.resp?.larga?.(); for (const b of this.l) b.el.remove(); this.l = []; this.fila = []; this.papo = null; this._semResp(); this.espera = 5; }
@@ -69,7 +72,7 @@ export class Baloes {
   get livre() { return !this.l.some((b) => b.comigo) && !this.resp && !this.fila.length; }
 
   atualizar(dt) {
-    const J = this.J, para = J.parado || J.cinema || J.trocando || !J.jogando || J.noTitulo || J.editando; if (this.el.hidden !== !!para) this.el.hidden = !!para; if (para) return; const j = J.jog;
+    const J = this.J, para = !J.partida?.grita && (J.parado || J.cinema || J.trocando) || !J.jogando || J.noTitulo || J.editando; if (this.el.hidden !== !!para) this.el.hidden = !!para; if (para) return; const j = J.jog;
     for (const q of [...this.fila]) if ((q.t -= dt) <= 0) { this.fila.splice(this.fila.indexOf(q), 1); q.f(); }
     for (const b of [...this.l]) { b.t -= dt; const q = b.quem, vivo = q === j || q.dentro || J.gente.l.includes(q) || q === J.parceiro?.g; if (b.t <= 0 || !vivo || dist(q.x, q.z, j.x, j.z) > (b.alc || (b.tipo === 'grito' ? 26 : 17))) { this._tira(b); continue; } if (b.fim && !b.sf) { b.sf = true; b.el.classList.remove('responde'); } this._poe(b); }
     if (this.resp) { this.resp.t -= this.resp.ops && J.luta.lutando ? 99 : dt; const g = this.resp.g; if (g && (dist(g.x, g.z, j.x, j.z) > LONGE || !J.gente.l.includes(g))) this.resp.t = 0; this.resp.el.style.setProperty('--p', this.resp.t / this.resp.dur); if (this.resp.t <= 0) { const f = this.resp.fim; this._semResp(); f?.(); } } this._galope(dt); if (this.papo) this._papo(dt);
@@ -86,7 +89,7 @@ export class Baloes {
   /** escolhe o que acontece na rua. Devolve true se algo aconteceu */
   _cena() {
     const J = this.J, S = J.S; if (J.luta.lutando || J.exp || !J.gente.l.length || !this.livre || J.sessao?.on && J.sessao.dentro) return false;
-    if (!this.papo && R() < .55 && this._comecaPapo()) return true; if (this._rancor()) return true; const j = J.jog, l = this._perto(5.5, (g) => (g.bf || -99) < J.tempo - 60 && !(g.N.ajudante && J.reg.interno)); if (!l.length || J.monta.voando) return false; const g = l.sort((a, b) => dist(a.x, a.z, j.x, j.z) - dist(b.x, b.z, j.x, j.z))[0]; g.bf = J.tempo;
+    if (!this.papo && R() < .55 && this._comecaPapo()) return true; if (this._rancor()) return true; const j = J.jog, l = this._perto(5.5, (g) => (g.bf || -99) < J.tempo - 60 && !(g.N.ajudante && J.reg.interno)); if (!l.length || J.monta.voando) return false; const g = l.sort((a, b) => dist(a.x, a.z, j.x, j.z) - dist(b.x, b.z, j.x, j.z))[0]; g.bf = J.tempo; { const x = J.espera?.rua(g); if (x) { this.diz(g, x, /[A-ZÀ-Ú]{5}/.test(x) ? 'grito' : 'fala', { comigo: true, k: 'fama', sit: J.espera.d != null ? 'viagem' : undefined, t: Math.max(7, dura(x)) }); return true; } }
     const c = cidadeDe(J) || 'barrovelho', p = petAtivo(S), dr = p && J.monta.M && /^(dragao|wyvern|terrestre)$/.test(p.tipo), f = fama(S), v = rep(S, c), r = R(); let q, k = 'oi';
     const hora = S.hora < 12 && S.hora >= 5 ? 'm' : S.hora < 18.5 && S.hora >= 5 ? 't' : 'n', EN = g.id && S.conjuge === g.id && F.ENCONTRO[g.id], nome = g.id && F.RUA_DE[g.id];
     if (EN) { q = r < .35 && J.amb.chuva > .3 && !J.reg.interno && PAR[g.id]?.chuva ? de(PAR[g.id].chuva) : r < .75 ? de(naHora(EN.s, S.hora)) : de(EN[hora]); g.bf += 110; k = 'par'; } else if (!g.id && R() < .42 && this._fio(g, c)) return true; else if (dr && r < .5) { q = de(F.PASSA_DRAGAO); k = 'dragao'; } else if (v <= -12 && r < .6) { q = de(F.FRIEZA); k = 'frio'; } else if (r < .22 && falaRua(S)) { q = falaRua(S); k = 'fama'; } else if (f >= 2 && r < .34) { q = de(F.PASSA_FAMA); k = 'fama'; } else if (nome && r < .86) q = de(naHora(nome, S.hora)); else if (J.amb.chuva > .3 && !J.reg.interno) { q = de(F.PASSA_CHUVA); k = 'chuva'; } else if (hora === 'n') { q = de(F.PASSA_NOITE); k = 'noite'; } else if (g.id && r > .95 && memoria(S, g.id).n > 3) q = `${R.de(['Oi', 'Olá', 'Ei'])}, {nome}!`; else q = de(naHora(F.PASSA[tomDe(S, c)], S.hora)); if (q === 'Bom dia.' || q === 'Bom dia!' || q === 'Boa tarde.') q = S.hora < 12 ? 'Bom dia!' : S.hora < 18.5 ? 'Boa tarde!' : 'Boa noite!'; this.diz(g, q, dr && /MÃE/.test(q) ? 'grito' : 'fala', { comigo: true, k, t: Math.max(7, dura(q)) }); this._dica(); return true;
@@ -99,7 +102,7 @@ export class Baloes {
   _dica() { const J = this.J, S = J.S; if (S.flags.dicaBalao) return; S.flags.dicaBalao = 1; J.ui.dica(J.ent.toque ? 'Toque no balão para responder' : 'Aperte G ou clique no balão para responder'); }
   /** dois moradores conversam entre si, e você ouve de passagem */
   _comecaPapo() {
-    const J = this.J, l = this._perto(14, (g) => !g.ida && !(g.vel > .2) && (g.fixo || g.para > 1)); for (const a of R.mistura ? R.mistura(l) : l.sort(() => R() - .5)) { const b = l.find((q) => q !== a && dist(q.x, q.z, a.x, a.z) < 3.4); if (!b || (!a.vaga && !b.vaga && !J.reg.interno && a.fixo && b.fixo && a.anda)) continue; const p = J.reg.predio || '', k = /guilda/.test(p) ? 'guilda' : /forja|ferraria/.test(p) ? 'forja' : F.PAPO_LOJA[p] ? p : '_', base = J.reg.interno && R() < .5 ? F.PAPO_LOJA[k] : F.PAPO, q = de(base); this.papo = { q, i: 0, t: .1, g: [a, b] }; return true; } return false;
+    const J = this.J, l = this._perto(14, (g) => !g.ida && !(g.vel > .2) && (g.fixo || g.para > 1)); for (const a of R.mistura ? R.mistura(l) : l.sort(() => R() - .5)) { const b = l.find((q) => q !== a && dist(q.x, q.z, a.x, a.z) < 3.4); if (!b || (!a.vaga && !b.vaga && !J.reg.interno && a.fixo && b.fixo && a.anda)) continue; const p = J.reg.predio || '', k = /guilda/.test(p) ? 'guilda' : /forja|ferraria/.test(p) ? 'forja' : F.PAPO_LOJA[p] ? p : '_', base = J.reg.interno && R() < .5 ? F.PAPO_LOJA[k] : F.PAPO, q = J.espera?.papo() || de(base); this.papo = { q, i: 0, t: .1, g: [a, b] }; return true; } return false;
   }
   _papo(dt) {
     const P = this.papo, J = this.J; if (P.g.some((g) => !J.gente.l.includes(g) || g.falando || g.ida)) { this.papo = null; return; } P.t -= dt; if (P.t > 0) return; if (P.i >= P.q.length) { this.papo = null; return; } const [k, t] = P.q[P.i++], g = P.g[k], d = dist(g.x, g.z, J.jog.x, J.jog.z); if (d > 17) { this.papo = null; return; } const b = this.diz(g, d > 9 ? '...' : t, d > 9 ? 'longe' : 'fala', P.i >= P.q.length && d <= 9 ? { k: 'papo', dupla: P.g } : {}); P.t = b.t + .35;
@@ -130,10 +133,12 @@ export class Baloes {
     if (k !== 'ignorar' && R() < .5) this.depois(7.6, () => { const q = this._perto(12, (x) => x !== g)[0]; if (q) this.diz(q, de(F.VIZINHOS), 'grito', { comigo: true }); }); this.depois(7.8, solta);
   }
   /** soma na reputação e avisa quando a cidade muda de ideia sobre você */
-  rep(c, n) { const J = this.J, q = mudaRep(J.S, c, n); if (q) J.ui.dica(`${CIDADES[c]}: agora você é ${q === 'Orgulho da cidade' ? 'o orgulho da cidade' : `alguém ${q.toLowerCase()}`}`); }
+  rep(c, n) { const J = this.J, q = mudaRep(J.S, c, n); this.noticia(c, n); if (q) J.ui.dica(`${CIDADES[c]}: agora você é ${q === 'Orgulho da cidade' ? 'o orgulho da cidade' : `alguém ${q.toLowerCase()}`}`); }
 
   /** Marco Partido: quem é de outro povo, ou anda com alguém que é, começa de baixo */
   _deFora() { const S = this.J.S, p = S.junto || S.conjuge; return (S.ap?.raca || 'humano') !== 'humano' || !!(p && racaDe(p) !== 'humano'); }
+  /** o que você fez aqui chega às outras cidades */
+  noticia(c, n) { const J = this.J, l = espalha(J.S, c, n); if (l.length) J.depois(6, () => J.ui.dica(correu(l))); }
   chegouMarco() { const S = this.J.S; if (S.flags.marcoFrio || S.feitas.ponte || !this._deFora()) return; S.flags.marcoFrio = S.dia; mudaRep(S, 'marco', -22); this.J.depois(3.5, () => this.J.ui.dica('As conversas param quando você passa. Alguém fecha uma janela.')); }
   chegouElfos(c) { const S = this.J.S; if (!hostil(S, c) || S.flags['frio_' + c]) return; S.flags['frio_' + c] = S.dia; mudaRep(S, c, -18); this.J.depois(3.5, () => this.J.ui.dica(CHEGA_A[c] || CHEGA_L[c] || (c === 'ilvaran' ? 'Os sussurros descem a escada mais rápido do que você sobe. Aqui, quem não é elfo paga mais.' : 'Ninguém fala. Um homem para de cavar e fica olhando.'))); }
   portaElfica(c) { const J = this.J, S = J.S; if (S.flags['porta_' + c] === S.dia) return; S.flags['porta_' + c] = S.dia; const dura = hostil(S, c); if (!dura && R() < .6) return; J.depois(1.2, () => J.ui.dica(R.de((PORTA_L[c] || (c === 'dhurgan' ? PORTA_A : PORTA_E))[dura ? 'dura' : 'paz']))); }

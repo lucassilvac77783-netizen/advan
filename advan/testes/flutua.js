@@ -35,3 +35,16 @@ window.moveis = () => { const o = []; for (const [k, d] of Object.entries(MOVEIS
 /** plantas, veios e baús de pegar: todas as peças ligadas entre si */
 import { F as COL } from '../src/coletas.js';
 window.coletas = () => { const o = []; for (const [k, f] of Object.entries(COL)) { PC = []; nomes = ['?', k]; dono = 1; const m = new Montador(); m._reg = 1; f(m); const r = analisa(1, () => 0, () => true); if (r.solto.length) o.push(r.solto[0]); } return o; };
+
+/** encaixe com o chão: base reta que fica no ar de um lado (morro abaixo) e pedra que mostra a barriga. Só conta o que já toca o chão e não tem outra peça por baixo */
+window.encaixe = (id, sem = 5) => {
+  PC = []; nomes = ['?']; const R = CRIAR[id] ? CRIAR[id]() : ['mata', 'mina', 'caverna'].includes(id) ? expedicao(id, sem, 2) : masmorra(id, sem, 2), out = [], g = new Map(), C = 3, chao = (x, z) => R.alt(x, z);
+  const L = PC.filter((p) => p.m._reg === R).map((p) => { const v = [], b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (let i = p.v0; i < p.v1; i++) { const a = [p.m.pos[i * 3], p.m.pos[i * 3 + 1], p.m.pos[i * 3 + 2]]; v.push(a); for (let c = 0; c < 3; c++) { b[c] = Math.min(b[c], a[c]); b[c + 3] = Math.max(b[c + 3], a[c]); } } return { ...p, v, b }; }).filter((p) => p.v.length);
+  L.forEach((p, i) => { for (let x = Math.floor(p.b[0] / C); x <= Math.floor(p.b[3] / C); x++) for (let z = Math.floor(p.b[2] / C); z <= Math.floor(p.b[5] / C); z++) { const k = x + ',' + z; if (!g.has(k)) g.set(k, []); g.get(k).push(i); } });
+  const coberto = (i, x, y, z) => (g.get(Math.floor(x / C) + ',' + Math.floor(z / C)) || []).some((j) => { const q = L[j].b; return j !== i && x > q[0] - .06 && x < q[3] + .06 && z > q[2] - .06 && z < q[5] + .06 && q[4] > y - .06 && q[1] < y - .08; });
+  L.forEach((p, i) => {
+    const h = p.b[4] - p.b[1], l = Math.max(p.b[3] - p.b[0], p.b[5] - p.b[2]); if (l < .45 || h < .12 || !p.v.some((q) => q[1] < chao(q[0], q[2]) + .02)) return; const base = p.v.filter((q) => q[1] < p.b[1] + .03), bl = Math.max(...[0, 2].map((c) => Math.max(...base.map((q) => q[c])) - Math.min(...base.map((q) => q[c])))); let vao = 0, onde = null;
+    if (bl > l * .45) { for (const q of base) { const d = q[1] - chao(q[0], q[2]); if (d > vao && !coberto(i, ...q)) { vao = d; onde = q; } } if (vao > .1) out.push([+vao.toFixed(2), 'base', nomes[p.dono], onde.map((q) => +q.toFixed(1)).join(','), `${l.toFixed(1)}x${h.toFixed(1)}`]); }
+    else if (h > .3 && h / l > .35 && h / l < 1.8) { const cx = (p.b[0] + p.b[3]) / 2, cz = (p.b[2] + p.b[5]) / 2; for (let k = 0; k < 12; k++) { const a = k * .5236, s = Math.sin(a), c = Math.cos(a); let m = null, r = 0; for (const q of p.v) { const d = (q[0] - cx) * s + (q[2] - cz) * c; if (d > r) { r = d; m = q; } } if (m) { const d = m[1] - chao(m[0], m[2]); if (d > vao && !coberto(i, ...m)) { vao = d; onde = m; } } } if (vao > Math.max(.3, h * .62)) out.push([+vao.toFixed(2), 'pedra', nomes[p.dono], onde.map((q) => +q.toFixed(1)).join(','), `${l.toFixed(1)}x${h.toFixed(1)}`]); }
+  }); R.soltar(); const tipos = {}; for (const o of out) { const k = o[1] + ' ' + o[2].split(' (')[0]; tipos[k] = (tipos[k] || 0) + 1; } return { n: out.length, tipos, l: out.sort((a, b) => b[0] - a[0]).slice(0, 14) };
+};
